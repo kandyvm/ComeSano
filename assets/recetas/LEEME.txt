@@ -1,0 +1,10 @@
+FOTOS REALES DE LAS RECETAS (opcional)
+
+Si colocan aquí una foto JPG con el mismo nombre que el id de la receta,
+la app la mostrará en lugar de la ilustración. Ejemplos:
+  arroz-con-pollo.jpg
+  locro-de-zapallo.jpg
+  aji-de-gallina.jpg
+Los id están en js/data.js (campo id de cada receta).
+Si no hay foto, se muestra la ilustración de siempre.
+Usen fotos propias o con licencia libre (por ejemplo, de Unsplash o Pexels).

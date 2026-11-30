@@ -1,0 +1,27 @@
+COMESANO v3.8.0 - PROTOTIPO NAVEGABLE DE ALTA FIDELIDAD
+
+Versión final: fusión de la v3.4 (guía paso a paso al abrir la app) y la v3.6
+(manual de uso en Mi cuenta, 71 recetas, OTP, cambio de correo y contraseña).
+
+1. Extrae el ZIP. Quedará la carpeta comesano.
+2. Para verlo en tu computadora: abre index.html con Google Chrome o Edge.
+3. Para publicarlo en el MISMO enlace: entra a https://app.netlify.com, abre el sitio
+   marvelous-buttercream-33bc59 > pestaña Deploys > arrastra la carpeta comesano completa.
+4. Mantén juntas las carpetas css, js, icons, assets y descargas con index.html.
+
+Cambios de la v3.8: 17 recetas nuevas (71 en total), fotos reales de 22 platos
+(Wikimedia Commons) y página «Créditos de las fotos» en el Manual de uso.
+
+Cambios de la v3.7: la guía paso a paso se abre al tocar «Comenzar» (también desde
+Mi cuenta > Manual de uso > Ver la guía paso a paso); se restauró la tolerancia a
+errores del SDD (similitud >= 70 %, «zanoria» sugiere Zanahoria) y las sugerencias
+aparecen desde la 3.a letra.
+
+Mejoras finales de la v3.7: botón «Agregar» real en el buscador, sugerencias que
+indican «En N recetas» o «Aún sin recetas», buscador visible al abrir en el celular,
+glosario (porción, calorías, gramos, hierro), contador de personas (1 a 12) arriba de los
+resultados y de cada receta,
+compartir por WhatsApp, «¡Puedes hacerla ya!», botón rosado de favoritos con corazón que se rellena,
+diseño adaptable a laptop y fotos reales opcionales (carpeta assets/recetas).
+
+Panel del facilitador: tu-enlace/#/panel  ·  Clave: ComeSano-G6 (cámbienla en js/config.js)

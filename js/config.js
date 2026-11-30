@@ -1,0 +1,17 @@
+/* ===== Configuración de ComeSano v3.7.0 (edítala antes de publicar) =====
+
+   SHEETS_URL: URL de la aplicación web de Google Apps Script que guarda las
+   respuestas de la encuesta en una hoja de cálculo (ver README.md, paso 2).
+   Si la dejas vacía, cada respuesta se guarda solo en el dispositivo donde
+   se respondió y se puede exportar desde el panel del facilitador.
+
+   PANEL_PIN: clave para entrar al panel del facilitador (#/panel).
+
+   GRUPO: nombre del grupo evaluado que aparece prellenado en la encuesta. */
+
+window.COMESANO_CONFIG = {
+  SHEETS_URL: '',
+  PANEL_PIN: 'ComeSano-G6',
+  GRUPO: 'ComeSano',
+  PRECIOS_FECHA: '01/10/2026',
+};

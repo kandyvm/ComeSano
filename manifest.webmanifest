@@ -1,0 +1,31 @@
+{
+  "name": "ComeSano · Cocina con lo que tienes",
+  "short_name": "ComeSano",
+  "description": "Recetas con los ingredientes que ya tienes en casa, con costo en soles y perfil nutricional. Para familias de Arequipa.",
+  "lang": "es-PE",
+  "start_url": "./index.html#/buscar",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F5ED",
+  "theme_color": "#28734B",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

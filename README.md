@@ -1,0 +1,176 @@
+# ComeSano v3.8 · Prototipo navegable de alta fidelidad
+
+**Demo en línea:** https://marvelous-buttercream-33bc59.netlify.app/
+
+**Curso:** Análisis y Diseño de Software · NRC 40441 · Universidad Continental · Docente: Cornejo Arismendi, Víctor Alfonzo  
+**Integrantes:** Lima Chamorro, Poul Fernando · Mamani Canaza, Mirian Nicol · Vicente Machaca, Kandy Jennyfer
+
+## Novedades de la v3.8
+
+- 17 recetas nuevas (71 en total): lomo saltado, chupe de camarones, ceviche, seco de res con frejoles, trucha frita, cuy chactado, choros a la chalaca, escabeche y estofado de pollo, pollo al horno, sopa de res, sopa de habas, pastel de choclo, champiñones saltados, ensalada de frutas, mazamorra morada y arroz con leche.
+- Fotos reales de 22 platos desde Wikimedia Commons (solo cuando la foto corresponde al plato). Sin conexión se muestra la ilustración.
+- El contador de personas siempre empieza en 1 al abrir la app (se puede subir hasta 12).
+- Página «Créditos de las fotos» (Manual de uso) con autor, licencia y enlace de cada foto.
+
+## Novedades de la v3.7
+
+- Guía paso a paso al abrir la app, con glosario (porción, calorías, gramos, proteínas, carbohidratos, grasas, hierro).
+- Manual de uso permanente en **Mi cuenta**.
+- Buscador con botón «Agregar» real; cada sugerencia indica «En N recetas» o «Aún sin recetas».
+- Porciones ajustables (1 a 12 personas): cantidades y costo se recalculan.
+- Compartir receta por **WhatsApp**.
+- «¡Puedes hacerla ya!» para recetas con todos los ingredientes.
+- Corazón animado al guardar en Favoritos.
+- Diseño adaptable a celular y laptop.
+- Fotos reales opcionales: carpeta `assets/recetas/` (ver LEEME.txt).
+
+PWA para familias de Arequipa: buscas recetas con los ingredientes que tienes en casa (de 3 a 5) y la app las ordena por coincidencia, faltantes o costo en soles, con su perfil nutricional por porción. Incluye la encuesta SUS de 10 preguntas para los participantes.
+
+## Novedades de v3.6.0 (alineadas con el SDD v3.1)
+
+- La búsqueda exige de 3 a 5 ingredientes (decisión del equipo para el prototipo; el SDD v3.1 define 1 a 5).
+- Nueva pantalla «Recuperar contraseña» en 3 pasos con código OTP de 6 dígitos (simulado, vence en 15 min). Se abre desde «¿Olvidaste tu contraseña?» en Iniciar sesión.
+- Nueva pantalla «Datos de acceso» (Mi cuenta): cambiar correo y cambiar contraseña con la contraseña actual.
+- Aviso simulado de correo de confirmación al registrarse.
+- Fecha de actualización de precios en resultados y fichas (configurable en `js/config.js` → `PRECIOS_FECHA`).
+- Nota de referencia CENAN/INS y de validación por Auditor Nutricional en el perfil nutricional.
+
+## Novedades de v3.5.10
+
+- Validación visible del registro e inicio de sesión: correo, contraseña, aceptación de privacidad y mensajes junto al campo que requiere corrección.
+- Las encuestas SUS y HEART indican las preguntas pendientes, muestran el avance y solicitan el grupo evaluado antes de registrar respuestas.
+- Se evita guardar dos veces la misma receta en Favoritos y se informa cuando ya está guardada.
+- Se ajustaron los mensajes para aclarar que cuentas, favoritos y respuestas se almacenan localmente en el dispositivo cuando no se configura Google Sheets.
+- Se actualizó la caché de la PWA para que el navegador descargue esta versión.
+
+## Novedades de v3.5.5
+
+- Portada actualizada con la ilustración de plato proporcionada, conservando su fondo transparente. El plato gira con la animación existente y el texto ComeSano mantiene su entrada desde la derecha.
+
+## Novedades de v3.5.4
+
+- Portada simplificada: solo el plato realiza un giro completo y el nombre ComeSano entra desde la derecha hacia la izquierda.
+- El buscador muestra el ingrediente principal y debajo el equivalente correspondiente al término escrito (por ejemplo, Palta / Equivalente a «aguacate»).
+- Si el ingrediente ya fue agregado, la búsqueda informa que ya está seleccionado en lugar de indicar que no existe.
+- Mi cuenta reúne el Manual de uso, la información de cuenta y privacidad y las encuestas de la prueba; la barra inferior conserva Buscar, Favoritos y Mi cuenta.
+
+## Novedades de v3.5.3
+
+- Catálogo ampliado a 71 recetas, con opciones de desayuno, almuerzo, cena, alternativas veganas y preparaciones con ingredientes habituales del Perú.
+- Diccionario ampliado a 179 ingredientes, con nombres alternativos como palta/aguacate, choclo/maíz, frejol/frijol/poroto, olluco/papalisa, chuño/tunta y kion/jengibre.
+- Las recomendaciones rápidas filtran el recetario por categoría; no sustituyen ni inventan ingredientes en la despensa.
+- La búsqueda distingue mejor términos parecidos para reducir sugerencias incorrectas y reconoce plurales comunes.
+- Nueva identidad gráfica con isotipo de cuenco y brotes, paleta verde esmeralda, terracota y fondos cálidos.
+- La caché PWA se actualiza a v3.5.4 para evitar conservar los archivos anteriores.
+
+## Qué incluye
+
+| Función | Cómo funciona en esta versión |
+|---|---|
+| Buscador | Autocompletado con sinónimos regionales, variantes con y sin tilde, plurales y tolerancia prudente a errores de escritura. Máximo 5 ingredientes; la despensa básica no cuenta. |
+| Resultados | 71 recetas. Se ordenan por mayor coincidencia, menos faltantes, menor costo o tiempo. |
+| Ficha de receta | Ingredientes (los que tienes y los que te faltan), pasos, costo desglosado y perfil nutricional con hierro. |
+| Cuentas | Registro e inicio de sesión locales con correo y contraseña (la contraseña se almacena como hash SHA-256); no existe servidor de cuentas en esta versión. El consentimiento de la Ley N.º 29733 es obligatorio y empieza **sin marcar**. |
+| Favoritos | Se guardan por usuario. «Simular modo sin internet» permite probar el modo offline. Al quitar un favorito puedes deshacerlo. |
+| Mi cuenta | Oposición al uso de datos analíticos, descarga real de tus datos en JSON, eliminación definitiva de la cuenta y cierre de sesión. |
+| Encuesta SUS | Las 10 afirmaciones de la tabla de evaluación, con escala de 1 a 5. Calcula el puntaje SUS (0 a 100). |
+| Panel del facilitador | En `…/#/panel` (clave en `js/config.js`): respuestas, SUS promedio, exportar CSV y reiniciar la app para el siguiente participante. |
+| PWA | Se puede instalar en el celular y funciona sin internet una vez abierta (service worker). |
+
+> **Nota sobre el catálogo:** las 6 recetas añadidas y sus datos de costo/nutrición son contenido de demostración para evaluar la experiencia. No están validados por un profesional nutricionista ni sustituyen una revisión de fuentes oficiales. Las etiquetas veganas se asignaron revisando los ingredientes declarados en cada receta.
+
+> **Importante:** las cuentas y los favoritos se guardan en el navegador de cada dispositivo (`localStorage`). Es una simulación realista para la prueba, no un servidor. Los precios y valores nutricionales son **referenciales de demostración**; reemplázalos en `js/data.js` por los datos oficiales antes de la versión final.
+
+## 1. Publicar en internet (gratis, en 2 minutos)
+
+**Opción A · Netlify Drop (la más fácil)**
+1. Entra a https://app.netlify.com/drop
+2. Arrastra **la carpeta `comesano` completa** a la página.
+3. Te da un enlace `https://algo.netlify.app`. Ese es el enlace para los participantes.
+
+**Opción B · GitHub Pages**
+1. Crea un repositorio y sube el contenido de la carpeta `comesano` (que `index.html` quede en la raíz).
+2. Settings → Pages → Branch: `main` / carpeta `/root` → Save.
+
+Debe publicarse con **https** para que funcionen el modo offline y la instalación como app.
+
+## 2. Recibir las encuestas en Google Sheets (recomendado)
+
+Sin este paso, cada respuesta queda solo en el celular de quien la respondió.
+
+1. Crea una hoja nueva en https://sheets.new
+2. **Extensiones → Apps Script**, borra lo que haya y pega el contenido de `google-sheets/Code.gs`. Guarda.
+3. **Implementar → Nueva implementación → Aplicación web**
+   - Ejecutar como: **Yo**
+   - Quién tiene acceso: **Cualquier usuario**
+4. Autoriza los permisos y copia la URL que termina en `/exec`.
+5. Abre `js/config.js` y pégala en `SHEETS_URL: '...'`. Vuelve a publicar la carpeta.
+
+Cada encuesta aparecerá como una fila nueva en la pestaña «Respuestas SUS», con P1 a P10, el puntaje SUS recalculado y su interpretación. Si alguien responde sin internet, la respuesta se envía sola cuando vuelve la conexión.
+
+## Encuestas (marco HEART + SUS)
+
+Ya no hay botón «Encuesta» en las pantallas. Comparte el enlace que corresponde a cada rol:
+
+| Encuesta | Enlace | Preguntas |
+|---|---|---|
+| Usuario (familias / encargadas de cocina) | `tu-enlace/#/encuesta-usuario` | 15 · HEART |
+| Nutricionista (especialista que valida) | `tu-enlace/#/encuesta-nutricionista` | 15 · HEART |
+| SUS (usabilidad general) | `tu-enlace/#/encuesta` | 10 |
+
+También están en **Mi Cuenta → Encuestas de la prueba**. Las encuestas HEART usan la escala 1 Muy en desacuerdo · 2 En desacuerdo · 3 Neutral · 4 De acuerdo · 5 Totalmente de acuerdo, con 3 preguntas por dimensión (H, E, A, R, T). El panel muestra el promedio por dimensión y la distribución rojo (1–2) / amarillo (3) / verde (4–5). En Google Sheets cada encuesta va a su propia pestaña.
+
+## 3. Durante la prueba
+
+- Comparte el enlace. La primera pantalla da la bienvenida y explica la prueba.
+- Si varios participantes usan **el mismo celular**, entra a `#/panel` y toca «Reiniciar la app para el siguiente participante» entre uno y otro.
+
+**Interpretación del SUS:** ≥ 85 Excelente · 71–84 Bueno · 51–70 Aceptable · < 51 Deficiente. El promedio de referencia es 68.
+
+## Estructura
+
+```
+comesano/
+├── index.html            Página principal
+├── manifest.webmanifest  Datos para instalar la app
+├── sw.js                 Service worker (modo sin conexión)
+├── css/styles.css        Sistema de diseño
+├── js/config.js          ← Configura aquí SHEETS_URL y la clave del panel
+├── js/data.js            Recetas, ingredientes, precios y preguntas SUS
+├── js/illustrations.js   Ilustraciones de cada plato (SVG)
+├── js/app.js             Lógica de la app
+├── icons/                Íconos de la app
+└── google-sheets/Code.gs Script para recibir las encuestas
+```
+
+
+## Rediseño visual ComeSano 3.2
+
+Esta edición incorpora una dirección visual editorial cálida, con una paleta verde bosque, crema y terracota; una portada de descubrimiento; tarjetas y formularios refinados; y distribuciones adaptables para móvil, tablet y escritorio.
+
+También se amplió el vocabulario de ingredientes con equivalencias como palta/aguacate y camote/batata, y se añadieron dos recetas de demostración que utilizan esos ingredientes. Los valores nutricionales y precios añadidos siguen siendo referenciales y deben validarse antes de publicar.
+
+### Publicación
+
+- Para probar localmente, abre `index.html` mediante un servidor estático local (no directamente como archivo si deseas probar el modo offline).
+- Para publicar la aplicación completa, sube la carpeta `comesano` a un hosting estático HTTPS (por ejemplo, GitHub Pages, Netlify o similar).
+- En Google Sites, usa **Insertar → Incorporar → URL** y pega la dirección HTTPS de la aplicación ya publicada. Google Sites no sustituye el hosting de los archivos HTML/CSS/JS; funciona como página contenedora.
+- El modo PWA/service worker requiere HTTPS y puede no operar dentro de un iframe de Google Sites. La app seguirá siendo accesible desde su URL publicada.
+
+### Antes de producción
+
+Los costos y perfiles nutricionales del catálogo son datos de demostración. Sustituir por fuentes verificadas y revisar los textos legales, la política de privacidad y la integración de Google Sheets antes de recoger datos reales.
+
+
+## Mejoras de experiencia v3.3
+- Se incorporó un bloque de recomendaciones rápidas para orientar la búsqueda por momento u objetivo.
+- Se amplió el vocabulario de ingredientes con nombres regionales y sinónimos; las equivalencias se limitan a términos que identifican el mismo alimento.
+- Se añadió ordenamiento por menor tiempo para la recomendación de recetas rápidas.
+- Se actualizaron los estilos adaptables de las recomendaciones para móvil, tablet y escritorio.
+
+
+## Actualización visual y contenido
+- Portada renovada con ilustración del plato en movimiento suave y marca ComeSano destacada.
+- Se añadió una sección Manual para explicar el uso de la búsqueda, ingredientes, recetas y favoritos.
+- Se amplió el vocabulario con variantes y nombres alternativos de ingredientes.
+- Se incorporaron nuevas recetas caseras. Los costos y valores nutricionales siguen siendo referenciales y requieren validación antes de uso público.
