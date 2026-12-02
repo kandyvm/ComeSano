@@ -1,5 +1,5 @@
 'use strict';
-/* ComeSano v3.9.9 · Aplicación (SPA sin dependencias) */
+/* ComeSano v3.10.0 · Aplicación (SPA sin dependencias) */
 
 /* ---------- Utilidades ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -59,9 +59,11 @@ const S = {
   offlineSim: SS.get('cs_offline', false),
   session: LS.get('cs_session', null),
   pendingFav: SS.get('cs_pending_fav', null),
+  fCost: SS.get('cs_fcost', 0) || 0,
+  fTime: SS.get('cs_ftime', 0) || 0,
   lastRemoved: null,
 };
-const save = () => { SS.set('cs_sel', S.sel); SS.set('cs_quick_filter', S.quickFilter); SS.set('cs_sort', S.sort); SS.set('cs_offline', S.offlineSim); SS.set('cs_pending_fav', S.pendingFav); };
+const save = () => { SS.set('cs_sel', S.sel); SS.set('cs_quick_filter', S.quickFilter); SS.set('cs_sort', S.sort); SS.set('cs_offline', S.offlineSim); SS.set('cs_pending_fav', S.pendingFav); SS.set('cs_fcost', S.fCost); SS.set('cs_ftime', S.fTime); };
 const users = () => LS.get('cs_users', {});
 const setUsers = u => LS.set('cs_users', u);
 const me = () => (S.session ? users()[S.session] : null);
@@ -104,7 +106,9 @@ const SORTS = {
   time: { l: 'Menor tiempo', note: 'Primero las recetas que requieren menos minutos.',
     fn: (a, b) => a.r.min - b.r.min || b.m.pct - a.m.pct },
 };
-function results() {
+// Filtros de costo por porción y tiempo (v3.10). resultsBase() da la lista sin filtrar para mostrar «X de Y».
+function results() { return resultsBase().filter(x => (!S.fCost || x.c.per <= S.fCost) && (!S.fTime || x.r.min <= S.fTime)); }
+function resultsBase() {
   return RECIPES
     .filter(r => !S.quickFilter || (S.quickFilter === 'vegetariano' ? (r.tags || []).some(tag => tag === 'vegano' || tag === 'vegetariano') : (r.tags || []).includes(S.quickFilter)))
     .map(r => ({ r, m: matchOf(r), c: costOf(r) }))
@@ -226,7 +230,7 @@ const PHOTOS = {
   'pollo-plancha-ensalada': ['Gilled chicken breast salad.jpg', 'Sarkar Sayantan', 'CC BY-SA 4.0'],
   'avena-quinua-manzana': ['Apple cinnamon oatmeal.jpg', 'Shisma', 'CC BY 4.0'],
   'ensalada-quinua-palta': ['Quinoa Salad (5045982815).jpg', 'Geoff Peters', 'CC BY 2.0'],
-  // v3.9.9 · 16 fotos más, revisadas una por una (el plato coincide con la receta)
+  // v3.10.0 · 16 fotos más, revisadas una por una (el plato coincide con la receta)
   'tortilla-de-verduras': ['Vegetable Omelette with slice of bread and chutney.JPG', 'TriptaG', 'CC BY-SA 4.0'],
   'tortitas-atun': ['Fish Cakes (49849478523).jpg', 'Ross Dunn', 'CC BY-SA 2.0'],
   'avena-quinua-platano': ['Banana oatmeal.jpg', 'Shisma', 'CC BY 4.0'],
@@ -309,7 +313,8 @@ screens.manual = () => ({ nav:'cuenta', html:`<div class="sec page-title"><span 
     <article class="card manual-step"><span class="manual-num">03</span><div><h2 class="h2">Explora las recetas</h2><p class="body c2">Revisa cuánto coincide cada receta con tus ingredientes y qué productos te faltan.</p></div></article>
     <article class="card manual-step"><span class="manual-num">04</span><div><h2 class="h2">Elige y cocina</h2><p class="body c2">Abre una receta para ver cantidades, porciones, preparación, costo estimado e información nutricional. La «Lista de compras» junta lo que te falta para copiarlo o enviarlo por WhatsApp, y puedes tocar cada paso al terminarlo. Con el «Modo cocina» ves un paso a la vez, con letra grande y temporizador.</p></div></article>
     <article class="card manual-step"><span class="manual-num">05</span><div><h2 class="h2">Guarda tus favoritas</h2><p class="body c2">Puedes crear una cuenta para conservar tus recetas favoritas en este dispositivo.</p></div></article>
-    <article class="card manual-step"><span class="manual-num">06</span><div><h2 class="h2">Arma tu menú y ajusta precios</h2><p class="body c2">Toca «Agregar a mi menú» en varias recetas y obtén una sola lista de compras (Favoritos → Mi menú de la semana). En Mi cuenta → Mis precios puedes poner lo que cuesta cada ingrediente en tu mercado. También puedes escribir el nombre de un plato en el buscador.</p></div></article>
+    <article class="card manual-step"><span class="manual-num">06</span><div><h2 class="h2">Arma tu menú y ajusta precios</h2><p class="body c2">Con tu cuenta, toca «Agregar a mi menú» en varias recetas y obtén una sola lista de compras (Favoritos → Mi menú de la semana). En Mi cuenta → Mis precios puedes poner lo que cuesta cada ingrediente en tu mercado. También puedes escribir el nombre de un plato en el buscador.</p></div></article>
+    <article class="card manual-step"><span class="manual-num">07</span><div><h2 class="h2">Más ayudas</h2><p class="body c2">Si te falta un ingrediente, la receta te dice con qué reemplazarlo. En los resultados puedes filtrar por costo y tiempo. Califica las recetas que cocinaste (las verás en Favoritos), repite tu última búsqueda desde Buscar y activa «Letra grande» en Mi cuenta.</p></div></article>
     <div class="card"><h2 class="h2">Glosario: ¿qué significa cada término?</h2><dl class="gloss">${GLOSARIO.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div>
     <div class="card manual-tip"><h2 class="h2">Consejo</h2><p class="body c2">Si no encuentras un ingrediente, intenta con otro nombre. Por ejemplo, también puedes buscar palta como aguacate, camote como batata o vainita como ejote.</p></div>
     <div class="manual-actions">${btn('pri','Empezar a buscar recetas','data-act="go" data-to="buscar"')}${btn('sec','Ver la guía paso a paso','data-act="toguide"')}${btn('sec','Créditos de fotos y precios','data-act="go" data-to="creditos"')}</div>
@@ -425,11 +430,15 @@ function refreshPicker() {
     <div class="progress" aria-hidden="true">${[0, 1, 2, 3, 4].map(i => `<span class="${i < n ? 'on' : ''}"></span>`).join('')}</div>
     ${n ? `<div class="wrap">${S.sel.map(id => `<button type="button" class="chip sel" data-act="remove" data-ing="${id}" aria-label="Quitar ${INGREDIENTS[id].n}">${INGREDIENTS[id].n}${ic('x', GD, 18)}</button>`).join('')}</div>
       <div class="search-hint" role="status">${ic('info', GD, 19)}<span>${n < 3 ? `<strong>Te faltan ingredientes.</strong> Agrega ${3 - n} más (mínimo 3, máximo 5) para buscar recetas.` : `<strong>¡Listo para buscar!</strong> ${n < 5 ? 'Puedes agregar hasta 5 ingredientes para afinar el resultado.' : 'Buscaremos recetas que aprovechen la mayor cantidad posible de tus ingredientes.'}`}</span></div>`
-        : `<div class="empty-sel">${ic('leaf', S2, 20)}<span>Aún no agregas ingredientes.</span><button type="button" class="link" data-act="example">Probar con un ejemplo</button></div>`}`;
+        : `<div class="empty-sel">${ic('leaf', S2, 20)}<span>Aún no agregas ingredientes.</span><button type="button" class="link" data-act="example">Probar con un ejemplo</button></div>${lastSearchBtn()}`}`;
   const pop = POPULAR.filter(id => !S.sel.includes(id));
   $('#popbox').innerHTML = pop.length ? `<h2 class="h2">Populares en Arequipa</h2><div class="wrap">${pop.map(id => `<button type="button" class="chip sug" data-act="add" data-ing="${id}" ${n >= 5 ? 'disabled' : ''}>${ic('plus', G, 18)}${INGREDIENTS[id].n}</button>`).join('')}</div>` : '';
   $('#ctaslot').innerHTML = btn('pri', n >= 3 ? `Buscar recetas (${n} ingredientes)` : 'Buscar recetas', 'data-act="search"');
   fitDock();
+}
+function lastSearchBtn() {
+  const last = (LS.get('cs_last', []) || []).filter(id => INGREDIENTS[id]);
+  return last.length >= 3 ? `<button type="button" class="card repeat-last" data-act="repeatlast">${ic('clock', G, 22)}<span style="flex:1;text-align:left"><span class="body b-semi d-block">Repetir tu última búsqueda</span><span class="cap c2">${last.map(id => INGREDIENTS[id].n).join(', ')}</span></span>${ic('chevR', S2, 18)}</button>` : '';
 }
 function addIngSilent(id) { if (!S.sel.includes(id) && S.sel.length < 5) { S.sel.push(id); save(); } }
 function popHeart() {
@@ -451,7 +460,8 @@ function addIng(id) {
 
 screens.resultados = () => {
   if (S.sel.length < 3 && !S.quickFilter) return { redirect: 'buscar' };
-  const list = results();
+  const base = resultsBase(), list = results(), filt = !!(S.fCost || S.fTime);
+  if (S.sel.length >= 3) LS.set('cs_last', S.sel.slice()); // para «Repetir tu última búsqueda»
   return {
     nav: 'buscar',
     html: `${topbar('Recetas para ti', 'buscar')}
@@ -459,18 +469,27 @@ screens.resultados = () => {
         <button type="button" class="edit-btn" data-act="go" data-to="buscar">${ic('pencil', G, 18)}Editar búsqueda</button></div>
         ${S.sel.length ? `<div class="wrap">${S.sel.map(id => `<span class="tag">${ic('check', GD, 16)}${INGREDIENTS[id].n}</span>`).join('')}</div>` : ''}</div>
       ${offlineBanner()}
-      <div class="sec res-head"><h1 class="h1">${list.length} receta${list.length === 1 ? '' : 's'} encontrada${list.length === 1 ? '' : 's'}</h1>
+      <div class="sec res-head"><h1 class="h1">${filt ? `${list.length} de ${base.length} recetas` : `${list.length} receta${list.length === 1 ? '' : 's'} encontrada${list.length === 1 ? '' : 's'}`}</h1>
         <div class="res-tools">
           <div class="mini-ppl" role="group" aria-labelledby="pplMini"><span class="cap b-semi c2" id="pplMini">${ic('users', G, 16)} Personas</span>
             <div class="stepper sm"><button type="button" class="step-btn" data-act="people" data-d="-1" aria-label="Una persona menos" ${S.ppl <= 1 ? 'disabled' : ''}>−</button><output class="step-val" aria-live="polite">${S.ppl}</output><button type="button" class="step-btn" data-act="people" data-d="1" aria-label="Una persona más" ${S.ppl >= 12 ? 'disabled' : ''}>+</button></div></div>
           <label class="sort-sel"><span class="cap b-semi c2">Ordenar por</span><select id="sortSel">${Object.entries(SORTS).map(([k, o]) => `<option value="${k}" ${S.sort === k ? 'selected' : ''}>${o.l}</option>`).join('')}</select></label>
         </div>
+        <div class="res-filters" role="group" aria-label="Filtros">
+          <label class="sort-sel"><span class="cap b-semi c2">Costo por porción</span><select id="fCost">${[[0, 'Cualquiera'], [2, 'Hasta S/ 2'], [3, 'Hasta S/ 3'], [5, 'Hasta S/ 5']].map(([v, l]) => `<option value="${v}" ${S.fCost === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+          <label class="sort-sel"><span class="cap b-semi c2">Tiempo</span><select id="fTime">${[[0, 'Cualquiera'], [30, 'Hasta 30 min'], [45, 'Hasta 45 min'], [60, 'Hasta 1 hora']].map(([v, l]) => `<option value="${v}" ${S.fTime === v ? 'selected' : ''}>${l}</option>`).join('')}</select></label>
+        </div>
+        ${filt ? `<button type="button" class="link" data-act="clearfilters">Quitar filtros</button>` : ''}
         <p class="cap c2">${SORTS[S.sort].note} Costos y cantidades para ${S.ppl} ${S.ppl > 1 ? 'personas' : 'persona'}.</p>
         ${S.sort === 'cost' && list.length ? badge('ahorro', `Más económica: ${money(list[0].c.per)} por porción`) : ''}
         ${S.sel.length && list.some(x => !x.m.miss.length) ? `<div class="ready-note">${ic('check', W, 18)}<span><b>${list.filter(x => !x.m.miss.length).length} receta${list.filter(x => !x.m.miss.length).length > 1 ? 's' : ''} que puedes hacer ya</b> con lo que tienes en casa.</span></div>` : ''}</div>
-      <div class="sec list">${list.length ? list.map(recipeCard).join('') : `<div class="empty">${ic('search', S2, 40)}<p class="body c2 center">Aún no tenemos recetas con esos ingredientes. Agrega uno de los que más se usan en nuestras recetas:</p><div class="wrap" style="justify-content:center">${TOP_INGS.filter(id => !S.sel.includes(id)).slice(0, 5).map(id => `<button type="button" class="chip sug" data-act="addgo" data-ing="${id}">${ic('plus', G, 18)}${INGREDIENTS[id].n} · ${USE[id]} recetas</button>`).join('')}</div><div class="center">${btn('sec', 'Editar ingredientes', 'data-act="go" data-to="buscar"')}</div></div>`}</div>
+      <div class="sec list">${list.length ? list.map(recipeCard).join('') : filt && base.length ? `<div class="empty">${ic('search', S2, 40)}<p class="body c2 center">Ninguna receta cumple esos filtros. Hay ${base.length} receta${base.length > 1 ? 's' : ''} con tus ingredientes si quitas los filtros.</p><div class="center">${btn('sec', 'Quitar filtros', 'data-act="clearfilters"')}</div></div>` : `<div class="empty">${ic('search', S2, 40)}<p class="body c2 center">Aún no tenemos recetas con esos ingredientes. Agrega uno de los que más se usan en nuestras recetas:</p><div class="wrap" style="justify-content:center">${TOP_INGS.filter(id => !S.sel.includes(id)).slice(0, 5).map(id => `<button type="button" class="chip sug" data-act="addgo" data-ing="${id}">${ic('plus', G, 18)}${INGREDIENTS[id].n} · ${USE[id]} recetas</button>`).join('')}</div><div class="center">${btn('sec', 'Editar ingredientes', 'data-act="go" data-to="buscar"')}</div></div>`}</div>
       <div class="sec"><p class="cap c2">Costos orientativos con precios referenciales de mercados de Arequipa (${CFG.PRECIOS_FECHA}). Pueden variar según el mercado y el puesto.</p></div>`,
-    after() { $('#sortSel')?.addEventListener('change', e => { S.sort = e.target.value; save(); render(); announce(`Ordenado por ${SORTS[S.sort].l}`); }); },
+    after() {
+      $('#sortSel')?.addEventListener('change', e => { S.sort = e.target.value; save(); render(); announce(`Ordenado por ${SORTS[S.sort].l}`); });
+      const fil = (k, el) => el?.addEventListener('change', e => { S[k] = Number(e.target.value) || 0; save(); render(); announce(`${results().length} recetas con ese filtro`); });
+      fil('fCost', $('#fCost')); fil('fTime', $('#fTime'));
+    },
   };
 };
 
@@ -514,12 +533,12 @@ screens.receta = (arg) => {
 </div>
       <section class="sec" aria-labelledby="s1"><div class="card">
         <div class="row between"><h2 class="h2" id="s1">1. Ingredientes para ${ppl} persona${ppl > 1 ? 's' : ''}</h2>${hasSel ? `<span class="cap b-semi cv">Tienes ${m.have.length} de ${r.items.length}</span>` : ''}</div>
-        ${c.items.map(it => { const has = S.sel.includes(it.id); return `<div class="ing">${hasSel ? ic(has ? 'check' : 'alert', has ? G : TT) : ic('leaf', S2)}<div style="flex:1"><div class="body b-semi">${it.ing.n}</div><div class="cap c2">${fmtQty(it.q, it.ing.u)}${it.note ? ` · ${it.note}` : ''}</div></div>${hasSel ? (has ? badge('tiene', 'Lo tienes') : badge('falta', 'Te falta')) : ''}</div>`; }).join('')}
+        ${c.items.map(it => { const has = S.sel.includes(it.id), sub = has ? null : subOf(it.id); return `<div class="ing">${hasSel ? ic(has ? 'check' : 'alert', has ? G : TT) : ic('leaf', S2)}<div style="flex:1"><div class="body b-semi">${it.ing.n}</div><div class="cap c2">${fmtQty(it.q, it.ing.u)}${it.note ? ` · ${it.note}` : ''}</div>${sub ? `<div class="cap sub-line ${sub.mine ? 'mine' : ''}">${ic(sub.mine ? 'check' : 'info', sub.mine ? G : S2, 15)}${sub.mine ? `Puedes usar tu ${esc(sub.mine)} en su lugar` : `Se puede reemplazar por ${esc(sub.txt)}`}</div>` : ''}</div>${hasSel ? (has ? badge('tiene', 'Lo tienes') : badge('falta', 'Te falta')) : ''}</div>`; }).join('')}
         <div class="row cap c2" style="align-items:flex-start;gap:10px">${ic('pkg', S2, 20)}Despensa básica incluida: agua, sal, aceite y pimienta.</div></div></section>
       ${buy.length ? `<section class="sec" aria-labelledby="sbuy"><div class="card buy-card">
         <div class="row between"><h2 class="h2" id="sbuy">${ic('cart', G, 22)} Lista de compras</h2><span class="cap b-semi cv">${buy.length} ${buy.length > 1 ? 'productos' : 'producto'}</span></div>
         <p class="cap c2">${hasSel ? 'Solo lo que te falta' : 'Todos los ingredientes'} para ${ppl} persona${ppl > 1 ? 's' : ''}, como se vende en el mercado: por unidad, atado, lata o ¼ kg (mínimo S/ ${BUY_MIN.toFixed(2)} por producto).</p>
-        <ul class="buy-list">${buy.map(it => `<li><span class="body">${it.ing.n} <span class="cap c2 d-block">Compra ${it.buyLbl} · la receta usa ${fmtQty(it.q, it.ing.u)}</span></span><span class="body b-semi">${money(it.pay)}</span></li>`).join('')}
+        <ul class="buy-list">${buy.map(it => `<li><span class="body">${it.ing.n} <span class="cap c2 d-block">Compra ${it.buyLbl} · la receta usa ${fmtQty(it.q, it.ing.u)}${subOf(it.id)?.mine ? ` · o usa tu ${esc(subOf(it.id).mine)}` : ''}</span></span><span class="body b-semi">${money(it.pay)}</span></li>`).join('')}
           <li class="buy-total"><span class="body b-semi">Pagarías aprox.</span><span class="body b-bold">${money(buyTotal)}</span></li></ul>
         <p class="cap c2">De eso, la receta usa ${money(useTotal)}; lo demás te queda para otra comida.</p>
         <div class="buy-actions"><button type="button" class="btn btn-sec" data-act="copylist" data-txt="${esc(buyTxt)}">${ic('copy', G, 20)}Copiar lista</button>
@@ -535,19 +554,20 @@ screens.receta = (arg) => {
       <section class="sec" aria-labelledby="s4"><div class="card"><h2 class="h2" id="s4">4. Perfil nutricional por porción</h2><p class="cap c2">Valores para <b>1 porción</b> (1 plato), sin importar para cuántas personas cocines. <button type="button" class="link" data-act="glosario">¿Qué significa cada uno?</button></p><p class="cap c2">Referencia: Tablas Peruanas de Composición de Alimentos (CENAN/INS). En el sistema final, cada receta se publica solo tras la validación de un Auditor Nutricional colegiado (simulada en este prototipo).</p>
         <div class="wrap" style="gap:12px">${nutr.map(([l, v]) => `<div class="tile"><div class="cap b-semi c2">${l}</div><div class="v">${v}</div></div>`).join('')}
           <div class="tile hl"><div class="row cap b-semi cv" style="gap:6px">${ic('award', GD, 18)}Hierro</div><div class="v">${r.nut.fe.toFixed(1)} mg</div></div></div>
-        <div class="seal">${ic('shield', GD)}<span>Valores nutricionales referenciales para la prueba de usabilidad. Requieren revisión de un nutricionista antes de publicar.</span></div></div></section>`,
+        <div class="seal">${ic('shield', GD)}<span>Valores nutricionales referenciales para la prueba de usabilidad. Requieren revisión de un nutricionista antes de publicar.</span></div></div></section>
+      ${rateCard(r)}`,
   };
 };
 
 screens.acceso = (arg, q) => {
   REC.step = 1;
   const modo = q.get('modo') === 'login' ? 'login' : 'registro', reg = modo === 'registro';
-  const r = S.pendingFav ? R_BY_ID[S.pendingFav] : null;
+  const r = S.pendingFav ? R_BY_ID[S.pendingFav] : null, pm = SS.get('cs_pending_menu', null), rm = pm && R_BY_ID[pm.id], pr = SS.get('cs_pending_rate', null), rr = pr && R_BY_ID[pr.id];
   return {
     html: `<div class="close-row"><button type="button" class="iconbtn" aria-label="Cerrar" data-act="back">${ic('x', K)}</button></div>
       <div class="sec" style="gap:8px"><span class="logo-mark">${ic('bowl', W, 24)}</span>
-        <h1 class="h1">${reg ? (r ? 'Guarda tus recetas favoritas' : 'Crea tu cuenta') : '¡Hola de nuevo!'}</h1>
-        <p class="body c2">${r ? `${reg ? 'Crea tu cuenta gratis para guardar' : 'Inicia sesión para guardar'} «${esc(r.t)}» y verla incluso sin internet.` : (reg ? 'Es gratis. Guarda recetas y míralas incluso sin internet.' : 'Inicia sesión para ver tus recetas guardadas.')}</p></div>
+        <h1 class="h1">${rr ? 'Califica tus recetas' : rm ? 'Arma tu menú de la semana' : reg ? (r ? 'Guarda tus recetas favoritas' : 'Crea tu cuenta') : '¡Hola de nuevo!'}</h1>
+        <p class="body c2">${rr ? `${reg ? 'Crea tu cuenta gratis' : 'Inicia sesión'} para guardar tu calificación de «${esc(rr.t)}».` : rm ? `${reg ? 'Crea tu cuenta gratis' : 'Inicia sesión'} para agregar «${esc(rm.t)}» a tu menú y obtener una sola lista de compras.` : r ? `${reg ? 'Crea tu cuenta gratis para guardar' : 'Inicia sesión para guardar'} «${esc(r.t)}» y verla incluso sin internet.` : (reg ? 'Es gratis. Guarda recetas y míralas incluso sin internet.' : 'Inicia sesión para ver tus recetas guardadas.')}</p></div>
       <div class="sec"><div class="tabs" role="tablist">
         <button type="button" role="tab" aria-selected="${reg}" class="${reg ? 'on' : ''}" data-act="mode" data-mode="registro">Crear Cuenta</button>
         <button type="button" role="tab" aria-selected="${!reg}" class="${!reg ? 'on' : ''}" data-act="mode" data-mode="login">Iniciar Sesión</button></div></div>
@@ -596,7 +616,17 @@ async function submitAuth(reg) {
   }
   S.session = em; LS.set('cs_session', em);
   const pend = S.pendingFav; S.pendingFav = null; save();
-  if (pend) {
+  const pm = SS.get('cs_pending_menu', null); SS.del('cs_pending_menu');
+  const pr = SS.get('cs_pending_rate', null); SS.del('cs_pending_rate');
+  if (pr && R_BY_ID[pr.id]) {
+    const rm = rates(); rm[pr.id] = { s: pr.s, d: new Date().toISOString() }; setRates(rm);
+    replace('receta/' + pr.id);
+    toast(`Calificaste «${R_BY_ID[pr.id].t}» con ${pr.s} estrella${pr.s > 1 ? 's' : ''}.`, { label: 'Ver en Favoritos', to: 'favoritos' });
+  } else if (pm && R_BY_ID[pm.id]) {
+    if (!inMenu(pm.id)) setMenu([...menu(), { id: pm.id, ppl: pm.ppl || 1 }]);
+    replace('receta/' + pm.id);
+    toast(`Agregada a tu menú para ${pm.ppl || 1} persona${(pm.ppl || 1) > 1 ? 's' : ''}.`, { label: 'Ver mi menú', to: 'menu' });
+  } else if (pend) {
     if (!isFav(pend)) setFavs([...favs(), pend]);
     replace('receta/' + pend); setTimeout(popHeart, 60);
     toast('Receta guardada. Podrás verla desde este dispositivo.', { label: 'Ver mis favoritos', to: 'favoritos' });
@@ -608,13 +638,14 @@ async function submitAuth(reg) {
 
 screens.favoritos = () => {
   const menuLink = `<div class="sec"><button type="button" class="card menu-link" data-act="go" data-to="menu">${ic('cart', G, 24)}<span style="flex:1;text-align:left"><span class="body b-semi d-block">Mi menú de la semana</span><span class="cap c2">${menu().length ? `${menu().length} receta${menu().length > 1 ? 's' : ''} · una sola lista de compras` : 'Junta recetas y arma una sola lista de compras'}</span></span>${ic('chevR', S2, 18)}</button></div>`;
-  if (!S.session) return { nav: 'favoritos', html: `<div class="sec page-title"><div class="row between"><h1 class="h1">Mis favoritos</h1></div></div>${menuLink}${gate('Guarda tus recetas favoritas', 'Crea una cuenta gratis para guardar recetas y verlas incluso sin internet.')}` };
+  if (!S.session) return { nav: 'favoritos', html: `<div class="sec page-title"><div class="row between"><h1 class="h1">Mis favoritos</h1></div></div>${gate('Guarda tus recetas favoritas', 'Crea una cuenta gratis para guardar recetas, armar tu menú de la semana y verlas incluso sin internet.')}` };
   const list = favs().map(id => R_BY_ID[id]).filter(Boolean), off = isOffline();
   return {
     nav: 'favoritos',
     html: `<div class="sec page-title"><div class="row between"><h1 class="h1">Mis favoritos</h1></div><p class="body c2">${list.length} receta${list.length === 1 ? '' : 's'} guardada${list.length === 1 ? '' : 's'} en este dispositivo</p></div>${menuLink}
       <div class="sec">${off ? `<div class="card status off"><div class="row body b-semi" style="align-items:flex-start;gap:10px">${ic('wifiOff', O)}<span style="flex:1">Modo Sin Conexión (Offline) — Mostrando recetas guardadas en tu dispositivo</span></div>${S.offlineSim ? btn('sec', `${ic('wifi', G, 20)}Volver a conectarme`, 'data-act="online"') : '<p class="cap">Se reconectará automáticamente cuando vuelva tu internet.</p>'}</div>`
         : `<div class="card status on"><div class="row body b-semi cv" style="gap:10px"><span class="dot"></span>Guardado en este dispositivo</div>${btn('sec', `${ic('wifiOff', G, 20)}Simular modo sin internet`, 'data-act="offline"')}</div>`}</div>
+      ${ratedList().length ? `<div class="sec"><div class="card cooked-card"><h2 class="h2">Recetas que cocinaste</h2><ul class="cooked-list">${ratedList().map(x => `<li><button type="button" class="cooked-row" data-act="go" data-to="receta/${x.r.id}"><span class="body b-semi" style="flex:1;text-align:left">${esc(x.r.t)}</span><span class="stars-txt" aria-label="${x.s} de 5 estrellas">${starsTxt(x.s)}</span></button></li>`).join('')}</ul></div></div>` : ''}
       <div class="sec list">${list.length ? list.map(r => { const c = costOf(r); return `<article class="fcard"><div class="fcard-top"><div class="fthumb" style="background:${r.art.bg};position:relative">${foodArt(r, { noSteam: true })}${photo(r, 200)}</div>
           <div style="flex:1;min-width:0"><h2 class="h2">${esc(r.t)}</h2><p class="body c2">${money(c.total)} · ${r.por} porciones · ${r.nut.kcal} kcal</p></div></div>
           ${badge('off', 'Disponible sin conexión')}
@@ -624,8 +655,10 @@ screens.favoritos = () => {
 };
 
 screens.cuenta = () => {
-  const helpLinks = `<div class="sec"><div class="card account-links"><h2 class="h2">Ayuda y participación</h2>
-    ${btn('sec', `${ic('clip', G, 20)}Mi menú de la semana${menu().length ? ` (${menu().length})` : ''}${ic('chevR', S2, 18)}`, 'data-act="go" data-to="menu"')}
+  const helpLinks = `<div class="sec"><div class="card"><div class="opt-row"><div style="flex:1"><div class="body b-semi" id="bigLbl">Letra grande</div><div class="cap c2">Agranda el texto y los botones de toda la app en este dispositivo.</div></div>
+      <button type="button" class="toggle" role="switch" aria-checked="${bigText()}" aria-labelledby="bigLbl" data-act="bigtext"></button></div></div></div>
+    <div class="sec"><div class="card account-links"><h2 class="h2">Ayuda y participación</h2>
+    ${S.session ? btn('sec', `${ic('clip', G, 20)}Mi menú de la semana${menu().length ? ` (${menu().length})` : ''}${ic('chevR', S2, 18)}`, 'data-act="go" data-to="menu"') : ''}
     ${btn('sec', `${ic('coins', G, 20)}Mis precios${ic('chevR', S2, 18)}`, 'data-act="go" data-to="precios"')}
     ${btn('sec', `${ic('clip', G, 20)}Manual de uso${ic('chevR', S2, 18)}`, 'data-act="go" data-to="manual"')}
     ${btn('sec', `${ic('info', G, 20)}Información de la cuenta y privacidad${ic('chevR', S2, 18)}`, 'data-act="go" data-to="privacidad"')}
@@ -644,7 +677,7 @@ screens.cuenta = () => {
           <button type="button" class="toggle" role="switch" aria-checked="${!!u.optOut}" aria-labelledby="opLbl" data-act="optout"></button></div>
         ${btn('sec', `${ic('download', G, 20)}Descargar mis datos (JSON)`, 'data-act="export"')}<p class="cap c2">Incluye tu correo, tus favoritos y tus preferencias de privacidad.</p></div></div>
       ${helpLinks}
-      <div class="sec"><div class="card danger">${btn('pel', 'Eliminar mi cuenta definitivamente', 'data-act="delete"')}<p class="cap">Derecho de cancelación (Ley N.º 29733). Se borrarán tu correo, tus favoritos y tus preferencias.</p></div></div>
+      <div class="sec"><div class="card danger">${btn('pel', 'Eliminar mi cuenta definitivamente', 'data-act="delete"')}<p class="cap">Derecho de cancelación (Ley N.º 29733). Se borrarán tu correo, tus favoritos, tu menú, tus calificaciones y tus preferencias.</p></div></div>
       <div class="sec">${btn('txt', `${ic('logout', G, 20)}Cerrar sesión`, 'data-act="logout"')}</div>`,
   };
 };
@@ -937,6 +970,8 @@ screens.seguridad = () => {
         const old = S.session, fv = LS.get('cs_favs_' + old, []);
         all[em] = u; delete all[old]; setUsers(all);
         LS.set('cs_favs_' + em, fv); LS.del('cs_favs_' + old);
+        LS.set('cs_menu_' + em, LS.get('cs_menu_' + old, [])); LS.del('cs_menu_' + old);
+        LS.set('cs_rates_' + em, LS.get('cs_rates_' + old, {})); LS.del('cs_rates_' + old);
         S.session = em; LS.set('cs_session', em);
         replace('cuenta'); toast(`Correo actualizado. Enviamos un aviso a ${em} (simulado).`);
       });
@@ -1085,7 +1120,7 @@ const actions = {
   fav: el => {
     const id = el.dataset.id;
     if (isFav(id)) { toast('Esta receta ya está en tus Favoritos.'); return; }
-    if (!S.session) { S.pendingFav = id; save(); go('acceso?modo=registro'); return; }
+    if (!S.session) { S.pendingFav = id; SS.del('cs_pending_menu'); SS.del('cs_pending_rate'); save(); go('acceso?modo=registro'); return; }
     setFavs([...favs(), id]); render(); popHeart();
     toast('Receta guardada. Podrás verla desde este dispositivo.', { label: 'Ver mis favoritos', to: 'favoritos' });
   },
@@ -1112,16 +1147,16 @@ const actions = {
   optout: () => { const all = users(), u = all[S.session]; u.optOut = !u.optOut; setUsers(all); render(); toast(u.optOut ? 'Listo: no usaremos tus datos para estadísticas.' : 'Preferencia actualizada.'); },
   export: () => {
     const u = me();
-    const data = { app: 'ComeSano v3.9.9', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
+    const data = { app: 'ComeSano v3.10.0', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, calificaciones: ratedList().map(x => ({ id: x.r.id, receta: x.r.t, estrellas: x.s, fecha: x.d })), menu_semana: menu().map(x => ({ id: x.id, receta: R_BY_ID[x.id]?.t, personas: x.ppl })), favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
     download('comesano_mis_datos.json', JSON.stringify(data, null, 2), 'application/json');
     toast('Descargamos «comesano_mis_datos.json» con tus datos.');
   },
   delete: async () => {
     if (await dialog({ icon: 'alert', danger: true, title: '¿Eliminar tu cuenta definitivamente?', body: 'Se borrarán tu correo, tus recetas favoritas y tus preferencias. Esta acción no se puede deshacer.', ok: 'Sí, eliminar mi cuenta' })) {
-      const all = users(); delete all[S.session]; setUsers(all); LS.del('cs_favs_' + S.session); LS.del('cs_session'); S.session = null; replace('eliminada');
+      const all = users(); delete all[S.session]; setUsers(all); LS.del('cs_favs_' + S.session); LS.del('cs_menu_' + S.session); LS.del('cs_rates_' + S.session); LS.del('cs_session'); S.session = null; replace('eliminada');
     }
   },
-  logout: async () => { if (await dialog({ icon: 'logout', title: '¿Cerrar sesión?', body: 'Tus favoritos seguirán guardados en este dispositivo.', ok: 'Cerrar sesión' })) { LS.del('cs_session'); S.session = null; replace('buscar'); toast('Cerraste sesión.'); } },
+  logout: async () => { if (await dialog({ icon: 'logout', title: '¿Cerrar sesión?', body: 'Tus favoritos y tu menú seguirán guardados en este dispositivo.', ok: 'Cerrar sesión' })) { LS.del('cs_session'); S.session = null; replace('buscar'); toast('Cerraste sesión.'); } },
   closetoast: () => { $('#toast').innerHTML = ''; fitDock(); },
   csv: el => {
     const k = el.dataset.kind, q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
@@ -1143,7 +1178,7 @@ const actions = {
   resetapp: async () => {
     if (await dialog({ icon: 'info', title: '¿Reiniciar para el siguiente participante?', body: 'Se cierra la sesión y se limpian los ingredientes elegidos. Las cuentas creadas y las respuestas de la encuesta se conservan.', ok: 'Reiniciar' })) {
       LS.del('cs_session'); S.session = null; S.sel = []; S.quickFilter = null; S.sort = 'coin'; S.offlineSim = false; S.pendingFav = null; save();
-      ['cs_welcomed', 'cs_participant', 'cs_panel_ok', 'cs_cook', 'cs_steps', 'cs_menu_all'].forEach(k => SS.del(k)); LS.del('cs_prices'); LS.del('cs_menu'); applyMyPrices(); replace('bienvenida');
+      ['cs_welcomed', 'cs_participant', 'cs_panel_ok', 'cs_cook', 'cs_steps', 'cs_menu_all'].forEach(k => SS.del(k)); LS.del('cs_prices'); LS.del('cs_last'); LS.del('cs_font'); applyFont(); SS.del('cs_pending_menu'); SS.del('cs_pending_rate'); S.fCost = 0; S.fTime = 0; save(); applyMyPrices(); replace('bienvenida');
     }
   },
 };
@@ -1156,7 +1191,7 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('click', e => { const dd = $('#dd'); if (dd && !e.target.closest('.search-wrap')) dd.hidden = true; });
 
-/* ===================== v3.9.9 · Mis precios, búsqueda de platos, modo cocina y menú de la semana ===================== */
+/* ===================== v3.10.0 · Mis precios, búsqueda de platos, modo cocina y menú de la semana ===================== */
 
 /* ---------- Mis precios: cada persona puede poner lo que cuesta un ingrediente en su mercado ---------- */
 const BASE_P = Object.fromEntries(Object.entries(INGREDIENTS).map(([k, v]) => [k, v.p]));
@@ -1276,8 +1311,10 @@ screens.cocinar = (arg) => {
 };
 
 /* ---------- Mi menú de la semana: varias recetas y una sola lista de compras ---------- */
-const menu = () => { const m = LS.get('cs_menu', []); return Array.isArray(m) ? m.filter(x => x && R_BY_ID[x.id]) : []; };
-const setMenu = m => LS.set('cs_menu', m);
+// El menú es de cada cuenta (como Favoritos): sin sesión no se guarda.
+const menu = () => { if (!S.session) return []; const m = LS.get('cs_menu_' + S.session, []); return Array.isArray(m) ? m.filter(x => x && R_BY_ID[x.id]) : []; };
+const setMenu = m => { if (S.session) LS.set('cs_menu_' + S.session, m); };
+LS.del('cs_menu'); // menú sin cuenta de la v3.10.0
 const inMenu = id => menu().some(x => x.id === id);
 function menuList(excludeMine) {
   const acc = {};
@@ -1285,6 +1322,7 @@ function menuList(excludeMine) {
   return Object.entries(acc).map(([id, q]) => buyItem({ id, q, ing: INGREDIENTS[id], c: r2(q * INGREDIENTS[id].p) })).sort((a, b) => b.pay - a.pay);
 }
 screens.menu = () => {
+  if (!S.session) return { nav: 'favoritos', html: `${topbar('Mi menú de la semana', 'favoritos')}${gate('Arma tu menú de la semana', 'Inicia sesión o crea una cuenta gratis para juntar recetas y obtener una sola lista de compras.')}` };
   const m = menu(), excl = S.sel.length > 0 && SS.get('cs_menu_all', false) !== true, list = m.length ? menuList(excl) : [];
   const total = r2(list.reduce((a, b) => a + b.pay, 0)), use = r2(list.reduce((a, b) => a + b.c, 0)), porciones = m.reduce((a, b) => a + b.ppl, 0);
   const txt = [`*Mi menú de la semana* — ComeSano`, ...m.map(x => `• ${R_BY_ID[x.id].t} (${x.ppl} persona${x.ppl > 1 ? 's' : ''})`), '', '*Lista de compras:*', ...list.map(it => `• ${it.ing.n}: ${it.buyLbl} — ${money(it.pay)}`), `Total aprox.: ${money(total)}`].join('\n');
@@ -1317,11 +1355,62 @@ Object.assign(actions, {
   starttimer: el => { startTimer(Number(el.dataset.min), el.dataset.lbl, parse().arg); announce(`Temporizador de ${el.dataset.min} minutos iniciado.`); },
   stoptimer: () => { clearInterval(COOK.timer); COOK.end = 0; paintTimer(); announce('Temporizador detenido.'); },
   cookstep: el => { const id = parse().arg, r = R_BY_ID[id], st = SS.get('cs_cook', {}) || {}; const i = Math.min(r.steps.length - 1, Math.max(0, (st.id === id ? st.i || 0 : 0) + Number(el.dataset.d))); SS.set('cs_cook', { id, i }); const all = SS.get('cs_steps', {}) || {}; if (Number(el.dataset.d) > 0) { all[id] = [...new Set([...(all[id] || []), i - 1])]; SS.set('cs_steps', all); } render(); window.scrollTo(0, 0); },
-  cookdone: el => { const id = el.dataset.id, r = R_BY_ID[id], all = SS.get('cs_steps', {}) || {}; all[id] = r.steps.map((_, k) => k); SS.set('cs_steps', all); SS.del('cs_cook'); keepAwake(false); go('receta/' + id); setTimeout(() => toast('¡Buen provecho! Marcamos todos los pasos como hechos.'), 80); },
-  menuadd: el => { const id = el.dataset.id, m = menu(); if (m.some(x => x.id === id)) { setMenu(m.filter(x => x.id !== id)); render(); toast('Quitada de tu menú.'); return; } m.push({ id, ppl: S.ppl }); setMenu(m); render(); toast(`Agregada a tu menú para ${S.ppl} persona${S.ppl > 1 ? 's' : ''}.`, { label: 'Ver mi menú', to: 'menu' }); },
+  cookdone: el => { const id = el.dataset.id, r = R_BY_ID[id], all = SS.get('cs_steps', {}) || {}; all[id] = r.steps.map((_, k) => k); SS.set('cs_steps', all); SS.del('cs_cook'); keepAwake(false); go('receta/' + id); setTimeout(() => { toast('¡Buen provecho! Marcamos todos los pasos como hechos. ¿Qué tal te quedó? Califícala al final de la receta.'); $('#srate')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, 120); },
+  menuadd: el => {
+    const id = el.dataset.id;
+    if (!S.session) { S.pendingFav = null; SS.del('cs_pending_rate'); SS.set('cs_pending_menu', { id, ppl: S.ppl }); save(); go('acceso?modo=registro'); return; }
+    const m = menu(); if (m.some(x => x.id === id)) { setMenu(m.filter(x => x.id !== id)); render(); toast('Quitada de tu menú.'); return; } m.push({ id, ppl: S.ppl }); setMenu(m); render(); toast(`Agregada a tu menú para ${S.ppl} persona${S.ppl > 1 ? 's' : ''}.`, { label: 'Ver mi menú', to: 'menu' }); },
   menurm: el => { setMenu(menu().filter(x => x.id !== el.dataset.id)); render(); },
   menuppl: el => { const m = menu(), it = m.find(x => x.id === el.dataset.id); if (it) { it.ppl = Math.min(12, Math.max(1, it.ppl + Number(el.dataset.d))); setMenu(m); const y = window.scrollY; render(); window.scrollTo(0, y); } },
   menuclear: async () => { if (await dialog({ icon: 'trash', danger: true, title: '¿Vaciar el menú?', body: 'Se quitan todas las recetas de tu menú de la semana.', ok: 'Sí, vaciar', cancel: 'Cancelar' })) { setMenu([]); render(); } },
+});
+
+/* ===================== v3.10 · Sustitutos, calificaciones, filtros, letra grande y repetir búsqueda ===================== */
+
+/* ---------- Sustitutos: si falta un ingrediente, qué se puede usar; si ya tienes uno, se destaca ---------- */
+function subOf(id) {
+  const opts = (SUBS[id] || []).filter(k => INGREDIENTS[k]);
+  const mine = opts.find(k => S.sel.includes(k));
+  if (mine) return { mine: INGREDIENTS[mine].n.toLowerCase(), txt: '' };
+  if (opts.length) return { mine: null, txt: opts.map(k => INGREDIENTS[k].n.toLowerCase()).join(' o ') };
+  return SUBS_TXT[id] ? { mine: null, txt: SUBS_TXT[id] } : null;
+}
+
+/* ---------- Calificaciones: «¿La cocinaste?» (de cada cuenta, como Favoritos) ---------- */
+const rates = () => { if (!S.session) return {}; const m = LS.get('cs_rates_' + S.session, {}); return m && typeof m === 'object' ? m : {}; };
+const setRates = m => { if (S.session) LS.set('cs_rates_' + S.session, m); };
+const starsTxt = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+const RATE_LBL = ['', 'No me gustó', 'Regular', 'Buena', 'Muy buena', '¡Excelente!'];
+function rateCard(r) {
+  const cur = rates()[r.id];
+  return `<section class="sec" aria-labelledby="srate"><div class="card rate-card">
+    <h2 class="h2" id="srate">${cur ? '¿Qué tal te quedó?' : '¿La cocinaste?'}</h2>
+    <p class="cap c2">${cur ? `La calificaste el ${fmtDate(cur.d)} · ${RATE_LBL[cur.s]}. Puedes cambiarla.` : S.session ? 'Califícala para recordar qué recetas te gustaron. Las verás en Favoritos.' : 'Inicia sesión para calificarla y recordar qué recetas te gustaron.'}</p>
+    <div class="stars" role="radiogroup" aria-label="Calificación de ${esc(r.t)}">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="star ${cur && n <= cur.s ? 'on' : ''}" role="radio" aria-checked="${!!cur && cur.s === n}" aria-label="${n} estrella${n > 1 ? 's' : ''}: ${RATE_LBL[n]}" data-act="rate" data-id="${r.id}" data-s="${n}">★</button>`).join('')}</div>
+    ${cur ? `<button type="button" class="link" data-act="unrate" data-id="${r.id}">Quitar calificación</button>` : ''}
+  </div></section>`;
+}
+function ratedList() {
+  const m = rates();
+  return Object.entries(m).filter(([id]) => R_BY_ID[id]).sort((a, b) => b[1].s - a[1].s || (b[1].d > a[1].d ? 1 : -1)).map(([id, v]) => ({ r: R_BY_ID[id], ...v }));
+}
+
+/* ---------- Letra grande (preferencia de este dispositivo) ---------- */
+const bigText = () => LS.get('cs_font', '') === 'big';
+const applyFont = () => document.documentElement.classList.toggle('big-text', bigText());
+applyFont();
+
+Object.assign(actions, {
+  clearfilters: () => { S.fCost = 0; S.fTime = 0; save(); render(); announce('Filtros quitados.'); },
+  repeatlast: () => { const last = (LS.get('cs_last', []) || []).filter(id => INGREDIENTS[id]).slice(0, 5); if (last.length < 3) return; S.sel = last; S.quickFilter = null; save(); go('resultados'); },
+  rate: el => {
+    const id = el.dataset.id, s = Number(el.dataset.s);
+    if (!S.session) { S.pendingFav = null; SS.del('cs_pending_menu'); SS.set('cs_pending_rate', { id, s }); save(); go('acceso?modo=registro'); return; }
+    const m = rates(); m[id] = { s, d: new Date().toISOString() }; setRates(m);
+    const y = window.scrollY; render(); window.scrollTo(0, y); toast(`Calificaste «${R_BY_ID[id].t}» con ${s} estrella${s > 1 ? 's' : ''}.`, { label: 'Ver en Favoritos', to: 'favoritos' });
+  },
+  unrate: el => { const m = rates(); delete m[el.dataset.id]; setRates(m); const y = window.scrollY; render(); window.scrollTo(0, y); announce('Calificación quitada.'); },
+  bigtext: () => { LS.set('cs_font', bigText() ? '' : 'big'); applyFont(); render(); announce(bigText() ? 'Letra grande activada.' : 'Letra normal.'); },
 });
 
 /* ---------- Inicio ---------- */

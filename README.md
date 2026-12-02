@@ -1,4 +1,4 @@
-# ComeSano v3.9.9 · Prototipo navegable de alta fidelidad
+# ComeSano v3.10.0 · Prototipo navegable de alta fidelidad
 
 **Demo en línea:** https://comesano-arequipa.netlify.app/
 
@@ -13,13 +13,27 @@
 - Recetas corregidas: ingredientes que faltaban en la lista (ajo, cebolla, pan, galletas, maní) y recetas tradicionales ajustadas (adobo con ají panca, ají de gallina con pan, ocopa con maní y galleta).
 - Se quitaron ingredientes repetidos.
 
+### Versión 3.10.0 (más ayudas para el usuario)
+
+- **Sustitutos de ingredientes**: si falta un ingrediente, la receta dice con qué reemplazarlo (alverjas → vainita o habas, arroz → quinua, culantro → perejil…). Si ya tienes el reemplazo entre tus ingredientes, lo destaca: «Puedes usar tu vainita en su lugar».
+- **«¿La cocinaste?»**: calificación de 1 a 5 estrellas en cada receta, guardada en la cuenta. En Favoritos aparece «Recetas que cocinaste». Al terminar el modo cocina se invita a calificar.
+- **Filtros en resultados**: costo por porción (hasta S/ 2, 3 o 5) y tiempo (hasta 30, 45 o 60 min), con el conteo «X de Y recetas» y un botón para quitar filtros.
+- **Letra grande**: interruptor en Mi cuenta que agranda el texto y los botones de toda la app (sin desbordes en celulares de 360 px).
+- **Repetir tu última búsqueda**: en Buscar aparece un acceso para volver a usar los ingredientes de la búsqueda anterior.
+- «Reiniciar la app para el siguiente participante» también borra la última búsqueda, los filtros y la letra grande.
+
+### Versión 3.9.10
+
+- «Mi menú de la semana» ahora requiere iniciar sesión, igual que Favoritos: cada cuenta tiene su propio menú. Si alguien sin sesión toca «Agregar a mi menú», la app le pide crear su cuenta y después agrega la receta sola. El menú se mueve al cambiar de correo, se incluye al descargar los datos y se borra al eliminar la cuenta.
+- El modo cocina y Mis precios siguen disponibles sin sesión.
+
 ### Versión 3.9.9 (nuevas funciones)
 
 - **Mis precios** (Mi cuenta → Mis precios): cada persona puede escribir cuánto cuesta un ingrediente en su mercado. Se guarda en el dispositivo y recalcula costos, resultados y listas de compras; en la receta aparece «tu precio».
 - **Buscar por nombre de plato**: al escribir «ají de gallina» o «rocoto» aparecen los platos con ese nombre. Los ingredientes siguen funcionando igual (Enter agrega el ingrediente; solo abre un plato si lo escrito es claramente su nombre).
 - **Modo cocina**: un paso a la vez con letra grande, la pantalla se mantiene encendida y un botón de temporizador cuando el paso dice el tiempo (suena y vibra al terminar).
-- **Mi menú de la semana** (Favoritos → Mi menú): se agregan varias recetas, cada una con sus personas, y se obtiene una sola lista de compras sumada, como se compra en el mercado, para copiar o enviar por WhatsApp.
-- «Reiniciar la app para el siguiente participante» también borra los precios propios y el menú.
+- **Mi menú de la semana** (Favoritos → Mi menú, con sesión iniciada desde la v3.9.10): se agregan varias recetas, cada una con sus personas, y se obtiene una sola lista de compras sumada, como se compra en el mercado, para copiar o enviar por WhatsApp.
+- «Reiniciar la app para el siguiente participante» también borra los precios propios.
 
 ### Versión 3.9.8 (lista de compras realista)
 

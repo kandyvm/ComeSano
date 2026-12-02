@@ -1,4 +1,4 @@
-/* ComeSano v3.9.9 · Catálogo de demostración para la prueba de usabilidad.
+/* ComeSano v3.10.0 · Catálogo de demostración para la prueba de usabilidad.
    Precios de demostración por kg (o litro) y valores
    nutricionales por porción: son datos de DEMOSTRACIÓN, no una cotización ni validación profesional. Antes de publicar la
    versión final, reemplácelos por los datos oficiales (SISAP-MIDAGRI y
@@ -1014,7 +1014,7 @@ const GLOSARIO = [
   for (const [id, list] of Object.entries(quitar)) if (INGREDIENTS[id]) INGREDIENTS[id].syn = (INGREDIENTS[id].syn || []).filter(s => !list.includes(s.toLowerCase()));
 })();
 
-/* v3.9.9 · Tiempos y temperaturas en los pasos de cocción (antes decían solo «cocina hasta que…»).
+/* v3.10.0 · Tiempos y temperaturas en los pasos de cocción (antes decían solo «cocina hasta que…»).
    Se reemplaza el texto exacto; si un paso cambió, se deja como está. */
 (function () {
   const T = {
@@ -1546,14 +1546,14 @@ const GLOSARIO = [
   }
 })();
 
-/* v3.9.9 · Tiempo total coherente con los pasos (sin contar el remojo ni el macerado de una noche). */
+/* v3.10.0 · Tiempo total coherente con los pasos (sin contar el remojo ni el macerado de una noche). */
 (function () {
   const MIN = { 'guiso-frejol-camote': 110, 'pallares-guisados': 110, 'garbanzos-espinaca': 100, 'garbanzos-guisados': 110, 'frejoles-arroz': 105,
     'seco-res-frejoles': 120, 'causa-atun': 55, 'ensalada-beterraga': 60, 'trucha-frita': 40, 'ensalada-rusa': 60, 'bistec-pobre': 35, 'chicha-morada': 75 };
   for (const [id, m] of Object.entries(MIN)) { const r = RECIPES.find(x => x.id === id); if (!r) continue; r.min = m; if (m > 30) r.tags = r.tags.filter(t => t !== 'tiempo'); }
 })();
 
-/* v3.9.9 · Precios actualizados con reportes de mercados de Arequipa del 14 al 29 de noviembre de 2026
+/* v3.10.0 · Precios actualizados con reportes de mercados de Arequipa del 14 al 29 de noviembre de 2026
    (Diario Correo: Mi Mercado y Nueva Esperanza; Diario El Pueblo; Revelación) y, para envasados, Plaza Vea.
    Corrección importante: la leche evaporada estaba en S/ 4.50 por litro, pero una lata de 390 g ya cuesta cerca de S/ 4.50. */
 (function () {
@@ -1573,7 +1573,7 @@ const GLOSARIO = [
   for (const [k, v] of Object.entries(P)) if (INGREDIENTS[k]) INGREDIENTS[k].p = v;
 })();
 
-/* v3.9.9 · Cómo se compra cada ingrediente en el mercado (para la Lista de compras).
+/* v3.10.0 · Cómo se compra cada ingrediente en el mercado (para la Lista de compras).
    [kg por unidad de compra, nombre singular, plural]. Lo que no está aquí se compra por cuarto de kilo.
    En el mercado no venden 25 g de cebolla: se compra 1 cebolla, 1 atado de culantro o ¼ kg de alverjas,
    y por cada producto se cobra un mínimo (BUY_MIN). */
@@ -1599,3 +1599,19 @@ const BUY = {
   arroz: [0.5, 'medio kilo', 'medios kilos'], azucar: [0.5, 'medio kilo', 'medios kilos'], papa: [0.5, 'medio kilo', 'medios kilos'],
   harina_trigo: [0.5, 'medio kilo', 'medios kilos'], yuca: [0.5, 'medio kilo', 'medios kilos'],
 };
+
+/* v3.10 · Sustitutos razonables para cuando falta un ingrediente (se muestran en la receta). */
+const SUBS = {
+  alverjas: ['vainita', 'habas'], vainita: ['alverjas'], habas: ['alverjas'],
+  papa: ['camote', 'yuca'], camote: ['papa'], yuca: ['papa'],
+  arroz: ['quinua'], quinua: ['arroz'], avena: ['quinua'],
+  fideos: ['fideo_cabello'], fideo_cabello: ['fideos'],
+  perejil: ['culantro'], culantro: ['perejil'],
+  lentejas: ['frejol', 'garbanzo'], frejol: ['lentejas', 'frejol_canario'], frejol_canario: ['frejol'], garbanzo: ['frejol'], pallares: ['frejol'],
+  galleta: ['pan'], pan: ['galleta'],
+  platano: ['manzana'], manzana: ['platano'],
+  trucha: ['pescado'], pescado: ['trucha'],
+  aji_limo: ['rocoto', 'aji'], rocoto: ['aji_limo'],
+  limon: ['vinagre'], vinagre: ['limon'], zapallito: ['zapallo'],
+};
+const SUBS_TXT = { mantequilla: 'un poco de aceite de tu despensa', leche_cond: 'leche evaporada con azúcar' };
