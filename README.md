@@ -1,4 +1,4 @@
-# ComeSano v3.8 · Prototipo navegable de alta fidelidad
+# ComeSano v3.9.6 · Prototipo navegable de alta fidelidad
 
 **Demo en línea:** https://comesano-arequipa.netlify.app/
 
@@ -8,10 +8,33 @@
 ## Novedades de la v3.9
 
 - 91 recetas (20 nuevas: aguadito, arroz tapado, cau cau, chairo, queso helado, picarones, humitas, chicha morada, bistec a lo pobre, entre otras).
-- Fotos reales verificadas una por una en 66 platos (Wikimedia Commons, con autor y licencia en «Créditos de fotos y precios»).
+- Fotos reales verificadas una por una en 66 platos (82 desde la v3.9.6) (Wikimedia Commons, con autor y licencia en «Créditos de fotos y precios»).
 - Precios referenciales actualizados a noviembre de 2026 con reportes de mercados de Arequipa.
 - Recetas corregidas: ingredientes que faltaban en la lista (ajo, cebolla, pan, galletas, maní) y recetas tradicionales ajustadas (adobo con ají panca, ají de gallina con pan, ocopa con maní y galleta).
 - Se quitaron ingredientes repetidos.
+
+### Versión 3.9.6 (revisión completa)
+
+- **Lista de compras** en cada receta: junta lo que te falta, con cantidad y costo, para copiarla o enviarla por WhatsApp.
+- **Pasos que se pueden marcar**: al tocar un paso se tacha, para saber por dónde vas.
+- **Tiempos y temperaturas** en 99 pasos de cocción (antes decían solo «cocina hasta que…»), y tiempo total corregido en 12 recetas para que coincida con sus pasos; si hay remojo o macerado, se indica junto al tiempo.
+- **Resultados más compactos**: personas y orden en una sola fila (menú «Ordenar por»), así la primera receta se ve sin bajar tanto.
+- **Búsqueda más corta**: recomendaciones rápidas en una fila deslizable en el celular.
+- Texto claro: «Usa tus 3 ingredientes» (antes «Tienes 3 de tus 3», que chocaba con «Tienes 3 de 4»).
+- **16 fotos más** verificadas una por una (82 de 91 platos).
+- Datos: 12 ingredientes y 8 grupos de sinónimos estaban escritos dos veces y la segunda copia borraba la primera; se unieron y se recuperaron sinónimos como «anco», «papa criolla» o «tomate de ensalada».
+- La app ya no queda en blanco si el navegador bloquea el almacenamiento; el modo sin conexión ya no guarda páginas con error.
+
+### Revisión final (v3.9.5)
+
+- Buscador: si escribes un ingrediente que ya agregaste y pulsas Enter, ya no agrega otro parecido («papa» → Papaya); con una sola letra no muestra mensajes; el aviso de despensa básica ya no sale al escribir «a».
+- El costo de cada tarjeta de resultados ahora coincide al céntimo con el de la ficha de la receta.
+
+- Cantidades legibles: menos de 1 kg o 1 L se muestran en gramos o mililitros (antes aparecía «0.00 kg» en especias) y el huevo indica también las unidades (¼, ½, ¾…; nunca «0 unid.»).
+- Etiquetas corregidas: 6 recetas sin carne ahora salen en «Vegano / Vegetariano»; «Cena ligera» ya no incluye frituras ni platos de más de 450 kcal; la chicha morada ya no aparece como desayuno; el locro ya no figura como «Súper económico».
+- Buscador: cada sinónimo lleva a un solo ingrediente, «tomte» sugiere Tomate, ya no aparecen sugerencias lejanas («galletas» → Pollo) y escribir sal o agua indica que ya están en la despensa básica.
+- «Mayor coincidencia» baja las recetas a las que les faltan muchos ingredientes.
+- Textos unificados: «Catálogo de prueba», «Costo referencial» y «Créditos de fotos y precios».
 
 ## Novedades de la v3.8
 
@@ -30,7 +53,6 @@
 - «¡Puedes hacerla ya!» para recetas con todos los ingredientes.
 - Corazón animado al guardar en Favoritos.
 - Diseño adaptable a celular y laptop.
-- Fotos reales opcionales: carpeta `assets/recetas/` (ver LEEME.txt).
 
 PWA para familias de Arequipa: buscas recetas con los ingredientes que tienes en casa (de 3 a 5) y la app las ordena por coincidencia, faltantes o costo en soles, con su perfil nutricional por porción. Incluye la encuesta SUS de 10 preguntas para los participantes.
 
@@ -167,7 +189,7 @@ También se amplió el vocabulario de ingredientes con equivalencias como palta/
 
 ### Antes de producción
 
-Los costos y perfiles nutricionales del catálogo son datos de demostración. Sustituir por fuentes verificadas y revisar los textos legales, la política de privacidad y la integración de Google Sheets antes de recoger datos reales.
+Los precios son referenciales (mercados de Arequipa, noviembre de 2026) y los perfiles nutricionales son de demostración. Validarlos con un nutricionista y revisar los textos legales, la política de privacidad y la integración de Google Sheets antes de recoger datos reales.
 
 
 ## Mejoras de experiencia v3.3

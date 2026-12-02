@@ -1,4 +1,4 @@
-/* ComeSano v3.5.8 · Catálogo de demostración para la prueba de usabilidad.
+/* ComeSano v3.9.6 · Catálogo de demostración para la prueba de usabilidad.
    Precios de demostración por kg (o litro) y valores
    nutricionales por porción: son datos de DEMOSTRACIÓN, no una cotización ni validación profesional. Antes de publicar la
    versión final, reemplácelos por los datos oficiales (SISAP-MIDAGRI y
@@ -40,10 +40,10 @@ const INGREDIENTS = {
   vainita:   { n: 'Vainita',          p: 5.00,  u: 'kg', syn: ['vainitas', 'judia verde', 'ejote'] },
   brocoli:   { n: 'Brócoli',          p: 4.50,  u: 'kg', syn: ['brocoli', 'brócolis'] },
   col:       { n: 'Col',              p: 2.80,  u: 'kg', syn: ['repollo', 'col blanca', 'col verde'] },
-  pimiento:  { n: 'Pimiento',         p: 5.50,  u: 'kg', syn: ['pimenton', 'pimiento rojo', 'pimiento verde'] },
+  pimiento:  { n: 'Pimiento',         p: 5.50,  u: 'kg', syn: ['pimenton', 'pimentón', 'morrón', 'pimiento rojo', 'pimiento verde'] },
   yuca:      { n: 'Yuca',             p: 3.80,  u: 'kg', syn: ['mandioca', 'cassava'] },
   olluco:    { n: 'Olluco',           p: 4.00,  u: 'kg', syn: ['ollucos', 'papalisa'] },
-  chuño:     { n: 'Chuño',            p: 8.00,  u: 'kg', syn: ['chuno', 'tunta', 'moraya', 'chuño negro', 'chuño blanco'] },
+  chuño:     { n: 'Chuño',            p: 8.00,  u: 'kg', syn: ['chuno', 'tunta', 'moraya', 'chuño negro'] },
   oca:       { n: 'Oca',              p: 4.00,  u: 'kg', syn: ['ocas'] },
   garbanzo:  { n: 'Garbanzo',         p: 8.00,  u: 'kg', syn: ['garbanzos'] },
   frejol:    { n: 'Frejol',           p: 7.00,  u: 'kg', syn: ['frijol', 'frijoles', 'poroto', 'frejoles', 'frejol canario', 'frijol canario', 'panamito'] },
@@ -61,24 +61,13 @@ const INGREDIENTS = {
   sillao:   { n: 'Sillao',           p: 10.00, u: 'L',  syn: ['salsa de soya', 'salsa de soja', 'soya liquida'] },
   perejil:  { n: 'Perejil',          p: 7.00,  u: 'kg', syn: ['perejil fresco'] },
   cebolla_china:{n:'Cebolla china',  p: 6.00,  u: 'kg', syn: ['cebollin', 'cebollita china', 'cebolla de verdeo', 'green onion'] },
-  zapallito:{ n: 'Zapallito italiano',p: 4.00, u: 'kg', syn: ['zucchini', 'calabacin', 'zapallo italiano'] },
-  hierbabuena:{n:'Hierbabuena',      p: 6.00,  u: 'kg', syn: ['menta verde', 'yerbabuena'] },
+  zapallito:{ n: 'Zapallito italiano',p: 4.00, u: 'kg', syn: ['zucchini', 'calabacin', 'calabacín', 'zapallo italiano'] },
+  hierbabuena:{n:'Hierbabuena',      p: 6.00,  u: 'kg', syn: ['menta', 'menta verde', 'yerbabuena'] },
   tarwi:    { n: 'Tarwi',            p: 12.00, u: 'kg', syn: ['chocho', 'altramuz'] },
   cerdo:    { n: 'Carne de cerdo',    p: 15.00, u: 'kg', syn: ['chancho', 'puerco', 'carne de chancho'] },
   cañihua:  { n: 'Cañihua',          p: 11.00, u: 'kg', syn: ['kaniwa', 'kañiwa'] },
   kiwicha:  { n: 'Kiwicha',          p: 10.00, u: 'kg', syn: ['amaranto', 'alegria'] },
-  olluco:   { n: 'Olluco',           p: 4.00,  u: 'kg', syn: ['ollucos', 'papalisa'] },
-  oca:      { n: 'Oca',              p: 4.00,  u: 'kg', syn: ['ocas'] },
-  chuño:    { n: 'Chuño',            p: 8.00,  u: 'kg', syn: ['chuno', 'tunta', 'moraya'] },
-  vainita:  { n: 'Vainita',          p: 5.00,  u: 'kg', syn: ['vainitas', 'ejote', 'judia verde'] },
-  brocoli:  { n: 'Brócoli',          p: 4.50,  u: 'kg', syn: ['brocoli', 'brócolis'] },
   coliflor: { n: 'Coliflor',         p: 4.50,  u: 'kg', syn: ['coliflores'] },
-  beterraga:{ n: 'Beterraga',        p: 3.50,  u: 'kg', syn: ['betarraga', 'remolacha', 'betabel'] },
-  zapallito:{ n: 'Zapallito italiano',p: 4.00, u: 'kg', syn: ['zucchini', 'calabacin', 'calabacín'] },
-  pimiento: { n: 'Pimiento',         p: 5.50,  u: 'kg', syn: ['pimenton', 'pimentón', 'morrón'] },
-  perejil:  { n: 'Perejil',          p: 7.00,  u: 'kg', syn: ['perejil fresco'] },
-  hierbabuena:{n:'Hierbabuena',      p: 6.00,  u: 'kg', syn: ['menta', 'yerbabuena'] },
-  tarwi:    { n: 'Tarwi',            p: 12.00, u: 'kg', syn: ['chocho', 'altramuz'] },
 };
 
 
@@ -98,6 +87,9 @@ Object.assign(INGREDIENTS, {
   vainita:{...INGREDIENTS.vainita, syn:[...new Set([...INGREDIENTS.vainita.syn,'ejote','judía verde','chaucha'])]},
   yuca:{...INGREDIENTS.yuca, syn:[...new Set([...INGREDIENTS.yuca.syn,'mandioca','cassava'])]},
   culantro:{...INGREDIENTS.culantro, syn:[...new Set([...INGREDIENTS.culantro.syn,'cilantro','recao'])]},
+});
+// Segunda tanda: antes estaba en el mismo objeto y las claves repetidas (papa, choclo, tomate…) borraban la primera tanda de sinónimos.
+Object.assign(INGREDIENTS, {
   papa:{...INGREDIENTS.papa, syn:[...new Set([...INGREDIENTS.papa.syn,'papa blanca','papa negra','papa peruanita','papa rosada','papa sancochada','papita','papas'])]},
   choclo:{...INGREDIENTS.choclo, syn:[...new Set([...INGREDIENTS.choclo.syn,'choclo arequipeño','choclo fresco','choclo en granos','maiz blanco','maíz blanco','mazorca'])]},
   aji:{...INGREDIENTS.aji, syn:[...new Set([...INGREDIENTS.aji.syn,'ají mirasol','aji mirasol','ají panca','pasta de ají amarillo','crema de ají'])]},
@@ -486,7 +478,7 @@ const RECIPES = [
     steps:['Cocina zapallo, papa y cebolla en agua hasta que estén suaves.','Licúa con parte del líquido de cocción.','Regresa a la olla, añade leche y calienta sin dejar hervir.','Sazona y sirve.'], art:{bg:'#F9E7D4',bed:'orangeStew',items:{pumpkin:5,herb:2}} },
   { id: 'ensalada-beterraga', t: 'Ensalada de Beterraga', min: 25, por: 3, desc: 'Ensalada fresca de beterraga, zanahoria y limón.',
     items:[['beterraga',0.30],['zanahoria',0.15],['limon',0.04],['perejil',0.02]], nut:{kcal:130,prot:3,gras:4,carb:22,fe:1.2},
-    steps:['Sancocha la beterraga hasta que esté tierna y deja enfriar.','Pélala y córtala en cubos o láminas.','Ralla la zanahoria y mezcla con la beterraga.','Aliña con limón, perejil, sal y pimienta.'], art:{bg:'#F5E4E2',bed:'salad',items:{carrot:4,carrot:4,herb:2}} },
+    steps:['Sancocha la beterraga hasta que esté tierna y deja enfriar.','Pélala y córtala en cubos o láminas.','Ralla la zanahoria y mezcla con la beterraga.','Aliña con limón, perejil, sal y pimienta.'], art:{bg:'#F5E4E2',bed:'salad',items:{carrot:4,herb:2}} },
   { id: 'yuca-huancaina', t: 'Yuca con Salsa de Huancaína', min: 30, por: 4, desc: 'Yuca sancochada acompañada de una crema suave de queso y ají.',
     items:[['yuca',0.70],['queso',0.15],['leche',0.12],['aji',0.08]], nut:{kcal:340,prot:9,gras:12,carb:49,fe:1.5},
     steps:['Pela la yuca, córtala y sancóchala hasta que esté suave.','Licúa queso, leche y ají amarillo hasta obtener una salsa.','Ajusta la sazón y la textura.','Sirve la yuca tibia con la salsa.'], art:{bg:'#F7EBD9',bed:'yellowSauce',items:{potato:5,cheese:3}} },
@@ -503,7 +495,7 @@ const RECIPES = [
   { id:'avena-quinua-manzana',t:'Avena de Quinua con Manzana',min:20,por:2,desc:'Desayuno tibio y rendidor con cereal andino y fruta.',items:[['quinua',0.10],['avena',0.08],['leche',0.35],['manzana',0.20]],nut:{kcal:290,prot:11,gras:7,carb:48,fe:2.4},steps:['Enjuaga la quinua y cocínala en agua durante 12 minutos.','Agrega la avena y la leche; remueve a fuego bajo.','Incorpora la manzana picada y cocina hasta que esté suave.','Sirve tibio. Puedes añadir canela si tienes.'],art:{bg:'#F7EBD9',bed:'porridge',items:{apple:4,herb:2}}},
   { id:'ensalada-lentejas',t:'Ensalada de Lentejas',min:25,por:3,desc:'Una ensalada fresca que también funciona como plato principal.',items:[['lentejas',0.25],['tomate',0.20],['cebolla',0.08],['pepino',0.15],['limon',0.04]],nut:{kcal:310,prot:17,gras:5,carb:48,fe:4.2},steps:['Cocina las lentejas en agua hasta que estén suaves, sin deshacerse.','Escurre y deja enfriar.','Pica tomate, pepino y cebolla en cubos pequeños.','Mezcla todo y aliña con limón, aceite, sal y pimienta.'],art:{bg:'#E8F1E4',bed:'salad',items:{tomato:4,haba:6,herb:3}}},
   { id:'papa-rellena-casera',t:'Papa Rellena Casera',min:50,por:4,desc:'Papa dorada con un relleno sencillo de carne y verduras.',items:[['papa',0.90],['res',0.25],['cebolla',0.12],['huevo',0.12]],nut:{kcal:390,prot:18,gras:13,carb:49,fe:3.1},steps:['Sancocha las papas, pélalas y prénsalas mientras estén tibias.','Sofríe cebolla y carne molida hasta que la carne esté bien cocida; agrega el huevo duro picado.','Forma porciones de papa, coloca el relleno y cierra.','Dora en sartén con poco aceite por todos los lados.'],art:{bg:'#F6E5D2',bed:'stew',items:{potato:7,onion:2}}},
-  { id:'salteado-verduras-arroz',t:'Saltado de Verduras con Arroz',min:25,por:3,desc:'Salteado colorido para combinar verduras disponibles.',items:[['arroz',0.30],['zapallito',0.18],['pimiento',0.12],['zanahoria',0.10],['sillao',0.04]],nut:{kcal:340,prot:8,gras:7,carb:61,fe:2.2},steps:['Cocina el arroz y reserva.','Corta las verduras en tiras delgadas.','Saltea primero la zanahoria y luego agrega zapallito y pimiento.','Añade un poco de sillao, mezcla con el arroz y sirve caliente.'],art:{bg:'#F7E8D9',bed:'friedRice',items:{carrot:4,carrot:4,tomato:3}}},
+  { id:'salteado-verduras-arroz',t:'Saltado de Verduras con Arroz',min:25,por:3,desc:'Salteado colorido para combinar verduras disponibles.',items:[['arroz',0.30],['zapallito',0.18],['pimiento',0.12],['zanahoria',0.10],['sillao',0.04]],nut:{kcal:340,prot:8,gras:7,carb:61,fe:2.2},steps:['Cocina el arroz y reserva.','Corta las verduras en tiras delgadas.','Saltea primero la zanahoria y luego agrega zapallito y pimiento.','Añade un poco de sillao, mezcla con el arroz y sirve caliente.'],art:{bg:'#F7E8D9',bed:'friedRice',items:{carrot:4,tomato:3}}},
   { id:'pure-zapallo',t:'Puré de Zapallo y Papa',min:30,por:3,desc:'Acompañamiento suave, económico y fácil de preparar.',items:[['zapallo',0.35],['papa',0.35],['leche',0.10],['queso',0.08]],nut:{kcal:220,prot:7,gras:6,carb:36,fe:1.7},steps:['Pela y corta el zapallo y la papa en cubos.','Cocina en agua hasta que ambos estén muy suaves.','Escurre y aplasta hasta formar un puré.','Agrega leche y queso, mezcla y ajusta la sal.'],art:{bg:'#F8E8D3',bed:'yellowSauce',items:{pumpkin:6,cheese:3}}},
   { id:'garbanzos-guisados',t:'Garbanzos Guisados',min:45,por:4,desc:'Legumbres con tomate y zanahoria para un almuerzo que rinde.',items:[['garbanzo',0.30],['tomate',0.20],['cebolla',0.12],['zanahoria',0.12],['papa',0.20]],nut:{kcal:390,prot:18,gras:7,carb:63,fe:4.5},steps:['Remoja los garbanzos desde la noche anterior y cocínalos hasta que estén tiernos.','Prepara un aderezo con cebolla y tomate.','Agrega zanahoria, papa y los garbanzos con un poco de su caldo.','Cocina hasta que las verduras estén suaves y sirve.'],art:{bg:'#F2E8D8',bed:'stew',items:{haba:8,carrot:4,potato:3}}},
   { id:'pescado-sudado',t:'Pescado Sudado con Tomate',min:30,por:2,desc:'Pescado cocido con verduras en su propio jugo.',items:[['pescado',0.35],['tomate',0.20],['cebolla',0.12],['pimiento',0.10],['limon',0.03]],nut:{kcal:280,prot:29,gras:9,carb:18,fe:1.8},steps:['Sazona el pescado con limón, sal y pimienta.','Coloca cebolla, tomate y pimiento en una olla.','Pon el pescado encima, tapa y cocina a fuego medio hasta que esté bien cocido.','Sirve con arroz o papa sancochada si tienes.'],art:{bg:'#E7F0E8',bed:'stew',items:{tomato:5,herb:3}}},
@@ -633,10 +625,10 @@ const ONBOARDING_STEPS = [
     desc: 'Antes de empezar, estas palabras te ayudarán a leer cada receta:', glossary: true,
     tip: 'En cada receta puedes elegir para cuántas personas cocinar y la app recalcula las cantidades y el costo.' },
   { step: 2, color: 'amber', badge: 'Paso 2 · Búsqueda rápida', title: 'Elige de 3 a 5 ingredientes que tengas en casa',
-    desc: 'Toca las opciones frecuentes o escribe en el buscador; tolera errores como «zanoria». Verás qué porcentaje de cada plato ya tienes.',
+    desc: 'Toca las opciones frecuentes o escribe en el buscador; tolera errores como «zanoria». Verás cuántos de tus ingredientes usa cada plato.',
     tip: 'Prueba con Pollo + Arroz + Zanahoria.' },
   { step: 3, color: 'coral', badge: 'Paso 3 · Receta y costo', title: 'Compara precios por porción y guarda tus favoritas',
-    desc: 'Ordena por mayor coincidencia, menos faltantes o menor costo en soles (S/). Abre la ficha para ver los pasos, el costo y el perfil nutricional.',
+    desc: 'Ordena por mayor coincidencia, menos faltantes, menor costo (S/) o menor tiempo. En la ficha verás la lista de compras de lo que te falta, los pasos (tócalos al terminarlos), el costo y el perfil nutricional.',
     tip: 'Las recetas guardadas en Favoritos se pueden ver sin internet.' },
   { step: 4, color: 'indigo', badge: 'Paso 4 · Ayuda siempre a mano', title: 'El manual de uso está en Mi cuenta',
     desc: 'Si en algún momento tienes dudas, entra a Mi cuenta → Manual de uso. Ahí también encontrarás las encuestas de la prueba.',
@@ -695,7 +687,7 @@ const GLOSARIO = [
       items:[['cuy',0.90],['papa',0.50],['ajo',0.02],['comino',0.005],['harina_maiz',0.05],['lechuga',0.10]],
       nut:{kcal:610,prot:42,gras:30,carb:40,fe:3.5},
       steps:['Limpia el cuy y sazónalo con ajo, comino y sal; deja reposar 30 minutos.','Pásalo por harina de maíz.','Dóralo en sartén con aceite, aplastándolo con una piedra o peso, hasta que esté bien cocido por dentro.','Sirve con papa sancochada y ensalada de lechuga.'],
-      art:{bg:'#F3E2D3',bed:'stew',items:{potato:5,herb:3,herb:2}}, tags:['almuerzo','hierro'] }),
+      art:{bg:'#F3E2D3',bed:'stew',items:{potato:5,herb:2}}, tags:['almuerzo','hierro'] }),
     T({ id:'choros-chalaca', t:'Choros a la Chalaca', min:25, por:4, desc:'Choros con una sarza fresca de cebolla, tomate, choclo y limón.',
       items:[['choros',0.80],['cebolla',0.20],['tomate',0.20],['choclo',0.25],['limon',0.10],['aji',0.03],['culantro',0.02]],
       nut:{kcal:230,prot:20,gras:4,carb:28,fe:5.5},
@@ -992,7 +984,7 @@ const GLOSARIO = [
     T({ id: 'sopa-verduras', t: 'Sopa de Verduras', min: 35, por: 4, desc: 'Sopa ligera de verduras de estación con fideos.',
       items: [['zanahoria', 0.20], ['zapallo', 0.25], ['papa', 0.40], ['vainita', 0.15], ['apio', 0.10], ['fideos', 0.10], ['cebolla', 0.15]],
       nut: { kcal: 220, prot: 6, gras: 3, carb: 42, fe: 1.8 },
-      steps: ['Prepara un aderezo ligero con la cebolla.', 'Agrega 6 tazas de agua y las verduras en cubos; cocina 20 minutos.',
+      steps: ['Prepara un aderezo ligero con la cebolla.', 'Agrega 6 tazas de agua, la papa, la zanahoria, el zapallo, la vainita y el apio en cubos; cocina 20 minutos.',
         'Añade los fideos y cocina 8 minutos más.', 'Sirve caliente con perejil o culantro picado si tienes.'],
       art: { bg: '#F2EAD4', bed: 'broth', items: { carrot: 4, pumpkin: 3, celery: 3, potato: 2 } }, tags: ['cena', 'vegano', 'vegetariano', 'economico'] }),
     T({ id: 'pollo-plancha-ensalada', t: 'Pollo a la Plancha con Ensalada', min: 25, por: 2, desc: 'Plato ligero y rápido con pechuga, ensalada fresca y camote.',
@@ -1003,4 +995,560 @@ const GLOSARIO = [
       art: { bg: '#E6F0DC', bed: 'salad', items: { chicken: 3, tomato: 3, potatoSlice: 2 } }, tags: ['almuerzo', 'cena', 'tiempo'] }),
   ];
   for (const r of nuevas) if (!RECIPES.some(x => x.id === r.id)) RECIPES.push(r);
+})();
+
+/* v3.9 · Ajustes de etiquetas y sinónimos detectados en la revisión. */
+(function () {
+  const R = id => RECIPES.find(r => r.id === id);
+  const tag = (id, ...t) => { const r = R(id); if (r) r.tags = [...new Set([...(r.tags || []), ...t])]; };
+  const untag = (id, t) => { const r = R(id); if (r) r.tags = (r.tags || []).filter(x => x !== t); };
+  ['lentejas-con-arroz', 'guiso-frejol-camote', 'tacu-tacu', 'pallares-guisados', 'garbanzos-espinaca'].forEach(id => tag(id, 'vegetariano', 'vegano'));
+  tag('avena-quinua-platano', 'vegetariano');
+  untag('locro-de-zapallo', 'economico');
+  // «Cena ligera» promete platos suaves: se quitan los fritos y los de más de 450 kcal por porción.
+  ['trucha-frita', 'pollo-horno', 'tallarines-verdes', 'lentejas-con-arroz', 'papa-rellena-casera'].forEach(id => untag(id, 'cena'));
+  untag('chicha-morada', 'desayuno'); // es una bebida, no un desayuno
+  // Un sinónimo no debe apuntar a dos ingredientes distintos.
+  const quitar = { aji: ['ají panca', 'aji panca'], frejol: ['frejol canario', 'frijol canario', 'panamito', 'frijol negro', 'frejol negro', 'frejol panamito'],
+    aceituna: ['aceitunas negras', 'aceitunas verdes'], papa: ['papa peruanita', 'papa rosada'], chuño: ['tunta', 'moraya'], coco: ['coco rallado'] };
+  for (const [id, list] of Object.entries(quitar)) if (INGREDIENTS[id]) INGREDIENTS[id].syn = (INGREDIENTS[id].syn || []).filter(s => !list.includes(s.toLowerCase()));
+})();
+
+/* v3.9.6 · Tiempos y temperaturas en los pasos de cocción (antes decían solo «cocina hasta que…»).
+   Se reemplaza el texto exacto; si un paso cambió, se deja como está. */
+(function () {
+  const T = {
+ "pollo-guisado": [
+  [
+   "Aparte, cocina el arroz con 2 tazas de agua y una pizca de sal. Sirve con el guiso.",
+   "Aparte, cocina el arroz con 2 tazas de agua y una pizca de sal: 20 minutos a fuego bajo con la olla tapada. Sirve con el guiso."
+  ]
+ ],
+ "aji-de-gallina": [
+  [
+   "Remoja el pan en la leche evaporada y lícualo hasta obtener una mezcla suave.",
+   "Remoja el pan en la leche evaporada por 5 minutos y lícualo hasta obtener una mezcla suave."
+  ],
+  [
+   "Agrega el pan licuado y el caldo; cocina a fuego bajo, removiendo, hasta que espese. Incorpora el pollo.",
+   "Agrega el pan licuado y el caldo; cocina a fuego bajo de 8 a 10 minutos, removiendo, hasta que espese. Incorpora el pollo."
+  ]
+ ],
+ "lentejas-con-arroz": [
+  [
+   "Cocina el arroz aparte y sirve juntos.",
+   "Cocina el arroz aparte (unos 20 minutos a fuego bajo, tapado) y sirve juntos."
+  ]
+ ],
+ "tallarines-rojos": [
+  [
+   "Cocina los fideos en agua hirviendo con sal según el paquete y escúrrelos.",
+   "Cocina los fideos en agua hirviendo con sal de 8 a 10 minutos (o según el paquete) y escúrrelos."
+  ]
+ ],
+ "ocopa-arequipena": [
+  [
+   "Sancocha las papas y los huevos. Pela las papas y córtalas en rodajas.",
+   "Sancocha las papas de 20 a 25 minutos y los huevos 10 minutos. Pela las papas y córtalas en rodajas."
+  ]
+ ],
+ "guiso-de-quinua": [
+  [
+   "Sofríe la cebolla y la zanahoria picadas; agrega la quinua y 3 tazas de agua.",
+   "Sofríe la cebolla y la zanahoria picadas por 5 minutos; agrega la quinua y 3 tazas de agua."
+  ]
+ ],
+ "arroz-chaufa": [
+  [
+   "Cocina el arroz y déjalo enfriar (mejor si es del día anterior).",
+   "Usa arroz ya cocido y frío, mejor si es del día anterior (si no tienes, cocínalo 20 minutos y déjalo enfriar 1 hora antes de empezar)."
+  ]
+ ],
+ "ensalada-palta-choclo": [
+  [
+   "Sancocha el choclo hasta que esté tierno, desgránalo y deja que se enfríe.",
+   "Sancocha el choclo de 15 a 20 minutos hasta que esté tierno, desgránalo y deja que se enfríe."
+  ]
+ ],
+ "camote-con-queso": [
+  [
+   "Dora las rodajas en una sartén con unas gotas de aceite.",
+   "Dora las rodajas en una sartén con unas gotas de aceite, 3 minutos por cada lado."
+  ]
+ ],
+ "olluquito-con-carne": [
+  [
+   "Dora la carne en una olla con un poco de aceite y resérvala.",
+   "Dora la carne en una olla con un poco de aceite por 5 minutos y resérvala."
+  ],
+  [
+   "Agrega un poco de agua, tapa y cocina hasta que el olluco esté tierno. Sirve con arroz.",
+   "Agrega media taza de agua, tapa y cocina a fuego bajo de 15 a 20 minutos, hasta que el olluco esté tierno. Sirve con arroz."
+  ]
+ ],
+ "sudado-pescado-yuca": [
+  [
+   "Añade el pescado, sal y pimienta. Tapa y cocina a fuego medio hasta que el pescado esté cocido.",
+   "Añade el pescado, sal y pimienta. Tapa y cocina a fuego medio de 8 a 10 minutos, hasta que el pescado esté cocido."
+  ]
+ ],
+ "avena-quinua-platano": [
+  [
+   "Agrega la avena y la leche. Cocina a fuego bajo, moviendo para que no se pegue.",
+   "Agrega la avena y la leche. Cocina a fuego bajo de 5 a 7 minutos, moviendo para que no se pegue."
+  ]
+ ],
+ "guiso-frejol-camote": [
+  [
+   "Remoja los frejoles y cocínalos en agua hasta que estén suaves.",
+   "Remoja los frejoles desde la noche anterior (8 horas) y cocínalos en agua de 60 a 90 minutos, hasta que estén suaves."
+  ],
+  [
+   "Agrega el aderezo y el camote en cubos a los frejoles. Cocina hasta que el camote esté tierno.",
+   "Agrega el aderezo y el camote en cubos a los frejoles. Cocina de 15 a 20 minutos, hasta que el camote esté tierno."
+  ]
+ ],
+ "ensalada-quinua-palta": [
+  [
+   "Lava la quinua y cocínala en agua hasta que esté suave. Déjala enfriar.",
+   "Lava la quinua y cocínala en el doble de agua por 15 minutos, hasta que esté suave. Déjala enfriar."
+  ]
+ ],
+ "sangrecita-saltada": [
+  [
+   "Cocina la sangrecita completamente y córtala en trozos pequeños.",
+   "Cocina la sangrecita en agua hirviendo por 10 minutos, hasta que esté completamente cocida, y córtala en trozos pequeños."
+  ],
+  [
+   "Incorpora la sangrecita y cocina unos minutos más hasta integrar los sabores.",
+   "Incorpora la sangrecita y cocina de 3 a 5 minutos más para integrar los sabores."
+  ]
+ ],
+ "rocoto-relleno": [
+  [
+   "Sofríe cebolla, ajo y la carne picada; agrega el maní molido, las aceitunas y el huevo duro picado.",
+   "Sofríe cebolla, ajo y la carne picada por 10 minutos; agrega el maní molido, las aceitunas y el huevo duro picado."
+  ]
+ ],
+ "pastel-papa": [
+  [
+   "Hornea hasta que la papa esté suave y la superficie dorada.",
+   "Hornea a 180 °C de 35 a 40 minutos, hasta que la papa esté suave y la superficie dorada."
+  ]
+ ],
+ "causa-atun": [
+  [
+   "Sancocha las papas, pélalas y prénsalas mientras estén calientes.",
+   "Sancocha las papas de 20 a 25 minutos, pélalas y prénsalas mientras estén calientes."
+  ],
+  [
+   "Forma capas de papa y relleno; refrigera antes de servir.",
+   "Forma capas de papa y relleno; refrigera al menos 30 minutos antes de servir."
+  ]
+ ],
+ "papa-huancaina": [
+  [
+   "Sancocha las papas y los huevos; corta las papas en rodajas.",
+   "Sancocha las papas de 20 a 25 minutos y los huevos 10 minutos; corta las papas en rodajas."
+  ]
+ ],
+ "tacu-tacu": [
+  [
+   "Sofríe cebolla y ajo picados.",
+   "Sofríe cebolla y ajo picados por 5 minutos."
+  ],
+  [
+   "Dora por ambos lados en una sartén con poco aceite.",
+   "Dora por ambos lados en una sartén con poco aceite, de 3 a 4 minutos por lado."
+  ]
+ ],
+ "pallares-guisados": [
+  [
+   "Remoja los pallares y cocínalos en agua hasta que estén tiernos.",
+   "Remoja los pallares desde la noche anterior (8 horas) y cocínalos en agua de 60 a 90 minutos, hasta que estén tiernos."
+  ],
+  [
+   "Añade los pallares con parte de su líquido y cocina unos minutos.",
+   "Añade los pallares con parte de su líquido y cocina de 10 a 15 minutos."
+  ]
+ ],
+ "garbanzos-espinaca": [
+  [
+   "Cocina los garbanzos previamente remojados hasta que estén tiernos.",
+   "Cocina los garbanzos, remojados desde la noche anterior, de 60 a 90 minutos hasta que estén tiernos."
+  ],
+  [
+   "Sofríe cebolla y tomate picados.",
+   "Sofríe cebolla y tomate picados por 5 minutos."
+  ],
+  [
+   "Cocina hasta que la espinaca se ablande y sirve.",
+   "Cocina de 3 a 5 minutos, hasta que la espinaca se ablande, y sirve."
+  ]
+ ],
+ "quinua-desayuno": [
+  [
+   "Añade leche y cocina a fuego bajo unos minutos.",
+   "Añade la leche y cocina a fuego bajo por 5 minutos."
+  ]
+ ],
+ "panqueques-avena": [
+  [
+   "Dora por ambos lados y sirve.",
+   "Dora por ambos lados, unos 2 minutos por lado, y sirve."
+  ]
+ ],
+ "tortilla-espinaca": [
+  [
+   "Sofríe la cebolla y añade la espinaca hasta que reduzca.",
+   "Sofríe la cebolla por 3 minutos y añade la espinaca hasta que reduzca (1 a 2 minutos)."
+  ],
+  [
+   "Cocina en sartén a fuego bajo hasta cuajar.",
+   "Cocina en sartén a fuego bajo de 5 a 7 minutos, hasta cuajar."
+  ]
+ ],
+ "saltado-verduras": [
+  [
+   "Calienta una sartén amplia y saltea cebolla, zanahoria y pimiento.",
+   "Calienta una sartén amplia y saltea a fuego alto cebolla, zanahoria y pimiento por 3 minutos."
+  ],
+  [
+   "Añade el brócoli y sillao; cocina hasta que las verduras estén tiernas pero firmes.",
+   "Añade el brócoli y el sillao; cocina de 3 a 4 minutos, hasta que las verduras estén tiernas pero firmes."
+  ]
+ ],
+ "crema-zapallo": [
+  [
+   "Cocina zapallo, papa y cebolla en agua hasta que estén suaves.",
+   "Cocina zapallo, papa y cebolla en agua de 20 a 25 minutos, hasta que estén suaves."
+  ],
+  [
+   "Regresa a la olla, añade leche y calienta sin dejar hervir.",
+   "Regresa a la olla, añade la leche y calienta 3 minutos sin dejar hervir."
+  ]
+ ],
+ "ensalada-beterraga": [
+  [
+   "Sancocha la beterraga hasta que esté tierna y deja enfriar.",
+   "Sancocha la beterraga de 40 a 50 minutos, hasta que esté tierna, y deja enfriar."
+  ]
+ ],
+ "fideos-verduras": [
+  [
+   "Cocina los fideos en agua con sal y escúrrelos.",
+   "Cocina los fideos en agua con sal de 8 a 10 minutos y escúrrelos."
+  ],
+  [
+   "Sofríe cebolla, tomate, zanahoria y zapallito picados.",
+   "Sofríe cebolla, tomate, zanahoria y zapallito picados por 5 minutos."
+  ],
+  [
+   "Cocina hasta que las verduras estén suaves.",
+   "Cocina de 5 a 8 minutos más, hasta que las verduras estén suaves."
+  ]
+ ],
+ "oca-horno": [
+  [
+   "Hornea hasta que estén tiernas y doradas.",
+   "Hornea a 200 °C de 30 a 35 minutos, hasta que estén tiernas y doradas."
+  ]
+ ],
+ "brocoli-huevo": [
+  [
+   "Sofríe ajo y cebolla picados.",
+   "Sofríe ajo y cebolla picados por 3 minutos."
+  ]
+ ],
+ "tortilla-verduras": [
+  [
+   "Sofríe las verduras con unas gotas de aceite hasta que estén tiernas.",
+   "Sofríe las verduras con unas gotas de aceite de 5 a 7 minutos, hasta que estén tiernas."
+  ],
+  [
+   "Bate los huevos, vierte sobre las verduras y cocina a fuego bajo.",
+   "Bate los huevos, vierte sobre las verduras y cocina a fuego bajo de 4 a 5 minutos."
+  ],
+  [
+   "Voltea con cuidado y termina de cocinar antes de servir.",
+   "Voltea con cuidado y cocina 2 minutos más antes de servir."
+  ]
+ ],
+ "avena-quinua-manzana": [
+  [
+   "Incorpora la manzana picada y cocina hasta que esté suave.",
+   "Incorpora la manzana picada y cocina de 3 a 5 minutos, hasta que esté suave."
+  ]
+ ],
+ "ensalada-lentejas": [
+  [
+   "Cocina las lentejas en agua hasta que estén suaves, sin deshacerse.",
+   "Cocina las lentejas en agua de 20 a 25 minutos, hasta que estén suaves sin deshacerse."
+  ]
+ ],
+ "papa-rellena-casera": [
+  [
+   "Sancocha las papas, pélalas y prénsalas mientras estén tibias.",
+   "Sancocha las papas de 20 a 25 minutos, pélalas y prénsalas mientras estén tibias."
+  ],
+  [
+   "Sofríe cebolla, ajo y carne molida hasta que la carne esté bien cocida; agrega el huevo duro y las aceitunas picadas.",
+   "Sofríe cebolla, ajo y carne molida de 10 a 12 minutos, hasta que la carne esté bien cocida; agrega el huevo duro y las aceitunas picadas."
+  ],
+  [
+   "Dora en sartén con poco aceite por todos los lados.",
+   "Dora en sartén con poco aceite por todos los lados, de 2 a 3 minutos por lado."
+  ]
+ ],
+ "salteado-verduras-arroz": [
+  [
+   "Cocina el arroz y reserva.",
+   "Cocina el arroz (unos 20 minutos a fuego bajo, tapado) y reserva."
+  ],
+  [
+   "Saltea primero la zanahoria y luego agrega zapallito y pimiento.",
+   "Saltea primero la zanahoria por 3 minutos y luego agrega zapallito y pimiento por 3 minutos más."
+  ]
+ ],
+ "pure-zapallo": [
+  [
+   "Cocina en agua hasta que ambos estén muy suaves.",
+   "Cocina en agua de 20 a 25 minutos, hasta que ambos estén muy suaves."
+  ]
+ ],
+ "garbanzos-guisados": [
+  [
+   "Remoja los garbanzos desde la noche anterior y cocínalos hasta que estén tiernos.",
+   "Remoja los garbanzos desde la noche anterior (8 horas) y cocínalos de 60 a 90 minutos, hasta que estén tiernos."
+  ],
+  [
+   "Cocina hasta que las verduras estén suaves y sirve.",
+   "Cocina de 10 a 15 minutos, hasta que las verduras estén suaves, y sirve."
+  ]
+ ],
+ "pescado-sudado": [
+  [
+   "Pon el pescado encima, tapa y cocina a fuego medio hasta que esté bien cocido.",
+   "Pon el pescado encima, tapa y cocina a fuego medio de 8 a 10 minutos, hasta que esté bien cocido."
+  ]
+ ],
+ "camote-huevo": [
+  [
+   "Cocina en agua hasta que esté suave.",
+   "Cocina en agua de 20 a 25 minutos, hasta que esté suave."
+  ],
+  [
+   "Sancocha los huevos hasta que estén firmes.",
+   "Sancocha los huevos por 10 minutos, hasta que estén firmes."
+  ]
+ ],
+ "sopa-quinua": [
+  [
+   "Hierve agua y agrega la quinua con la zanahoria y el apio.",
+   "Hierve 6 tazas de agua y agrega la quinua con la zanahoria y el apio."
+  ],
+  [
+   "Cocina hasta que todo esté suave y rectifica la sal.",
+   "Cocina de 15 a 20 minutos, hasta que todo esté suave, y rectifica la sal."
+  ]
+ ],
+ "tortitas-atun": [
+  [
+   "Sancocha la papa y prénsala.",
+   "Sancocha la papa de 20 a 25 minutos y prénsala."
+  ]
+ ],
+ "salteado-higado": [
+  [
+   "Sofríe la cebolla y el pimiento.",
+   "Sofríe la cebolla y el pimiento por 3 minutos."
+  ],
+  [
+   "Agrega el hígado y cocina completamente, evitando que quede crudo.",
+   "Agrega el hígado y cocina de 5 a 7 minutos, hasta que no quede crudo por dentro."
+  ]
+ ],
+ "mazamorra-avena": [
+  [
+   "Cocina a fuego bajo removiendo para que no se pegue.",
+   "Cocina a fuego bajo de 8 a 10 minutos, removiendo para que no se pegue."
+  ]
+ ],
+ "frejoles-arroz": [
+  [
+   "Remoja los frejoles y cocínalos hasta que estén tiernos.",
+   "Remoja los frejoles desde la noche anterior (8 horas) y cocínalos de 60 a 90 minutos, hasta que estén tiernos."
+  ],
+  [
+   "Agrega los frejoles con parte de su caldo y cocina unos minutos.",
+   "Agrega los frejoles con parte de su caldo y cocina de 10 a 15 minutos."
+  ]
+ ],
+ "lomo-saltado": [
+  [
+   "Saltea la carne a fuego alto hasta que esté bien cocida y retírala.",
+   "Saltea la carne a fuego alto de 3 a 4 minutos, hasta que esté bien cocida, y retírala."
+  ],
+  [
+   "Saltea la cebolla y el tomate en gajos con el ají en tiras; agrega sillao y vinagre.",
+   "Saltea 2 minutos la cebolla y el tomate en gajos con el ají en tiras; agrega sillao y vinagre."
+  ]
+ ],
+ "trucha-frita": [
+  [
+   "Sancocha las papas y cocina el arroz.",
+   "Sancocha las papas de 20 a 25 minutos y cocina el arroz (unos 20 minutos)."
+  ]
+ ],
+ "champinones-saltados": [
+  [
+   "Cocina el arroz.",
+   "Cocina el arroz (unos 20 minutos a fuego bajo, tapado)."
+  ]
+ ],
+ "mazamorra-morada": [
+  [
+   "Cocina a fuego bajo hasta que espese y sirve tibia o fría con canela.",
+   "Cocina a fuego bajo de 10 a 15 minutos, hasta que espese, y sirve tibia o fría con canela."
+  ]
+ ],
+ "estofado-pollo": [
+  [
+   "Dora las presas de pollo y resérvalas.",
+   "Dora las presas de pollo por 5 minutos y resérvalas."
+  ],
+  [
+   "Agrega papa, zanahoria y alverjas; cocina hasta que todo esté tierno.",
+   "Agrega papa, zanahoria y alverjas; cocina de 20 a 25 minutos, hasta que todo esté tierno."
+  ]
+ ],
+ "escabeche-pollo": [
+  [
+   "Cocina las presas de pollo en agua con sal y reserva el caldo.",
+   "Cocina las presas de pollo en agua con sal por 25 minutos y reserva el caldo."
+  ]
+ ],
+ "seco-res-frejoles": [
+  [
+   "Remoja los frejoles desde la noche anterior y cocínalos hasta que estén tiernos.",
+   "Remoja los frejoles desde la noche anterior (8 horas) y cocínalos de 60 a 90 minutos, hasta que estén tiernos."
+  ],
+  [
+   "Dora la carne en trozos y retírala.",
+   "Dora la carne en trozos por 5 minutos y retírala."
+  ],
+  [
+   "Agrega el culantro licuado, la carne y agua; cocina a fuego bajo hasta que la carne esté suave.",
+   "Agrega el culantro licuado, la carne y agua; cocina a fuego bajo de 60 a 90 minutos, hasta que la carne esté suave."
+  ]
+ ],
+ "arroz-con-leche": [
+  [
+   "Cocina el arroz en agua con canela y clavo hasta que esté suave.",
+   "Cocina el arroz en agua con canela y clavo de 20 a 25 minutos, hasta que esté suave."
+  ],
+  [
+   "Cocina a fuego bajo removiendo hasta que espese.",
+   "Cocina a fuego bajo de 10 a 15 minutos, removiendo, hasta que espese."
+  ]
+ ],
+ "sopa-habas": [
+  [
+   "Cocina hasta que las habas estén muy suaves y licúa la mitad para espesar.",
+   "Cocina de 20 a 25 minutos, hasta que las habas estén muy suaves, y licúa la mitad para espesar."
+  ]
+ ],
+ "arroz-tapado": [
+  [
+   "Cocina el arroz graneado.",
+   "Cocina el arroz graneado (unos 20 minutos a fuego bajo, tapado)."
+  ],
+  [
+   "Prepara un aderezo con cebolla, ajo y tomate; agrega la carne molida y cocina hasta que esté bien cocida.",
+   "Prepara un aderezo con cebolla, ajo y tomate (5 minutos); agrega la carne molida y cocina de 10 a 12 minutos, hasta que esté bien cocida."
+  ]
+ ],
+ "cau-cau": [
+  [
+   "Agrega el mondongo, la papa en cubos y un poco del caldo; cocina hasta que la papa esté tierna.",
+   "Agrega el mondongo, la papa en cubos y un poco del caldo; cocina de 15 a 20 minutos, hasta que la papa esté tierna."
+  ]
+ ],
+ "ensalada-rusa": [
+  [
+   "Sancocha por separado la papa, la beterraga, la zanahoria y las alverjas.",
+   "Sancocha por separado la papa (20 minutos), la beterraga (40 minutos), la zanahoria (15 minutos) y las alverjas (10 minutos)."
+  ],
+  [
+   "Deja enfriar y corta todo en cubos pequeños.",
+   "Deja enfriar unos 20 minutos y corta todo en cubos pequeños."
+  ]
+ ],
+ "tallarines-verdes": [
+  [
+   "Cocina los fideos en agua con sal según el paquete.",
+   "Cocina los fideos en agua con sal de 8 a 10 minutos (o según el paquete)."
+  ]
+ ],
+ "saltado-pollo": [
+  [
+   "Saltea el pollo a fuego alto hasta que esté bien cocido y resérvalo.",
+   "Saltea el pollo a fuego alto de 5 a 6 minutos, hasta que esté bien cocido, y resérvalo."
+  ],
+  [
+   "Saltea la cebolla y el tomate en gajos con el ají; agrega sillao y vinagre.",
+   "Saltea 2 minutos la cebolla y el tomate en gajos con el ají; agrega sillao y vinagre."
+  ]
+ ],
+ "bistec-pobre": [
+  [
+   "Cocina el arroz y fríe o dora las papas en bastones.",
+   "Cocina el arroz (unos 20 minutos) y fríe las papas en bastones de 8 a 10 minutos, hasta dorar."
+  ],
+  [
+   "Dora el plátano en rodajas y fríe los huevos.",
+   "Dora el plátano en rodajas 2 minutos por lado y fríe los huevos de 2 a 3 minutos."
+  ]
+ ],
+ "chicha-morada": [
+  [
+   "Cuela y deja enfriar.",
+   "Cuela y deja enfriar al menos 30 minutos."
+  ]
+ ],
+ "picarones": [
+  [
+   "Sancocha el camote y el zapallo y prénsalos; guarda un poco del agua de cocción.",
+   "Sancocha el camote y el zapallo de 20 a 25 minutos y prénsalos; guarda un poco del agua de cocción."
+  ],
+  [
+   "Forma anillos y fríelos en aceite caliente hasta dorar; sirve con la miel.",
+   "Forma anillos y fríelos en aceite caliente de 2 a 3 minutos por lado, hasta dorar; sirve con la miel."
+  ]
+ ],
+ "chairo": [
+  [
+   "Remoja el chuño desde la noche anterior, pélalo y desmenúzalo.",
+   "Remoja el chuño desde la noche anterior (8 horas), pélalo y desmenúzalo."
+  ]
+ ],
+ "pollo-plancha-ensalada": [["Sancocha el camote en rodajas.", "Sancocha el camote en rodajas de 12 a 15 minutos."]],
+ "pure-papa-pollo": [
+  [
+   "Sancocha las papas, pélalas y prénsalas con la leche caliente, la mantequilla y sal.",
+   "Sancocha las papas de 20 a 25 minutos, pélalas y prénsalas con la leche caliente, la mantequilla y sal."
+  ]
+ ]
+};
+  for (const [id, list] of Object.entries(T)) {
+    const r = RECIPES.find(x => x.id === id); if (!r) continue;
+    for (const [a, b] of list) { const i = r.steps.indexOf(a); if (i >= 0) r.steps[i] = b; }
+  }
+})();
+
+/* v3.9.6 · Tiempo total coherente con los pasos (sin contar el remojo ni el macerado de una noche). */
+(function () {
+  const MIN = { 'guiso-frejol-camote': 110, 'pallares-guisados': 110, 'garbanzos-espinaca': 100, 'garbanzos-guisados': 110, 'frejoles-arroz': 105,
+    'seco-res-frejoles': 120, 'causa-atun': 55, 'ensalada-beterraga': 60, 'trucha-frita': 40, 'ensalada-rusa': 60, 'bistec-pobre': 35, 'chicha-morada': 75 };
+  for (const [id, m] of Object.entries(MIN)) { const r = RECIPES.find(x => x.id === id); if (!r) continue; r.min = m; if (m > 30) r.tags = r.tags.filter(t => t !== 'tiempo'); }
 })();

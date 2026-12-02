@@ -1,27 +1,16 @@
-COMESANO v3.8.0 - PROTOTIPO NAVEGABLE DE ALTA FIDELIDAD
+COMESANO v3.9.6 - PROTOTIPO NAVEGABLE DE ALTA FIDELIDAD
 
-Versión final: fusión de la v3.4 (guía paso a paso al abrir la app) y la v3.6
-(manual de uso en Mi cuenta, 91 recetas, OTP, cambio de correo y contraseña).
+Contenido: 91 recetas peruanas y arequipeñas, fotos reales de 82 platos
+(Wikimedia Commons; el resto muestra una ilustración), precios referenciales de
+mercados de Arequipa (noviembre de 2026), guía paso a paso, manual de uso en
+Mi cuenta, favoritos sin conexión y encuestas HEART y SUS.
 
-1. Extrae el ZIP. Quedará la carpeta comesano.
-2. Para verlo en tu computadora: abre index.html con Google Chrome o Edge.
+1. Extrae el ZIP. index.html debe quedar junto a las carpetas css, js, icons y assets.
+2. Para verlo en tu computadora: ábrelo con un servidor local o súbelo a Netlify
+   (el modo sin conexión solo funciona con https).
 3. Para publicarlo en el MISMO enlace: entra a https://app.netlify.com, abre el sitio
-   tu sitio (comesano-arequipa) > pestaña Deploys > arrastra la carpeta comesano completa.
-4. Mantén juntas las carpetas css, js, icons, assets y descargas con index.html.
-
-Cambios de la v3.8: 17 recetas nuevas (71 en total), fotos reales de 22 platos
-(Wikimedia Commons) y página «Créditos de las fotos» en el Manual de uso.
-
-Cambios de la v3.7: la guía paso a paso se abre al tocar «Comenzar» (también desde
-Mi cuenta > Manual de uso > Ver la guía paso a paso); se restauró la tolerancia a
-errores del SDD (similitud >= 70 %, «zanoria» sugiere Zanahoria) y las sugerencias
-aparecen desde la 3.a letra.
-
-Mejoras finales de la v3.7: botón «Agregar» real en el buscador, sugerencias que
-indican «En N recetas» o «Aún sin recetas», buscador visible al abrir en el celular,
-glosario (porción, calorías, gramos, hierro), contador de personas (1 a 12) arriba de los
-resultados y de cada receta,
-compartir por WhatsApp, «¡Puedes hacerla ya!», botón rosado de favoritos con corazón que se rellena,
-diseño adaptable a laptop y fotos reales opcionales (carpeta assets/recetas).
+   comesano-arequipa > pestaña Deploys > arrastra el ZIP completo (o la carpeta).
+   Debe decir «Published».
 
 Panel del facilitador: tu-enlace/#/panel  ·  Clave: ComeSano-G6 (cámbienla en js/config.js)
+Créditos de fotos y precios: Mi cuenta > Manual de uso > Créditos de fotos y precios.
