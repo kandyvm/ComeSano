@@ -1,4 +1,4 @@
-/* ComeSano v3.10.0 · Catálogo de demostración para la prueba de usabilidad.
+/* ComeSano v3.11.0 · Catálogo de demostración para la prueba de usabilidad.
    Precios de demostración por kg (o litro) y valores
    nutricionales por porción: son datos de DEMOSTRACIÓN, no una cotización ni validación profesional. Antes de publicar la
    versión final, reemplácelos por los datos oficiales (SISAP-MIDAGRI y

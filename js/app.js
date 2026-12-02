@@ -1,5 +1,5 @@
 'use strict';
-/* ComeSano v3.10.0 · Aplicación (SPA sin dependencias) */
+/* ComeSano v3.11.0 · Aplicación (SPA sin dependencias) */
 
 /* ---------- Utilidades ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -352,6 +352,9 @@ screens.buscar = () => {
       </section>
       <div class="sec selected-section" id="selbox"></div>
       <div class="sec popular-section" id="popbox"></div>
+      <section class="sec cheap-week" aria-labelledby="cheapTitle"><div class="row between"><h2 class="h2" id="cheapTitle">Más económicas esta semana</h2><span class="cap c2">por porción</span></div>
+        <div class="cheap-row" role="list">${cheapWeek().map(x => `<button type="button" role="listitem" class="cheap-card" data-act="go" data-to="receta/${x.r.id}"><span class="cheap-img" style="background:${x.r.art.bg}">${foodArt(x.r, { noSteam: true })}${photo(x.r, 300)}</span><span class="body b-semi cheap-name">${esc(x.r.t)}</span><span class="cap b-semi cv">${money(x.per)} · ${x.r.min} min</span></button>`).join('')}</div>
+        <p class="cap c2">Según precios de mercados de Arequipa (${esc(CFG.PRECIOS_FECHA)}) o tus propios precios.</p></section>
       <section class="quick-recommendations" aria-labelledby="quickTitle">
         <div class="quick-head"><div><span class="eyebrow">INSPÍRATE PARA HOY</span><h2 class="h2" id="quickTitle">Recomendaciones rápidas</h2><p class="body c2 quick-hint">Desliza para ver más ideas →</p></div><span class="quick-spark">${ic('leaf', TT, 19)}</span></div>
         <div class="quick-grid" role="list">
@@ -368,6 +371,7 @@ screens.buscar = () => {
       </section>`,
     cta: `<div id="ctaslot"></div>`,
     after() {
+      if (!LS.get('cs_coach', 0) && SS.get('cs_welcomed')) setTimeout(() => { if (parse().name === 'buscar' || !parse().name) coach(0); }, 450);
       const q = $('#q');
       q.addEventListener('input', () => renderDropdown(q.value));
       q.addEventListener('focus', () => document.body.classList.add('typing'));
@@ -618,7 +622,11 @@ async function submitAuth(reg) {
   const pend = S.pendingFav; S.pendingFav = null; save();
   const pm = SS.get('cs_pending_menu', null); SS.del('cs_pending_menu');
   const pr = SS.get('cs_pending_rate', null); SS.del('cs_pending_rate');
-  if (pr && R_BY_ID[pr.id]) {
+  const pi = SS.get('cs_pending_import', null); SS.del('cs_pending_import');
+  if (pi) {
+    const cur = menu(); for (const x of parseMenuCode(pi)) if (!cur.some(y => y.id === x.id)) cur.push(x); setMenu(cur);
+    replace('menu'); toast('Menú guardado en tu cuenta.');
+  } else if (pr && R_BY_ID[pr.id]) {
     const rm = rates(); rm[pr.id] = { s: pr.s, d: new Date().toISOString() }; setRates(rm);
     replace('receta/' + pr.id);
     toast(`Calificaste «${R_BY_ID[pr.id].t}» con ${pr.s} estrella${pr.s > 1 ? 's' : ''}.`, { label: 'Ver en Favoritos', to: 'favoritos' });
@@ -656,7 +664,10 @@ screens.favoritos = () => {
 
 screens.cuenta = () => {
   const helpLinks = `<div class="sec"><div class="card"><div class="opt-row"><div style="flex:1"><div class="body b-semi" id="bigLbl">Letra grande</div><div class="cap c2">Agranda el texto y los botones de toda la app en este dispositivo.</div></div>
-      <button type="button" class="toggle" role="switch" aria-checked="${bigText()}" aria-labelledby="bigLbl" data-act="bigtext"></button></div></div></div>
+      <button type="button" class="toggle" role="switch" aria-checked="${bigText()}" aria-labelledby="bigLbl" data-act="bigtext"></button></div>
+      <div class="opt-row"><div style="flex:1"><div class="body b-semi" id="darkLbl">Tema oscuro</div><div class="cap c2">Colores oscuros, más cómodos de noche y con poca luz.</div></div>
+      <button type="button" class="toggle" role="switch" aria-checked="${darkOn()}" aria-labelledby="darkLbl" data-act="darktheme"></button></div>
+      ${btn('txt', `${ic('info', G, 18)}Ver otra vez la ayuda del buscador`, 'data-act="coachagain"')}</div></div>
     <div class="sec"><div class="card account-links"><h2 class="h2">Ayuda y participación</h2>
     ${S.session ? btn('sec', `${ic('clip', G, 20)}Mi menú de la semana${menu().length ? ` (${menu().length})` : ''}${ic('chevR', S2, 18)}`, 'data-act="go" data-to="menu"') : ''}
     ${btn('sec', `${ic('coins', G, 20)}Mis precios${ic('chevR', S2, 18)}`, 'data-act="go" data-to="precios"')}
@@ -1007,7 +1018,7 @@ function render() {
   const v = view(), isNew = location.hash !== lastKey;
   if (isNew) { $('#modal').innerHTML = ''; $('#toast').innerHTML = ''; clearTimeout(toastTimer); }
   v.innerHTML = out.html;
-  $('#dock-cta').innerHTML = out.cta ? `<div class="ctabar">${out.cta}</div>` : '';
+  $('#dock-cta').innerHTML = (typeof COOK !== 'undefined' && COOK.end && key !== 'cocinar' ? `<button type="button" class="timer-pill" data-act="go" data-to="cocinar/${COOK.recipe}">${ic('clock', W, 18)}<span>Temporizador: <b id="pillTime">${fmtClock(COOK.end - Date.now())}</b> · ${esc(COOK.label)}</span><span class="cap">Volver</span></button>` : '') + (out.cta ? `<div class="ctabar">${out.cta}</div>` : '');
   $('#dock-nav').innerHTML = out.nav ? bottomNav(out.nav) : '';
   if (isNew) { window.scrollTo(0, 0); v.classList.remove('enter'); void v.offsetWidth; v.classList.add('enter'); }
   lastKey = location.hash;
@@ -1067,7 +1078,7 @@ const actions = {
     replace('buscar');
   },
   add: el => { S.quickFilter = null; addIng(el.dataset.ing); save(); },
-  remove: el => { S.sel = S.sel.filter(i => i !== el.dataset.ing); save(); refreshPicker(); announce(`${INGREDIENTS[el.dataset.ing].n} quitado.`); },
+  remove: el => { const id = el.dataset.ing, idx = S.sel.indexOf(id); S.sel = S.sel.filter(i => i !== id); S.lastIng = { id, idx }; save(); refreshPicker(); toast(`Quitaste ${INGREDIENTS[id].n}.`, { act: 'undoing', label: 'Deshacer' }); },
   example: () => { S.quickFilter = null; S.sel = ['pollo', 'arroz', 'zanahoria']; save(); refreshPicker(); },
   quickset: el => {
     const chosen = el.dataset.set;
@@ -1147,7 +1158,7 @@ const actions = {
   optout: () => { const all = users(), u = all[S.session]; u.optOut = !u.optOut; setUsers(all); render(); toast(u.optOut ? 'Listo: no usaremos tus datos para estadísticas.' : 'Preferencia actualizada.'); },
   export: () => {
     const u = me();
-    const data = { app: 'ComeSano v3.10.0', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, calificaciones: ratedList().map(x => ({ id: x.r.id, receta: x.r.t, estrellas: x.s, fecha: x.d })), menu_semana: menu().map(x => ({ id: x.id, receta: R_BY_ID[x.id]?.t, personas: x.ppl })), favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
+    const data = { app: 'ComeSano v3.11.0', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, calificaciones: ratedList().map(x => ({ id: x.r.id, receta: x.r.t, estrellas: x.s, fecha: x.d })), menu_semana: menu().map(x => ({ id: x.id, receta: R_BY_ID[x.id]?.t, personas: x.ppl })), favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
     download('comesano_mis_datos.json', JSON.stringify(data, null, 2), 'application/json');
     toast('Descargamos «comesano_mis_datos.json» con tus datos.');
   },
@@ -1178,7 +1189,7 @@ const actions = {
   resetapp: async () => {
     if (await dialog({ icon: 'info', title: '¿Reiniciar para el siguiente participante?', body: 'Se cierra la sesión y se limpian los ingredientes elegidos. Las cuentas creadas y las respuestas de la encuesta se conservan.', ok: 'Reiniciar' })) {
       LS.del('cs_session'); S.session = null; S.sel = []; S.quickFilter = null; S.sort = 'coin'; S.offlineSim = false; S.pendingFav = null; save();
-      ['cs_welcomed', 'cs_participant', 'cs_panel_ok', 'cs_cook', 'cs_steps', 'cs_menu_all'].forEach(k => SS.del(k)); LS.del('cs_prices'); LS.del('cs_last'); LS.del('cs_font'); applyFont(); SS.del('cs_pending_menu'); SS.del('cs_pending_rate'); S.fCost = 0; S.fTime = 0; save(); applyMyPrices(); replace('bienvenida');
+      ['cs_welcomed', 'cs_participant', 'cs_panel_ok', 'cs_cook', 'cs_steps', 'cs_menu_all'].forEach(k => SS.del(k)); LS.del('cs_prices'); LS.del('cs_last'); LS.del('cs_font'); LS.del('cs_theme'); LS.del('cs_coach'); applyFont(); applyTheme(); SS.del('cs_pending_import'); clearInterval(COOK.timer); COOK.end = 0; SS.del('cs_pending_menu'); SS.del('cs_pending_rate'); S.fCost = 0; S.fTime = 0; save(); applyMyPrices(); replace('bienvenida');
     }
   },
 };
@@ -1277,6 +1288,7 @@ function beep() {
 }
 const fmtClock = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
 function paintTimer() {
+  const pill = $('#pillTime'); if (pill) { if (COOK.end) pill.textContent = fmtClock(COOK.end - Date.now()); else render(); }
   const el = $('#cookTimer'); if (!el) return;
   if (!COOK.end) { el.hidden = true; return; }
   el.hidden = false; el.querySelector('.ct-time').textContent = fmtClock(COOK.end - Date.now()); el.querySelector('.ct-lbl').textContent = COOK.label;
@@ -1316,11 +1328,7 @@ const menu = () => { if (!S.session) return []; const m = LS.get('cs_menu_' + S.
 const setMenu = m => { if (S.session) LS.set('cs_menu_' + S.session, m); };
 LS.del('cs_menu'); // menú sin cuenta de la v3.10.0
 const inMenu = id => menu().some(x => x.id === id);
-function menuList(excludeMine) {
-  const acc = {};
-  for (const { id, ppl } of menu()) { const r = R_BY_ID[id]; for (const [ing, q] of r.items) { if (excludeMine && S.sel.includes(ing)) continue; acc[ing] = (acc[ing] || 0) + q * ppl / r.por; } }
-  return Object.entries(acc).map(([id, q]) => buyItem({ id, q, ing: INGREDIENTS[id], c: r2(q * INGREDIENTS[id].p) })).sort((a, b) => b.pay - a.pay);
-}
+function menuList(excludeMine) { return menuListOf(menu(), excludeMine); }
 screens.menu = () => {
   if (!S.session) return { nav: 'favoritos', html: `${topbar('Mi menú de la semana', 'favoritos')}${gate('Arma tu menú de la semana', 'Inicia sesión o crea una cuenta gratis para juntar recetas y obtener una sola lista de compras.')}` };
   const m = menu(), excl = S.sel.length > 0 && SS.get('cs_menu_all', false) !== true, list = m.length ? menuList(excl) : [];
@@ -1342,6 +1350,7 @@ screens.menu = () => {
           <li class="buy-total"><span class="body b-semi">Pagarías aprox.</span><span class="body b-bold">${money(total)}</span></li></ul>
         <p class="cap c2">De eso, el menú usa ${money(use)}; lo demás te queda para otras comidas.</p>
         <div class="buy-actions"><button type="button" class="btn btn-sec" data-act="copylist" data-txt="${esc(txt)}">${ic('copy', G, 20)}Copiar lista</button><a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${ic('share', '#fff', 20)}Enviar por WhatsApp</a></div>` : '<p class="body c2">Ya tienes todo lo necesario para estas recetas.</p>'}
+        ${btn('sec', `${ic('share', G, 20)}Compartir mi menú (enlace)`, `data-act="menushare" data-code="${esc(menuCode(m))}"`)}
         ${btn('txt', `${ic('trash', G, 18)}Vaciar el menú`, 'data-act="menuclear"')}</div></section>`
       : `<div class="empty">${ic('clip', S2, 40)}<p class="body c2 center">Tu menú está vacío. Abre una receta y toca «Agregar a mi menú».</p>${btn('pri', 'Buscar recetas', 'data-act="go" data-to="buscar"')}</div>`}`,
     after() { $('#menuAll')?.addEventListener('change', e => { SS.set('cs_menu_all', e.target.checked); render(); }); },
@@ -1411,6 +1420,90 @@ Object.assign(actions, {
   },
   unrate: el => { const m = rates(); delete m[el.dataset.id]; setRates(m); const y = window.scrollY; render(); window.scrollTo(0, y); announce('Calificación quitada.'); },
   bigtext: () => { LS.set('cs_font', bigText() ? '' : 'big'); applyFont(); render(); announce(bigText() ? 'Letra grande activada.' : 'Letra normal.'); },
+});
+
+/* ===================== v3.11 · Tema oscuro, ayuda inicial, deshacer, temporizador visible, económicas de la semana y menú compartido ===================== */
+
+/* ---------- Tema oscuro (preferencia de este dispositivo) ---------- */
+const darkOn = () => LS.get('cs_theme', '') === 'dark';
+function applyTheme() {
+  document.documentElement.classList.toggle('dark', darkOn());
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', darkOn() ? '#121614' : '#28734B');
+}
+applyTheme();
+
+/* ---------- Ayuda en la primera visita: globos sobre el buscador ---------- */
+const COACH = [
+  { sel: '#q', txt: 'Escribe aquí un ingrediente que tengas, por ejemplo «papa», y toca «Agregar».' },
+  { sel: '#popbox', txt: 'O toca uno de los ingredientes populares para agregarlo al instante.' },
+  { sel: '#ctaslot', txt: 'Cuando tengas de 3 a 5 ingredientes, toca aquí para ver tus recetas.' },
+];
+function coach(step = 0) {
+  $('#coach')?.remove();
+  if (step >= COACH.length || parse().name !== 'buscar' && parse().name) { LS.set('cs_coach', 1); return; }
+  const c = COACH[step], t = $(c.sel); if (!t) { LS.set('cs_coach', 1); return; }
+  t.scrollIntoView({ block: 'center' });
+  const b = document.createElement('div'); b.id = 'coach'; b.className = 'coach'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-live', 'polite'); b.setAttribute('aria-label', 'Ayuda');
+  b.innerHTML = `<p class="body">${c.txt}</p><div class="row between"><span class="cap c2">${step + 1} de ${COACH.length}</span><div class="row" style="gap:8px"><button type="button" class="link" data-coach="skip">Saltar</button><button type="button" class="btn btn-pri coach-next" data-coach="next">${step < COACH.length - 1 ? 'Siguiente' : 'Entendido'}</button></div></div>`;
+  document.body.appendChild(b);
+  const place = () => { const r = t.getBoundingClientRect(), bh = b.offsetHeight, below = r.bottom + 12 + bh < innerHeight - 90; b.style.top = `${Math.max(8, below ? r.bottom + 12 : r.top - bh - 12) + window.scrollY}px`; b.classList.toggle('up', !below); };
+  place();
+  t.classList.add('coach-target');
+  const end = (next) => { t.classList.remove('coach-target'); b.remove(); window.removeEventListener('resize', place); if (next) coach(step + 1); else LS.set('cs_coach', 1); };
+  b.addEventListener('click', e => { const k = e.target.closest('[data-coach]')?.dataset.coach; if (k) end(k === 'next'); });
+  window.addEventListener('resize', place);
+  $('#q')?.addEventListener('input', () => { if ($('#coach')) { t.classList.remove('coach-target'); $('#coach').remove(); LS.set('cs_coach', 1); } }, { once: true });
+  setTimeout(() => b.querySelector('.coach-next')?.focus({ preventScroll: true }), 50);
+}
+window.addEventListener('hashchange', () => { if ($('#coach')) { $('.coach-target')?.classList.remove('coach-target'); $('#coach').remove(); } });
+
+/* ---------- Temporizador visible fuera del modo cocina ---------- */
+window.addEventListener('beforeunload', e => { if (COOK.end) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ---------- Económicas de la semana: las recetas con menor costo por porción con los precios actuales ---------- */
+function cheapWeek() {
+  return RECIPES.filter(r => !(r.tags || []).includes('bebida') && r.id !== 'chicha-morada').map(r => ({ r, per: costOf(r).per })).sort((a, b) => a.per - b.per).slice(0, 6);
+}
+
+/* ---------- Menú compartido: enlace de solo lectura ---------- */
+const menuCode = m => m.map(x => `${x.id}:${x.ppl}`).join(',');
+const parseMenuCode = s => String(s || '').split(',').map(p => { const [id, n] = p.split(':'); return { id, ppl: Math.min(12, Math.max(1, parseInt(n, 10) || 1)) }; }).filter(x => R_BY_ID[x.id]).slice(0, 20);
+screens['menu-compartido'] = (arg, q) => {
+  const m = parseMenuCode(q.get('m'));
+  if (!m.length) return { nav: 'favoritos', html: `${topbar('Menú compartido', 'favoritos')}<div class="empty">${ic('alert', TT, 40)}<p class="body center">Este enlace de menú no es válido o está vacío.</p></div>` };
+  const list = menuListOf(m, false), total = r2(list.reduce((a, b) => a + b.pay, 0));
+  return {
+    nav: 'favoritos',
+    html: `${topbar('Menú compartido', 'favoritos')}
+      <div class="sec"><p class="body c2">Alguien te compartió su menú de la semana: ${m.length} receta${m.length > 1 ? 's' : ''}. Puedes ver cada receta y la lista de compras.</p></div>
+      <div class="sec list">${m.map(x => { const r = R_BY_ID[x.id]; return `<button type="button" class="card shared-item" data-act="go" data-to="receta/${r.id}"><div class="fthumb" style="background:${r.art.bg};position:relative">${foodArt(r, { noSteam: true })}${photo(r, 200)}</div><span style="flex:1;text-align:left"><span class="body b-semi d-block">${esc(r.t)}</span><span class="cap c2">${x.ppl} persona${x.ppl > 1 ? 's' : ''} · ${r.min} min</span></span>${ic('chevR', S2, 18)}</button>`; }).join('')}</div>
+      <section class="sec"><div class="card buy-card"><h2 class="h2">${ic('cart', G, 22)} Lista de compras</h2>
+        <ul class="buy-list">${list.map(it => `<li><span class="body">${it.ing.n} <span class="cap c2 d-block">Compra ${it.buyLbl}</span></span><span class="body b-semi">${money(it.pay)}</span></li>`).join('')}
+          <li class="buy-total"><span class="body b-semi">Pagarías aprox.</span><span class="body b-bold">${money(total)}</span></li></ul>
+        ${btn('pri', `${ic('clip', W, 20)}Guardar este menú en mi cuenta`, `data-act="menuimport" data-code="${esc(menuCode(m))}"`)}</div></section>`,
+  };
+};
+function menuListOf(items, excludeMine) {
+  const acc = {};
+  for (const { id, ppl } of items) { const r = R_BY_ID[id]; if (!r) continue; for (const [ing, q] of r.items) { if (excludeMine && S.sel.includes(ing)) continue; acc[ing] = (acc[ing] || 0) + q * ppl / r.por; } }
+  return Object.entries(acc).map(([id, q]) => buyItem({ id, q, ing: INGREDIENTS[id], c: r2(q * INGREDIENTS[id].p) })).sort((a, b) => b.pay - a.pay);
+}
+
+Object.assign(actions, {
+  darktheme: () => { LS.set('cs_theme', darkOn() ? '' : 'dark'); applyTheme(); render(); announce(darkOn() ? 'Tema oscuro activado.' : 'Tema claro activado.'); },
+  coachagain: () => { LS.del('cs_coach'); go('buscar'); setTimeout(() => coach(0), 350); },
+  undoing: () => { const u = S.lastIng; if (!u || S.sel.includes(u.id) || S.sel.length >= 5) return; S.sel.splice(Math.min(u.idx, S.sel.length), 0, u.id); S.lastIng = null; save(); $('#toast').innerHTML = ''; if (parse().name === 'buscar') refreshPicker(); else render(); announce(`${INGREDIENTS[u.id].n} agregado otra vez.`); },
+  menushare: async el => {
+    const url = `${location.origin}${location.pathname}#/menu-compartido?m=${encodeURIComponent(el.dataset.code)}`;
+    try { if (navigator.share) { await navigator.share({ title: 'Mi menú de la semana · ComeSano', url }); return; } } catch { /* cancelado */ }
+    let ok = false; try { await navigator.clipboard.writeText(url); ok = true; } catch { /* */ }
+    toast(ok ? 'Enlace del menú copiado. Pégalo en WhatsApp o donde quieras.' : 'No se pudo copiar el enlace.');
+  },
+  menuimport: el => {
+    const m = parseMenuCode(el.dataset.code);
+    if (!S.session) { SS.set('cs_pending_import', el.dataset.code); go('acceso?modo=registro'); return; }
+    const cur = menu(); for (const x of m) if (!cur.some(y => y.id === x.id)) cur.push(x); setMenu(cur); go('menu'); setTimeout(() => toast('Menú guardado en tu cuenta.'), 80);
+  },
 });
 
 /* ---------- Inicio ---------- */

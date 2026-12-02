@@ -1,4 +1,4 @@
-# ComeSano v3.10.0 · Prototipo navegable de alta fidelidad
+# ComeSano v3.11.0 · Prototipo navegable de alta fidelidad
 
 **Demo en línea:** https://comesano-arequipa.netlify.app/
 
@@ -12,6 +12,14 @@
 - Precios referenciales de mercados de Arequipa (actualizados a fines de noviembre de 2026 en la v3.9.7).
 - Recetas corregidas: ingredientes que faltaban en la lista (ajo, cebolla, pan, galletas, maní) y recetas tradicionales ajustadas (adobo con ají panca, ají de gallina con pan, ocopa con maní y galleta).
 - Se quitaron ingredientes repetidos.
+
+### Versión 3.11.0 (comodidad y confianza)
+- **Tema oscuro** opcional en *Mi cuenta* (se recuerda en el dispositivo; las fotos e ilustraciones mantienen su color).
+- **Ayuda en la primera visita**: tres globos breves en el buscador (se pueden saltar y volver a ver desde *Mi cuenta*).
+- **Deshacer** al quitar un ingrediente por error.
+- **Temporizador visible** fuera del modo cocina: una barra muestra el tiempo restante y lleva de vuelta al paso; aviso si se intenta cerrar la página con el temporizador activo.
+- **Más económicas esta semana**: fila en el buscador con las 6 recetas de menor costo por porción según los precios actuales (o los tuyos).
+- **Compartir mi menú**: enlace de solo lectura con las recetas y la lista de compras; guardarlo en una cuenta requiere iniciar sesión.
 
 ### Versión 3.10.0 (más ayudas para el usuario)
 
