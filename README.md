@@ -1,4 +1,4 @@
-# ComeSano v3.9.6 · Prototipo navegable de alta fidelidad
+# ComeSano v3.9.7 · Prototipo navegable de alta fidelidad
 
 **Demo en línea:** https://comesano-arequipa.netlify.app/
 

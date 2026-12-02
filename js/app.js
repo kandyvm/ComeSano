@@ -1,5 +1,5 @@
 'use strict';
-/* ComeSano v3.9.6 · Aplicación (SPA sin dependencias) */
+/* ComeSano v3.9.7 · Aplicación (SPA sin dependencias) */
 
 /* ---------- Utilidades ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -226,7 +226,7 @@ const PHOTOS = {
   'pollo-plancha-ensalada': ['Gilled chicken breast salad.jpg', 'Sarkar Sayantan', 'CC BY-SA 4.0'],
   'avena-quinua-manzana': ['Apple cinnamon oatmeal.jpg', 'Shisma', 'CC BY 4.0'],
   'ensalada-quinua-palta': ['Quinoa Salad (5045982815).jpg', 'Geoff Peters', 'CC BY 2.0'],
-  // v3.9.6 · 16 fotos más, revisadas una por una (el plato coincide con la receta)
+  // v3.9.7 · 16 fotos más, revisadas una por una (el plato coincide con la receta)
   'tortilla-de-verduras': ['Vegetable Omelette with slice of bread and chutney.JPG', 'TriptaG', 'CC BY-SA 4.0'],
   'tortitas-atun': ['Fish Cakes (49849478523).jpg', 'Ross Dunn', 'CC BY-SA 2.0'],
   'avena-quinua-platano': ['Banana oatmeal.jpg', 'Shisma', 'CC BY 4.0'],
@@ -315,7 +315,7 @@ screens.manual = () => ({ nav:'cuenta', html:`<div class="sec page-title"><span 
   </div>` });
 
 screens.creditos = () => ({ nav:'cuenta', html:`${topbar('Créditos de fotos y precios', 'manual')}
-  <div class="sec"><div class="card" style="gap:10px"><p class="body c2">Las fotos reales provienen de <strong>Wikimedia Commons</strong> y se usan bajo licencias libres, citando a su autor. Las recetas sin foto muestran una ilustración propia de ComeSano. Toca un plato para ver el archivo original y su licencia.</p><p class="body c2"><strong>Precios:</strong> referenciales de mercados de Arequipa (noviembre de 2026), según reportes de El Búho (mercado San Camilo), Diario El Pueblo, Diario Correo y HBA Noticias (mercado Metropolitano). Pueden variar según el puesto.</p></div></div>
+  <div class="sec"><div class="card" style="gap:10px"><p class="body c2">Las fotos reales provienen de <strong>Wikimedia Commons</strong> y se usan bajo licencias libres, citando a su autor. Las recetas sin foto muestran una ilustración propia de ComeSano. Toca un plato para ver el archivo original y su licencia.</p><p class="body c2"><strong>Precios:</strong> referenciales de mercados de Arequipa (${CFG.PRECIOS_FECHA}): Mi Mercado y Nueva Esperanza de la plataforma Andrés Avelino Cáceres y Feria Altiplano, según reportes de Diario Correo (14 y 28 de noviembre), Diario El Pueblo (21 y 29 de noviembre) y Revelación (15 de noviembre). Leche evaporada, leche condensada y otros envasados: precios de Plaza Vea. Pueden variar según el mercado y el puesto.</p></div></div>
   <div class="sec credits">${Object.entries(PHOTOS).map(([id, [f, a, l]]) => { const r = RECIPES.find(x => x.id === id); return r ? `<a class="card credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, '_'))}" target="_blank" rel="noopener"><div class="fthumb" style="background:${r.art.bg};position:relative">${foodArt(r, { noSteam: true })}${photo(r, 200)}</div><div><strong>${esc(r.t)}</strong><p class="cap c2">Foto: ${esc(a)} · ${esc(l || 'Licencia libre, ver archivo')}</p><p class="cap c2">${esc(f)}</p></div></a>` : ''; }).join('')}</div>` });
 
 screens.buscar = () => {
@@ -1097,7 +1097,7 @@ const actions = {
   optout: () => { const all = users(), u = all[S.session]; u.optOut = !u.optOut; setUsers(all); render(); toast(u.optOut ? 'Listo: no usaremos tus datos para estadísticas.' : 'Preferencia actualizada.'); },
   export: () => {
     const u = me();
-    const data = { app: 'ComeSano v3.9.6', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
+    const data = { app: 'ComeSano v3.9.7', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
     download('comesano_mis_datos.json', JSON.stringify(data, null, 2), 'application/json');
     toast('Descargamos «comesano_mis_datos.json» con tus datos.');
   },

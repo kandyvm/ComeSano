@@ -1,8 +1,8 @@
-COMESANO v3.9.6 - PROTOTIPO NAVEGABLE DE ALTA FIDELIDAD
+COMESANO v3.9.7 - PROTOTIPO NAVEGABLE DE ALTA FIDELIDAD
 
 Contenido: 91 recetas peruanas y arequipeñas, fotos reales de 82 platos
 (Wikimedia Commons; el resto muestra una ilustración), precios referenciales de
-mercados de Arequipa (noviembre de 2026), guía paso a paso, manual de uso en
+mercados de Arequipa (fines de noviembre de 2026), guía paso a paso, manual de uso en
 Mi cuenta, favoritos sin conexión y encuestas HEART y SUS.
 
 1. Extrae el ZIP. index.html debe quedar junto a las carpetas css, js, icons y assets.
