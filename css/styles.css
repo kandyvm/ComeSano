@@ -785,3 +785,4 @@ button:active { transform: scale(.985); }
 .step-item .step-txt{padding-top:5px}
 .step-item.done .step-txt{text-decoration:line-through;color:var(--txt2,#6B7280);opacity:.75}
 .step-item.done .step-n{background:#8FB39A}
+.buy-list li>.body:last-child{white-space:nowrap;flex-shrink:0}

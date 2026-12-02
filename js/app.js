@@ -1,5 +1,5 @@
 'use strict';
-/* ComeSano v3.9.7 · Aplicación (SPA sin dependencias) */
+/* ComeSano v3.9.8 · Aplicación (SPA sin dependencias) */
 
 /* ---------- Utilidades ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -226,7 +226,7 @@ const PHOTOS = {
   'pollo-plancha-ensalada': ['Gilled chicken breast salad.jpg', 'Sarkar Sayantan', 'CC BY-SA 4.0'],
   'avena-quinua-manzana': ['Apple cinnamon oatmeal.jpg', 'Shisma', 'CC BY 4.0'],
   'ensalada-quinua-palta': ['Quinoa Salad (5045982815).jpg', 'Geoff Peters', 'CC BY 2.0'],
-  // v3.9.7 · 16 fotos más, revisadas una por una (el plato coincide con la receta)
+  // v3.9.8 · 16 fotos más, revisadas una por una (el plato coincide con la receta)
   'tortilla-de-verduras': ['Vegetable Omelette with slice of bread and chutney.JPG', 'TriptaG', 'CC BY-SA 4.0'],
   'tortitas-atun': ['Fish Cakes (49849478523).jpg', 'Ross Dunn', 'CC BY-SA 2.0'],
   'avena-quinua-platano': ['Banana oatmeal.jpg', 'Shisma', 'CC BY 4.0'],
@@ -485,8 +485,16 @@ screens.receta = (arg) => {
   const shareTxt = [`*${r.t}* — ComeSano`, `Para ${ppl} persona${ppl > 1 ? 's' : ''} · ${r.min} min · Costo aprox.: ${money(c.total)}`, '', '*Ingredientes:*', ...c.items.map(it => `• ${it.ing.n}: ${fmtQty(it.q, it.ing.u)}${it.note ? ` (${it.note})` : ''}`), '• Despensa básica: agua, sal, aceite y pimienta', '', '*Preparación:*', ...r.steps.map((t, i) => `${i + 1}. ${t}`), '', `Ver la receta: ${location.origin}${location.pathname}#/receta/${r.id}`].join('\n');
   const prep = r.steps.some(t => /noche anterior/i.test(t)) ? ' + remojo de una noche' : r.steps.some(t => /macer/i.test(t)) ? ' + macerado previo' : '';
   // (1) Lista de compras: lo que falta (o todo, si no se eligieron ingredientes)
-  const buy = c.items.filter(it => !S.sel.includes(it.id)), buyTotal = r2(buy.reduce((a, b) => a + b.c, 0));
-  const buyTxt = [`*Lista de compras · ${r.t}* (${ppl} persona${ppl > 1 ? 's' : ''})`, ...buy.map(it => `• ${it.ing.n}: ${fmtQty(it.q, it.ing.u)}${it.note ? ` (${it.note})` : ''} — ${money(it.c)}`), `Total aprox.: ${money(buyTotal)}`, '', 'Hecho con ComeSano'].join('\n');
+  // En el mercado se compra por unidad, atado, lata o ¼ kg, y cada producto cuesta como mínimo S/ 0.50 (redondeado a 10 céntimos).
+  const buyOf = it => {
+    const [step, one, many] = BUY[it.id] || [0.25, 'cuarto de kilo', 'cuartos de kilo'], n = Math.max(1, Math.ceil(it.q / step - 1e-9));
+    const cost = Math.max(BUY_MIN, Math.ceil(n * step * it.ing.p * 10 - 1e-9) / 10);
+    const kg = n * step, w = Math.floor(kg + 1e-9), fr = { 0.25: '¼', 0.5: '½', 0.75: '¾' }[Math.round((kg - w) * 100) / 100] || '';
+    const lbl = BUY[it.id] && !/kilo/.test(one) ? `${n} ${n > 1 ? many : one}` : `${w ? w : ''}${fr} kg`;
+    return { ...it, nBuy: n, buyLbl: lbl, pay: cost };
+  };
+  const buy = c.items.filter(it => !S.sel.includes(it.id)).map(buyOf), buyTotal = r2(buy.reduce((a, b) => a + b.pay, 0)), useTotal = r2(buy.reduce((a, b) => a + b.c, 0));
+  const buyTxt = [`*Lista de compras · ${r.t}* (${ppl} persona${ppl > 1 ? 's' : ''})`, ...buy.map(it => `• ${it.ing.n}: ${it.buyLbl} — ${money(it.pay)}`), `Total aprox.: ${money(buyTotal)}`, '', 'Hecho con ComeSano'].join('\n');
   const doneSteps = (SS.get('cs_steps', {}) || {})[r.id] || [];
   const nutr = [['Calorías', `${r.nut.kcal} kcal`], ['Proteínas', `${r.nut.prot.toFixed(1)} g`], ['Grasas', `${r.nut.gras.toFixed(1)} g`], ['Carbohidratos', `${r.nut.carb.toFixed(1)} g`]];
   return {
@@ -508,9 +516,10 @@ screens.receta = (arg) => {
         <div class="row cap c2" style="align-items:flex-start;gap:10px">${ic('pkg', S2, 20)}Despensa básica incluida: agua, sal, aceite y pimienta.</div></div></section>
       ${buy.length ? `<section class="sec" aria-labelledby="sbuy"><div class="card buy-card">
         <div class="row between"><h2 class="h2" id="sbuy">${ic('cart', G, 22)} Lista de compras</h2><span class="cap b-semi cv">${buy.length} ${buy.length > 1 ? 'productos' : 'producto'}</span></div>
-        <p class="cap c2">${hasSel ? 'Solo lo que te falta' : 'Todos los ingredientes'} para ${ppl} persona${ppl > 1 ? 's' : ''}, con su costo aproximado.</p>
-        <ul class="buy-list">${buy.map(it => `<li><span class="body">${it.ing.n} <span class="cap c2">· ${fmtQty(it.q, it.ing.u)}${it.note ? ` · ${it.note}` : ''}</span></span><span class="body b-semi">${money(it.c)}</span></li>`).join('')}
-          <li class="buy-total"><span class="body b-semi">Total aproximado</span><span class="body b-bold">${money(buyTotal)}</span></li></ul>
+        <p class="cap c2">${hasSel ? 'Solo lo que te falta' : 'Todos los ingredientes'} para ${ppl} persona${ppl > 1 ? 's' : ''}, como se vende en el mercado: por unidad, atado, lata o ¼ kg (mínimo S/ ${BUY_MIN.toFixed(2)} por producto).</p>
+        <ul class="buy-list">${buy.map(it => `<li><span class="body">${it.ing.n} <span class="cap c2 d-block">Compra ${it.buyLbl} · la receta usa ${fmtQty(it.q, it.ing.u)}</span></span><span class="body b-semi">${money(it.pay)}</span></li>`).join('')}
+          <li class="buy-total"><span class="body b-semi">Pagarías aprox.</span><span class="body b-bold">${money(buyTotal)}</span></li></ul>
+        <p class="cap c2">De eso, la receta usa ${money(useTotal)}; lo demás te queda para otra comida.</p>
         <div class="buy-actions"><button type="button" class="btn btn-sec" data-act="copylist" data-txt="${esc(buyTxt)}">${ic('copy', G, 20)}Copiar lista</button>
           <a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(buyTxt)}" target="_blank" rel="noopener">${ic('share', '#fff', 20)}Enviar por WhatsApp</a></div></div></section>` : ''}
       <section class="sec" aria-labelledby="s2"><div class="card"><h2 class="h2" id="s2">2. Preparación paso a paso</h2>
@@ -519,7 +528,7 @@ screens.receta = (arg) => {
       <section class="sec" aria-labelledby="s3"><div class="card"><h2 class="h2" id="s3">3. Costo referencial</h2>
         <div class="row" style="gap:12px">${[[`Total (${ppl} ${ppl > 1 ? 'porciones' : 'porción'})`, money(c.total)], ['Por porción', money(c.per)]].map(([l, v]) => `<div class="cost-tile"><div class="cap b-semi cv">${l}</div><div class="cost">${v}</div></div>`).join('')}</div>
         ${c.items.map(it => `<div class="cost-row"><div><div class="body b-semi">${it.ing.n}</div><div class="cap c2">${fmtQty(it.q, it.ing.u)} × ${money(it.ing.p)}/${it.ing.u}</div></div><span class="body b-semi">${money(it.c)}</span></div>`).join('')}
-        <p class="cap c2">Precios referenciales de mercados de Arequipa (${CFG.PRECIOS_FECHA}). Pueden variar según el mercado y el puesto.</p></div></section>
+        <p class="cap c2">Es el costo de la cantidad que usa la receta, con precios referenciales por kilo de mercados de Arequipa (${CFG.PRECIOS_FECHA}). En el puesto pagarás algo más, porque se compra por unidad o por cuarto de kilo: lo ves en la «Lista de compras».</p></div></section>
       <section class="sec" aria-labelledby="s4"><div class="card"><h2 class="h2" id="s4">4. Perfil nutricional por porción</h2><p class="cap c2">Valores para <b>1 porción</b> (1 plato), sin importar para cuántas personas cocines. <button type="button" class="link" data-act="glosario">¿Qué significa cada uno?</button></p><p class="cap c2">Referencia: Tablas Peruanas de Composición de Alimentos (CENAN/INS). En el sistema final, cada receta se publica solo tras la validación de un Auditor Nutricional colegiado (simulada en este prototipo).</p>
         <div class="wrap" style="gap:12px">${nutr.map(([l, v]) => `<div class="tile"><div class="cap b-semi c2">${l}</div><div class="v">${v}</div></div>`).join('')}
           <div class="tile hl"><div class="row cap b-semi cv" style="gap:6px">${ic('award', GD, 18)}Hierro</div><div class="v">${r.nut.fe.toFixed(1)} mg</div></div></div>
@@ -1097,7 +1106,7 @@ const actions = {
   optout: () => { const all = users(), u = all[S.session]; u.optOut = !u.optOut; setUsers(all); render(); toast(u.optOut ? 'Listo: no usaremos tus datos para estadísticas.' : 'Preferencia actualizada.'); },
   export: () => {
     const u = me();
-    const data = { app: 'ComeSano v3.9.7', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
+    const data = { app: 'ComeSano v3.9.8', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
     download('comesano_mis_datos.json', JSON.stringify(data, null, 2), 'application/json');
     toast('Descargamos «comesano_mis_datos.json» con tus datos.');
   },

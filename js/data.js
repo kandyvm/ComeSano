@@ -1,4 +1,4 @@
-/* ComeSano v3.9.7 · Catálogo de demostración para la prueba de usabilidad.
+/* ComeSano v3.9.8 · Catálogo de demostración para la prueba de usabilidad.
    Precios de demostración por kg (o litro) y valores
    nutricionales por porción: son datos de DEMOSTRACIÓN, no una cotización ni validación profesional. Antes de publicar la
    versión final, reemplácelos por los datos oficiales (SISAP-MIDAGRI y
@@ -1014,7 +1014,7 @@ const GLOSARIO = [
   for (const [id, list] of Object.entries(quitar)) if (INGREDIENTS[id]) INGREDIENTS[id].syn = (INGREDIENTS[id].syn || []).filter(s => !list.includes(s.toLowerCase()));
 })();
 
-/* v3.9.7 · Tiempos y temperaturas en los pasos de cocción (antes decían solo «cocina hasta que…»).
+/* v3.9.8 · Tiempos y temperaturas en los pasos de cocción (antes decían solo «cocina hasta que…»).
    Se reemplaza el texto exacto; si un paso cambió, se deja como está. */
 (function () {
   const T = {
@@ -1546,14 +1546,14 @@ const GLOSARIO = [
   }
 })();
 
-/* v3.9.7 · Tiempo total coherente con los pasos (sin contar el remojo ni el macerado de una noche). */
+/* v3.9.8 · Tiempo total coherente con los pasos (sin contar el remojo ni el macerado de una noche). */
 (function () {
   const MIN = { 'guiso-frejol-camote': 110, 'pallares-guisados': 110, 'garbanzos-espinaca': 100, 'garbanzos-guisados': 110, 'frejoles-arroz': 105,
     'seco-res-frejoles': 120, 'causa-atun': 55, 'ensalada-beterraga': 60, 'trucha-frita': 40, 'ensalada-rusa': 60, 'bistec-pobre': 35, 'chicha-morada': 75 };
   for (const [id, m] of Object.entries(MIN)) { const r = RECIPES.find(x => x.id === id); if (!r) continue; r.min = m; if (m > 30) r.tags = r.tags.filter(t => t !== 'tiempo'); }
 })();
 
-/* v3.9.7 · Precios actualizados con reportes de mercados de Arequipa del 14 al 29 de noviembre de 2026
+/* v3.9.8 · Precios actualizados con reportes de mercados de Arequipa del 14 al 29 de noviembre de 2026
    (Diario Correo: Mi Mercado y Nueva Esperanza; Diario El Pueblo; Revelación) y, para envasados, Plaza Vea.
    Corrección importante: la leche evaporada estaba en S/ 4.50 por litro, pero una lata de 390 g ya cuesta cerca de S/ 4.50. */
 (function () {
@@ -1572,3 +1572,30 @@ const GLOSARIO = [
   };
   for (const [k, v] of Object.entries(P)) if (INGREDIENTS[k]) INGREDIENTS[k].p = v;
 })();
+
+/* v3.9.8 · Cómo se compra cada ingrediente en el mercado (para la Lista de compras).
+   [kg por unidad de compra, nombre singular, plural]. Lo que no está aquí se compra por cuarto de kilo.
+   En el mercado no venden 25 g de cebolla: se compra 1 cebolla, 1 atado de culantro o ¼ kg de alverjas,
+   y por cada producto se cobra un mínimo (BUY_MIN). */
+const BUY_MIN = 0.50;
+const BUY = {
+  cebolla: [0.2, 'unidad', 'unidades'], zanahoria: [0.12, 'unidad', 'unidades'], tomate: [0.15, 'unidad', 'unidades'],
+  limon: [0.04, 'unidad', 'unidades'], ajo: [0.04, 'cabeza', 'cabezas'], palta: [0.2, 'unidad', 'unidades'],
+  platano: [0.15, 'unidad', 'unidades'], manzana: [0.18, 'unidad', 'unidades'], pepino: [0.3, 'unidad', 'unidades'],
+  pimiento: [0.15, 'unidad', 'unidades'], rocoto: [0.1, 'unidad', 'unidades'], lechuga: [0.3, 'unidad', 'unidades'],
+  brocoli: [0.4, 'unidad', 'unidades'], camote: [0.3, 'unidad', 'unidades'], beterraga: [0.2, 'unidad', 'unidades'],
+  zapallito: [0.25, 'unidad', 'unidades'], mango: [0.3, 'unidad', 'unidades'], piña: [1.5, 'unidad', 'unidades'],
+  papaya: [1.5, 'unidad', 'unidades'], choclo: [0.3, 'mazorca', 'mazorcas'], huevo: [0.06, 'unidad', 'unidades'],
+  pan: [0.035, 'unidad', 'unidades'], aji: [0.05, 'unidad', 'unidades'], aji_limo: [0.02, 'unidad', 'unidades'],
+  apio: [0.3, 'atado', 'atados'], culantro: [0.1, 'atado', 'atados'], perejil: [0.1, 'atado', 'atados'],
+  huacatay: [0.1, 'atado', 'atados'], hierbabuena: [0.1, 'atado', 'atados'], albahaca: [0.1, 'atado', 'atados'],
+  espinaca: [0.3, 'atado', 'atados'],
+  leche: [0.39, 'lata', 'latas'], leche_cond: [0.393, 'lata', 'latas'], atun: [0.17, 'lata', 'latas'],
+  fideos: [0.5, 'bolsa', 'bolsas'], fideo_cabello: [0.25, 'bolsa', 'bolsas'], avena: [0.45, 'bolsa', 'bolsas'],
+  sillao: [0.16, 'botella', 'botellas'], vinagre: [0.5, 'botella', 'botellas'], mayonesa: [0.1, 'sobre', 'sobres'],
+  maicena: [0.2, 'caja', 'cajas'], levadura: [0.01, 'sobre', 'sobres'], galleta: [0.035, 'paquete', 'paquetes'],
+  mantequilla: [0.1, 'barra', 'barras'], comino: [0.02, 'sobre', 'sobres'], canela: [0.01, 'sobre', 'sobres'],
+  clavo: [0.01, 'sobre', 'sobres'], oregano: [0.01, 'sobre', 'sobres'], palillo: [0.02, 'sobre', 'sobres'],
+  arroz: [0.5, 'medio kilo', 'medios kilos'], azucar: [0.5, 'medio kilo', 'medios kilos'], papa: [0.5, 'medio kilo', 'medios kilos'],
+  harina_trigo: [0.5, 'medio kilo', 'medios kilos'], yuca: [0.5, 'medio kilo', 'medios kilos'],
+};

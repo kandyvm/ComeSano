@@ -1,4 +1,4 @@
-# ComeSano v3.9.7 · Prototipo navegable de alta fidelidad
+# ComeSano v3.9.8 · Prototipo navegable de alta fidelidad
 
 **Demo en línea:** https://comesano-arequipa.netlify.app/
 
@@ -9,9 +9,19 @@
 
 - 91 recetas (20 nuevas: aguadito, arroz tapado, cau cau, chairo, queso helado, picarones, humitas, chicha morada, bistec a lo pobre, entre otras).
 - Fotos reales verificadas una por una en 66 platos (82 desde la v3.9.6) (Wikimedia Commons, con autor y licencia en «Créditos de fotos y precios»).
-- Precios referenciales actualizados a noviembre de 2026 con reportes de mercados de Arequipa.
+- Precios referenciales de mercados de Arequipa (actualizados a fines de noviembre de 2026 en la v3.9.7).
 - Recetas corregidas: ingredientes que faltaban en la lista (ajo, cebolla, pan, galletas, maní) y recetas tradicionales ajustadas (adobo con ají panca, ají de gallina con pan, ocopa con maní y galleta).
 - Se quitaron ingredientes repetidos.
+
+### Versión 3.9.8 (lista de compras realista)
+
+- La Lista de compras muestra lo que pagarías en el mercado: se redondea a como se vende cada producto (1 cebolla, 1 atado de culantro, 1 lata de leche, ¼ kg de pollo) y cada producto cuesta como mínimo S/ 0.50, redondeado a 10 céntimos. También indica cuánto usa la receta.
+- El «Costo referencial» de la receta aclara que es el costo de la cantidad que se usa.
+
+### Versión 3.9.7 (precios)
+
+- Precios actualizados con reportes de mercados de Arequipa del 14 al 29 de noviembre de 2026 (Diario Correo, Diario El Pueblo, Revelación) y Plaza Vea para envasados.
+- Corregido el precio de la leche evaporada: estaba en S/ 4.50 por litro, pero una lata de 390 g ya cuesta cerca de S/ 4.50 (unos S/ 11 por litro). Afectaba a 23 recetas.
 
 ### Versión 3.9.6 (revisión completa)
 
