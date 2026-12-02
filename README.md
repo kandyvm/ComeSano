@@ -1,4 +1,4 @@
-# ComeSano v3.11.0 · Prototipo navegable de alta fidelidad
+# ComeSano v3.12.1 · Prototipo navegable de alta fidelidad
 
 **Demo en línea:** https://comesano-arequipa.netlify.app/
 
@@ -12,6 +12,19 @@
 - Precios referenciales de mercados de Arequipa (actualizados a fines de noviembre de 2026 en la v3.9.7).
 - Recetas corregidas: ingredientes que faltaban en la lista (ajo, cebolla, pan, galletas, maní) y recetas tradicionales ajustadas (adobo con ají panca, ají de gallina con pan, ocopa con maní y galleta).
 - Se quitaron ingredientes repetidos.
+
+### Versión 3.12.1 (ajustes pedidos tras la prueba en celular)
+- **Ayuda inicial**: vuelve a mostrarse en los dispositivos donde se había cerrado al empezar a escribir; si la persona escribe, el globo se oculta y la ayuda continúa cuando agrega el ingrediente.
+- **Ruleta**: tonos pastel, sin nombres (8 recetas sorpresa) y con sonido (clic al pasar cada casilla y melodía al terminar); se puede apagar.
+- **Recomendaciones rápidas** en lista vertical en el celular.
+- **Estrellas de calificación** dibujadas en SVG (centradas en cualquier celular) con animación al calificar.
+
+### Versión 3.12.0 (decidir, comprar y planificar)
+- **¿Qué cocino hoy?**: ruleta interactiva (8 recetas) con modos *Con mis ingredientes*, *Cualquier receta*, *Rápidas* y *Económicas*; respeta «reducir movimiento».
+- **Lista de compras marcable**: casilleros para tachar lo que ya compraste en el mercado (receta y menú), se guarda en el dispositivo.
+- **Aviso de remojo**: las recetas que se remojan desde la noche anterior lo avisan al agregarlas al menú; eliges qué día la cocinarás, el menú muestra «Esta noche pon en remojo…» el día anterior y puedes crear el recordatorio en Google Calendar.
+- **Vistas recientemente**: las últimas 5 recetas abiertas aparecen en *Favoritos*.
+- **Encuesta HEART**: la P7 (Adoption) ahora mide la ayuda inicial: «Los globos de ayuda del inicio me ayudaron a empezar a usar la aplicación.» (se actualizó también el script del Google Form y los PDF de instrumentos).
 
 ### Versión 3.11.0 (comodidad y confianza)
 - **Tema oscuro** opcional en *Mi cuenta* (se recuerda en el dispositivo; las fotos e ilustraciones mantienen su color).

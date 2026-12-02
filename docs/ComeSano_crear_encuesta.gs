@@ -55,7 +55,7 @@ var PREGUNTAS = [
   "Las recetas sugeridas con mis ingredientes me parecieron interesantes para prepararlas.",
   "Guardar recetas en Favoritos me parece útil para consultarlas después.",
   "Usaría ComeSano al menos una vez por semana para decidir qué cocinar.",
-  "Aprendí a usar la aplicación rápidamente.",
+  "Los globos de ayuda del inicio me ayudaron a empezar a usar la aplicación.",
   "Agregar mis ingredientes y buscar recetas fue fácil desde la primera vez.",
   "Entendí qué significan las porciones, las calorías y los gramos que muestra cada receta.",
   "Volvería a usar ComeSano la próxima vez que no sepa qué cocinar.",

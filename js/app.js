@@ -1,5 +1,5 @@
 'use strict';
-/* ComeSano v3.11.0 · Aplicación (SPA sin dependencias) */
+/* ComeSano v3.12.1 · Aplicación (SPA sin dependencias) */
 
 /* ---------- Utilidades ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -352,11 +352,12 @@ screens.buscar = () => {
       </section>
       <div class="sec selected-section" id="selbox"></div>
       <div class="sec popular-section" id="popbox"></div>
+      <div class="sec"><button type="button" class="card wheel-cta" data-act="go" data-to="ruleta"><span class="wheel-mini" aria-hidden="true"></span><span style="flex:1;text-align:left"><span class="body b-semi d-block">¿No sabes qué cocinar hoy?</span><span class="cap c2">Gira la ruleta y te elegimos una receta</span></span>${ic('chevR', S2, 18)}</button></div>
       <section class="sec cheap-week" aria-labelledby="cheapTitle"><div class="row between"><h2 class="h2" id="cheapTitle">Más económicas esta semana</h2><span class="cap c2">por porción</span></div>
         <div class="cheap-row" role="list">${cheapWeek().map(x => `<button type="button" role="listitem" class="cheap-card" data-act="go" data-to="receta/${x.r.id}"><span class="cheap-img" style="background:${x.r.art.bg}">${foodArt(x.r, { noSteam: true })}${photo(x.r, 300)}</span><span class="body b-semi cheap-name">${esc(x.r.t)}</span><span class="cap b-semi cv">${money(x.per)} · ${x.r.min} min</span></button>`).join('')}</div>
         <p class="cap c2">Según precios de mercados de Arequipa (${esc(CFG.PRECIOS_FECHA)}) o tus propios precios.</p></section>
       <section class="quick-recommendations" aria-labelledby="quickTitle">
-        <div class="quick-head"><div><span class="eyebrow">INSPÍRATE PARA HOY</span><h2 class="h2" id="quickTitle">Recomendaciones rápidas</h2><p class="body c2 quick-hint">Desliza para ver más ideas →</p></div><span class="quick-spark">${ic('leaf', TT, 19)}</span></div>
+        <div class="quick-head"><div><span class="eyebrow">INSPÍRATE PARA HOY</span><h2 class="h2" id="quickTitle">Recomendaciones rápidas</h2></div><span class="quick-spark">${ic('leaf', TT, 19)}</span></div>
         <div class="quick-grid" role="list">
           ${[
             ['desayuno','☀️','Desayuno','Energía para la mañana'],
@@ -371,7 +372,7 @@ screens.buscar = () => {
       </section>`,
     cta: `<div id="ctaslot"></div>`,
     after() {
-      if (!LS.get('cs_coach', 0) && SS.get('cs_welcomed')) setTimeout(() => { if (parse().name === 'buscar' || !parse().name) coach(0); }, 450);
+      if (!LS.get('cs_coach2', 0)) setTimeout(() => { if (parse().name === 'buscar' || !parse().name) coach(0); }, 450);
       const q = $('#q');
       q.addEventListener('input', () => renderDropdown(q.value));
       q.addEventListener('focus', () => document.body.classList.add('typing'));
@@ -542,7 +543,8 @@ screens.receta = (arg) => {
       ${buy.length ? `<section class="sec" aria-labelledby="sbuy"><div class="card buy-card">
         <div class="row between"><h2 class="h2" id="sbuy">${ic('cart', G, 22)} Lista de compras</h2><span class="cap b-semi cv">${buy.length} ${buy.length > 1 ? 'productos' : 'producto'}</span></div>
         <p class="cap c2">${hasSel ? 'Solo lo que te falta' : 'Todos los ingredientes'} para ${ppl} persona${ppl > 1 ? 's' : ''}, como se vende en el mercado: por unidad, atado, lata o ¼ kg (mínimo S/ ${BUY_MIN.toFixed(2)} por producto).</p>
-        <ul class="buy-list">${buy.map(it => `<li><span class="body">${it.ing.n} <span class="cap c2 d-block">Compra ${it.buyLbl} · la receta usa ${fmtQty(it.q, it.ing.u)}${subOf(it.id)?.mine ? ` · o usa tu ${esc(subOf(it.id).mine)}` : ''}</span></span><span class="body b-semi">${money(it.pay)}</span></li>`).join('')}
+        ${bProg('r:' + r.id, buy.map(it => it.id))}
+        <ul class="buy-list checkable">${buy.map(it => `<li ${bLi('r:' + r.id, it.id)}>${bBox('r:' + r.id, it)}<span class="body">${it.ing.n} <span class="cap c2 d-block">Compra ${it.buyLbl} · la receta usa ${fmtQty(it.q, it.ing.u)}${subOf(it.id)?.mine ? ` · o usa tu ${esc(subOf(it.id).mine)}` : ''}</span></span><span class="body b-semi">${money(it.pay)}</span></li>`).join('')}
           <li class="buy-total"><span class="body b-semi">Pagarías aprox.</span><span class="body b-bold">${money(buyTotal)}</span></li></ul>
         <p class="cap c2">De eso, la receta usa ${money(useTotal)}; lo demás te queda para otra comida.</p>
         <div class="buy-actions"><button type="button" class="btn btn-sec" data-act="copylist" data-txt="${esc(buyTxt)}">${ic('copy', G, 20)}Copiar lista</button>
@@ -1158,7 +1160,7 @@ const actions = {
   optout: () => { const all = users(), u = all[S.session]; u.optOut = !u.optOut; setUsers(all); render(); toast(u.optOut ? 'Listo: no usaremos tus datos para estadísticas.' : 'Preferencia actualizada.'); },
   export: () => {
     const u = me();
-    const data = { app: 'ComeSano v3.11.0', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, calificaciones: ratedList().map(x => ({ id: x.r.id, receta: x.r.t, estrellas: x.s, fecha: x.d })), menu_semana: menu().map(x => ({ id: x.id, receta: R_BY_ID[x.id]?.t, personas: x.ppl })), favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
+    const data = { app: 'ComeSano v3.12.1', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, calificaciones: ratedList().map(x => ({ id: x.r.id, receta: x.r.t, estrellas: x.s, fecha: x.d })), menu_semana: menu().map(x => ({ id: x.id, receta: R_BY_ID[x.id]?.t, personas: x.ppl })), favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
     download('comesano_mis_datos.json', JSON.stringify(data, null, 2), 'application/json');
     toast('Descargamos «comesano_mis_datos.json» con tus datos.');
   },
@@ -1189,7 +1191,7 @@ const actions = {
   resetapp: async () => {
     if (await dialog({ icon: 'info', title: '¿Reiniciar para el siguiente participante?', body: 'Se cierra la sesión y se limpian los ingredientes elegidos. Las cuentas creadas y las respuestas de la encuesta se conservan.', ok: 'Reiniciar' })) {
       LS.del('cs_session'); S.session = null; S.sel = []; S.quickFilter = null; S.sort = 'coin'; S.offlineSim = false; S.pendingFav = null; save();
-      ['cs_welcomed', 'cs_participant', 'cs_panel_ok', 'cs_cook', 'cs_steps', 'cs_menu_all'].forEach(k => SS.del(k)); LS.del('cs_prices'); LS.del('cs_last'); LS.del('cs_font'); LS.del('cs_theme'); LS.del('cs_coach'); applyFont(); applyTheme(); SS.del('cs_pending_import'); clearInterval(COOK.timer); COOK.end = 0; SS.del('cs_pending_menu'); SS.del('cs_pending_rate'); S.fCost = 0; S.fTime = 0; save(); applyMyPrices(); replace('bienvenida');
+      ['cs_welcomed', 'cs_participant', 'cs_panel_ok', 'cs_cook', 'cs_steps', 'cs_menu_all'].forEach(k => SS.del(k)); LS.del('cs_prices'); LS.del('cs_last'); LS.del('cs_font'); LS.del('cs_theme'); LS.del('cs_coach2'); applyFont(); applyTheme(); SS.del('cs_pending_import'); LS.del('cs_recent'); LS.del('cs_bought'); SS.del('cs_wheel'); SS.del('cs_wheel_mode'); clearInterval(COOK.timer); COOK.end = 0; SS.del('cs_pending_menu'); SS.del('cs_pending_rate'); S.fCost = 0; S.fTime = 0; save(); applyMyPrices(); replace('bienvenida');
     }
   },
 };
@@ -1346,7 +1348,7 @@ screens.menu = () => {
         <div class="row between"><h2 class="h2" id="smenu">${ic('cart', G, 22)} Lista de compras del menú</h2><span class="cap b-semi cv">${list.length} productos</span></div>
         <p class="cap c2">${m.length} receta${m.length > 1 ? 's' : ''} · ${porciones} porciones en total. Por unidad, atado, lata o ¼ kg (mínimo S/ ${BUY_MIN.toFixed(2)} por producto).</p>
         ${S.sel.length ? `<label class="check-line"><input type="checkbox" id="menuAll" ${excl ? '' : 'checked'}> Incluir lo que ya tengo (${S.sel.map(id => INGREDIENTS[id].n).join(', ')})</label>` : ''}
-        ${list.length ? `<ul class="buy-list">${list.map(it => `<li><span class="body">${it.ing.n} <span class="cap c2 d-block">Compra ${it.buyLbl} · el menú usa ${fmtQty(it.q, it.ing.u)}</span></span><span class="body b-semi">${money(it.pay)}</span></li>`).join('')}
+        ${list.length ? `${bProg('menu:' + S.session, list.map(it => it.id))}<ul class="buy-list checkable">${list.map(it => `<li ${bLi('menu:' + S.session, it.id)}>${bBox('menu:' + S.session, it)}<span class="body">${it.ing.n} <span class="cap c2 d-block">Compra ${it.buyLbl} · el menú usa ${fmtQty(it.q, it.ing.u)}</span></span><span class="body b-semi">${money(it.pay)}</span></li>`).join('')}
           <li class="buy-total"><span class="body b-semi">Pagarías aprox.</span><span class="body b-bold">${money(total)}</span></li></ul>
         <p class="cap c2">De eso, el menú usa ${money(use)}; lo demás te queda para otras comidas.</p>
         <div class="buy-actions"><button type="button" class="btn btn-sec" data-act="copylist" data-txt="${esc(txt)}">${ic('copy', G, 20)}Copiar lista</button><a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${ic('share', '#fff', 20)}Enviar por WhatsApp</a></div>` : '<p class="body c2">Ya tienes todo lo necesario para estas recetas.</p>'}
@@ -1368,7 +1370,7 @@ Object.assign(actions, {
   menuadd: el => {
     const id = el.dataset.id;
     if (!S.session) { S.pendingFav = null; SS.del('cs_pending_rate'); SS.set('cs_pending_menu', { id, ppl: S.ppl }); save(); go('acceso?modo=registro'); return; }
-    const m = menu(); if (m.some(x => x.id === id)) { setMenu(m.filter(x => x.id !== id)); render(); toast('Quitada de tu menú.'); return; } m.push({ id, ppl: S.ppl }); setMenu(m); render(); toast(`Agregada a tu menú para ${S.ppl} persona${S.ppl > 1 ? 's' : ''}.`, { label: 'Ver mi menú', to: 'menu' }); },
+    const m = menu(); if (m.some(x => x.id === id)) { setMenu(m.filter(x => x.id !== id)); render(); toast('Quitada de tu menú.'); return; } m.push({ id, ppl: S.ppl }); setMenu(m); render(); toast(soakStep(R_BY_ID[id]) ? 'Agregada a tu menú. Ojo: necesita remojo desde la noche anterior; en tu menú elige qué día la cocinarás y te avisamos.' : `Agregada a tu menú para ${S.ppl} persona${S.ppl > 1 ? 's' : ''}.`, { label: 'Ver mi menú', to: 'menu' }); },
   menurm: el => { setMenu(menu().filter(x => x.id !== el.dataset.id)); render(); },
   menuppl: el => { const m = menu(), it = m.find(x => x.id === el.dataset.id); if (it) { it.ppl = Math.min(12, Math.max(1, it.ppl + Number(el.dataset.d))); setMenu(m); const y = window.scrollY; render(); window.scrollTo(0, y); } },
   menuclear: async () => { if (await dialog({ icon: 'trash', danger: true, title: '¿Vaciar el menú?', body: 'Se quitan todas las recetas de tu menú de la semana.', ok: 'Sí, vaciar', cancel: 'Cancelar' })) { setMenu([]); render(); } },
@@ -1390,12 +1392,14 @@ const rates = () => { if (!S.session) return {}; const m = LS.get('cs_rates_' + 
 const setRates = m => { if (S.session) LS.set('cs_rates_' + S.session, m); };
 const starsTxt = n => '★'.repeat(n) + '☆'.repeat(5 - n);
 const RATE_LBL = ['', 'No me gustó', 'Regular', 'Buena', 'Muy buena', '¡Excelente!'];
+const STAR_SVG = '<svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false"><path d="M12 2.6l2.85 5.9 6.45.88-4.7 4.5 1.15 6.42L12 17.2l-5.75 3.1 1.15-6.42-4.7-4.5 6.45-.88z" stroke-linejoin="round"/></svg>';
 function rateCard(r) {
   const cur = rates()[r.id];
   return `<section class="sec" aria-labelledby="srate"><div class="card rate-card">
     <h2 class="h2" id="srate">${cur ? '¿Qué tal te quedó?' : '¿La cocinaste?'}</h2>
     <p class="cap c2">${cur ? `La calificaste el ${fmtDate(cur.d)} · ${RATE_LBL[cur.s]}. Puedes cambiarla.` : S.session ? 'Califícala para recordar qué recetas te gustaron. Las verás en Favoritos.' : 'Inicia sesión para calificarla y recordar qué recetas te gustaron.'}</p>
-    <div class="stars" role="radiogroup" aria-label="Calificación de ${esc(r.t)}">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="star ${cur && n <= cur.s ? 'on' : ''}" role="radio" aria-checked="${!!cur && cur.s === n}" aria-label="${n} estrella${n > 1 ? 's' : ''}: ${RATE_LBL[n]}" data-act="rate" data-id="${r.id}" data-s="${n}">★</button>`).join('')}</div>
+    <div class="stars" role="radiogroup" aria-label="Calificación de ${esc(r.t)}">${[1, 2, 3, 4, 5].map(n => `<button type="button" class="star ${cur && n <= cur.s ? 'on' : ''}" role="radio" aria-checked="${!!cur && cur.s === n}" aria-label="${n} estrella${n > 1 ? 's' : ''}: ${RATE_LBL[n]}" data-act="rate" data-id="${r.id}" data-s="${n}" style="--i:${n - 1}">${STAR_SVG}</button>`).join('')}</div>
+    <p class="cap b-semi rate-lbl" aria-hidden="true">${cur ? RATE_LBL[cur.s] : '&nbsp;'}</p>
     ${cur ? `<button type="button" class="link" data-act="unrate" data-id="${r.id}">Quitar calificación</button>` : ''}
   </div></section>`;
 }
@@ -1416,7 +1420,9 @@ Object.assign(actions, {
     const id = el.dataset.id, s = Number(el.dataset.s);
     if (!S.session) { S.pendingFav = null; SS.del('cs_pending_menu'); SS.set('cs_pending_rate', { id, s }); save(); go('acceso?modo=registro'); return; }
     const m = rates(); m[id] = { s, d: new Date().toISOString() }; setRates(m);
-    const y = window.scrollY; render(); window.scrollTo(0, y); toast(`Calificaste «${R_BY_ID[id].t}» con ${s} estrella${s > 1 ? 's' : ''}.`, { label: 'Ver en Favoritos', to: 'favoritos' });
+    const y = window.scrollY; render(); window.scrollTo(0, y);
+    const st = $('.stars'); if (st && !matchMedia('(prefers-reduced-motion: reduce)').matches) { st.classList.add('just-rated'); setTimeout(() => st.classList.remove('just-rated'), 1200); }
+    toast(`Calificaste «${R_BY_ID[id].t}» con ${s} estrella${s > 1 ? 's' : ''}.`, { label: 'Ver en Favoritos', to: 'favoritos' });
   },
   unrate: el => { const m = rates(); delete m[el.dataset.id]; setRates(m); const y = window.scrollY; render(); window.scrollTo(0, y); announce('Calificación quitada.'); },
   bigtext: () => { LS.set('cs_font', bigText() ? '' : 'big'); applyFont(); render(); announce(bigText() ? 'Letra grande activada.' : 'Letra normal.'); },
@@ -1440,8 +1446,8 @@ const COACH = [
 ];
 function coach(step = 0) {
   $('#coach')?.remove();
-  if (step >= COACH.length || parse().name !== 'buscar' && parse().name) { LS.set('cs_coach', 1); return; }
-  const c = COACH[step], t = $(c.sel); if (!t) { LS.set('cs_coach', 1); return; }
+  if (step >= COACH.length || parse().name !== 'buscar' && parse().name) { LS.set('cs_coach2', 1); return; }
+  const c = COACH[step], t = $(c.sel); if (!t) { LS.set('cs_coach2', 1); return; }
   t.scrollIntoView({ block: 'center' });
   const b = document.createElement('div'); b.id = 'coach'; b.className = 'coach'; b.setAttribute('role', 'dialog'); b.setAttribute('aria-live', 'polite'); b.setAttribute('aria-label', 'Ayuda');
   b.innerHTML = `<p class="body">${c.txt}</p><div class="row between"><span class="cap c2">${step + 1} de ${COACH.length}</span><div class="row" style="gap:8px"><button type="button" class="link" data-coach="skip">Saltar</button><button type="button" class="btn btn-pri coach-next" data-coach="next">${step < COACH.length - 1 ? 'Siguiente' : 'Entendido'}</button></div></div>`;
@@ -1449,10 +1455,18 @@ function coach(step = 0) {
   const place = () => { const r = t.getBoundingClientRect(), bh = b.offsetHeight, below = r.bottom + 12 + bh < innerHeight - 90; b.style.top = `${Math.max(8, below ? r.bottom + 12 : r.top - bh - 12) + window.scrollY}px`; b.classList.toggle('up', !below); };
   place();
   t.classList.add('coach-target');
-  const end = (next) => { t.classList.remove('coach-target'); b.remove(); window.removeEventListener('resize', place); if (next) coach(step + 1); else LS.set('cs_coach', 1); };
+  const end = (next) => { t.classList.remove('coach-target'); b.remove(); window.removeEventListener('resize', place); if (next) coach(step + 1); else LS.set('cs_coach2', 1); };
   b.addEventListener('click', e => { const k = e.target.closest('[data-coach]')?.dataset.coach; if (k) end(k === 'next'); });
   window.addEventListener('resize', place);
-  $('#q')?.addEventListener('input', () => { if ($('#coach')) { t.classList.remove('coach-target'); $('#coach').remove(); LS.set('cs_coach', 1); } }, { once: true });
+  // Si empieza a escribir, se oculta el globo y la ayuda sigue cuando agregue el ingrediente.
+  $('#q')?.addEventListener('input', () => {
+    if (!$('#coach')) return; t.classList.remove('coach-target'); $('#coach').remove(); window.removeEventListener('resize', place);
+    if (step + 1 >= COACH.length) { LS.set('cs_coach2', 1); return; }
+    const n0 = S.sel.length, t0 = Date.now(), iv = setInterval(() => {
+      if (parse().name && parse().name !== 'buscar' || Date.now() - t0 > 120000) { clearInterval(iv); return; }
+      if (S.sel.length > n0 && !$('#q')?.value) { clearInterval(iv); setTimeout(() => coach(step + 1), 400); }
+    }, 400);
+  }, { once: true });
   setTimeout(() => b.querySelector('.coach-next')?.focus({ preventScroll: true }), 50);
 }
 window.addEventListener('hashchange', () => { if ($('#coach')) { $('.coach-target')?.classList.remove('coach-target'); $('#coach').remove(); } });
@@ -1491,7 +1505,7 @@ function menuListOf(items, excludeMine) {
 
 Object.assign(actions, {
   darktheme: () => { LS.set('cs_theme', darkOn() ? '' : 'dark'); applyTheme(); render(); announce(darkOn() ? 'Tema oscuro activado.' : 'Tema claro activado.'); },
-  coachagain: () => { LS.del('cs_coach'); go('buscar'); setTimeout(() => coach(0), 350); },
+  coachagain: () => { LS.del('cs_coach2'); go('buscar'); setTimeout(() => coach(0), 350); },
   undoing: () => { const u = S.lastIng; if (!u || S.sel.includes(u.id) || S.sel.length >= 5) return; S.sel.splice(Math.min(u.idx, S.sel.length), 0, u.id); S.lastIng = null; save(); $('#toast').innerHTML = ''; if (parse().name === 'buscar') refreshPicker(); else render(); announce(`${INGREDIENTS[u.id].n} agregado otra vez.`); },
   menushare: async el => {
     const url = `${location.origin}${location.pathname}#/menu-compartido?m=${encodeURIComponent(el.dataset.code)}`;
@@ -1504,6 +1518,148 @@ Object.assign(actions, {
     if (!S.session) { SS.set('cs_pending_import', el.dataset.code); go('acceso?modo=registro'); return; }
     const cur = menu(); for (const x of m) if (!cur.some(y => y.id === x.id)) cur.push(x); setMenu(cur); go('menu'); setTimeout(() => toast('Menú guardado en tu cuenta.'), 80);
   },
+});
+
+/* ===================== v3.12 · Ruleta «¿Qué cocino hoy?», lista de compras marcable, aviso de remojo y recetas recientes ===================== */
+
+/* ---------- Recetas recientes (las últimas 5 abiertas en este dispositivo) ---------- */
+const recents = () => (LS.get('cs_recent', []) || []).filter(id => R_BY_ID[id]);
+const _recetaScreen = screens.receta;
+screens.receta = (arg, q) => { if (R_BY_ID[arg]) LS.set('cs_recent', [arg, ...recents().filter(x => x !== arg)].slice(0, 5)); return _recetaScreen(arg, q); };
+const recentRow = () => { const l = recents(); return l.length ? `<section class="sec cheap-week" aria-labelledby="recTitle"><div class="row between"><h2 class="h2" id="recTitle">Vistas recientemente</h2><button type="button" class="link cap" data-act="recentclear">Borrar</button></div>
+  <div class="cheap-row" role="list">${l.map(id => { const r = R_BY_ID[id]; return `<button type="button" role="listitem" class="cheap-card" data-act="go" data-to="receta/${r.id}"><span class="cheap-img" style="background:${r.art.bg}">${foodArt(r, { noSteam: true })}${photo(r, 300)}</span><span class="body b-semi cheap-name">${esc(r.t)}</span><span class="cap c2">${r.min} min</span></button>`; }).join('')}</div></section>` : ''; };
+const _favScreen = screens.favoritos;
+screens.favoritos = (arg, q) => { const out = _favScreen(arg, q); out.html += recentRow(); return out; };
+
+/* ---------- Lista de compras marcable (se guarda en este dispositivo) ---------- */
+const boughtAll = () => LS.get('cs_bought', {}) || {};
+const bought = s => boughtAll()[s] || [];
+const bLi = (s, id) => `class="${bought(s).includes(id) ? 'bought' : ''}" data-bs="${esc(s)}" data-bi="${id}"`;
+const bBox = (s, it) => { const on = bought(s).includes(it.id); return `<button type="button" class="buy-check" role="checkbox" aria-checked="${on}" aria-label="${esc(it.ing.n)}: ya lo compré" data-act="buycheck" data-s="${esc(s)}" data-ing="${it.id}">${ic('check', '#fff', 16, false, 3)}</button>`; };
+const bProg = (s, ids) => { const n = bought(s).filter(i => ids.includes(i)).length; return `<div class="buy-prog" data-bp="${esc(s)}" data-n="${ids.length}"><span class="cap b-semi ${n ? 'cv' : 'c2'}" aria-live="polite">${n ? `Ya compraste ${n} de ${ids.length}${n === ids.length ? ' · ¡Lista completa!' : ''}` : 'Toca el casillero cuando lo compres en el mercado.'}</span>${n ? '<button type="button" class="link cap" data-act="buyclear" data-s="' + esc(s) + '">Desmarcar todo</button>' : ''}</div>`; };
+function paintBought(s) {
+  const set = bought(s);
+  document.querySelectorAll(`li[data-bs="${CSS.escape(s)}"]`).forEach(li => { const on = set.includes(li.dataset.bi); li.classList.toggle('bought', on); li.querySelector('.buy-check')?.setAttribute('aria-checked', on); });
+  const p = document.querySelector(`.buy-prog[data-bp="${CSS.escape(s)}"]`);
+  if (p) { const ids = [...document.querySelectorAll(`li[data-bs="${CSS.escape(s)}"]`)].map(li => li.dataset.bi); p.outerHTML = bProg(s, ids); }
+}
+
+/* ---------- Aviso de remojo: recetas que se preparan desde la noche anterior ---------- */
+const soakStep = r => r.steps.find(t => /noche anterior/i.test(t));
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+const dayAdd = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return d; };
+const dayName = d => { const t = ymd(dayAdd(0)), m = ymd(dayAdd(1)), k = ymd(d); return k === t ? 'hoy' : k === m ? 'mañana' : `el ${DIAS[d.getDay()]} ${d.getDate()}`; };
+function calUrl(r, cookDay) {
+  const ev = new Date(cookDay); ev.setDate(ev.getDate() - 1); const f = d => ymd(d).replace(/-/g, '');
+  const p = new URLSearchParams({ action: 'TEMPLATE', text: `Poner en remojo · ${r.t}`, dates: `${f(ev)}T200000/${f(ev)}T201500`, ctz: 'America/Lima', details: `${soakStep(r)}\n\nReceta en ComeSano: ${location.origin}${location.pathname}#/receta/${r.id}` });
+  return `https://calendar.google.com/calendar/render?${p}`;
+}
+function soakBlock(x, r) {
+  if (!soakStep(r)) return '';
+  const opts = Array.from({ length: 8 }, (_, i) => dayAdd(i + 1)).map(d => `<option value="${ymd(d)}" ${x.day === ymd(d) ? 'selected' : ''}>${dayName(d).replace(/^el /, '').replace(/^./, c => c.toUpperCase())}</option>`).join('');
+  const d = x.day ? new Date(`${x.day}T12:00:00`) : null, past = d && x.day < ymd(dayAdd(1));
+  const eve = d && !past ? new Date(d.getTime() - 864e5) : null;
+  return `<div class="soak-box"><div class="row" style="gap:8px;align-items:flex-start">${ic('clock', TT, 20)}<span class="cap" style="flex:1"><b>Necesita remojo desde la noche anterior.</b> ${esc(soakStep(r))}</span></div>
+    <label class="cap b-semi soak-day">¿Qué día la cocinarás? <select class="sort-sel" data-soakday="${r.id}"><option value="">Elige un día</option>${opts}</select></label>
+    ${eve ? `<p class="cap b-semi cv">Haz el remojo ${dayName(eve)} por la noche.</p><a class="btn btn-sec soak-cal" href="${calUrl(r, d)}" target="_blank" rel="noopener">${ic('clock', G, 18)}Recordármelo en Google Calendar</a>` : ''}</div>`;
+}
+function soakAlert(m) {
+  const tom = ymd(dayAdd(1)), tod = ymd(dayAdd(0));
+  const due = m.filter(x => R_BY_ID[x.id] && soakStep(R_BY_ID[x.id]) && x.day === tom).map(x => R_BY_ID[x.id].t);
+  const late = m.filter(x => R_BY_ID[x.id] && soakStep(R_BY_ID[x.id]) && x.day === tod).map(x => R_BY_ID[x.id].t);
+  return (due.length ? `<div class="sec"><div class="card soak-alert" role="status">${ic('alert', W, 22)}<span class="body"><b>Esta noche pon en remojo</b> lo de ${due.map(esc).join(' y ')}, porque la cocinas mañana.</span></div></div>` : '')
+    + (late.length ? `<div class="sec"><div class="card soak-alert late" role="status">${ic('info', W, 22)}<span class="body">Hoy cocinas ${late.map(esc).join(' y ')}. Si no remojaste anoche, deja el remojo ahora y cocínala más tarde o mañana.</span></div></div>` : '');
+}
+const _menuScreen = screens.menu;
+screens.menu = (arg, q) => {
+  const out = _menuScreen(arg, q); if (!S.session) return out;
+  const m = menu();
+  out.html = out.html.replace(/(<\/h2><p class="cap c2">[^<]*<\/p><\/div>\s*<button type="button" class="trash"[^>]*data-id="([^"]+)"[^>]*>[\s\S]*?<\/button><\/div>)/g, (all, _a, id) => { const x = m.find(y => y.id === id); return x ? all + soakBlock(x, R_BY_ID[id]) : all; });
+  out.html = out.html.replace(/(<\/div>)(\s*)(<div class="sec list">)/, `$1${soakAlert(m)}$2$3`);
+  const prevAfter = out.after;
+  out.after = () => { prevAfter?.(); document.querySelectorAll('[data-soakday]').forEach(s => s.addEventListener('change', e => { const mm = menu(), it = mm.find(y => y.id === e.target.dataset.soakday); if (it) { it.day = e.target.value || undefined; setMenu(mm); const y = window.scrollY; render(); window.scrollTo(0, y); } })); };
+  return out;
+};
+
+/* ---------- Ruleta «¿Qué cocino hoy?» ---------- */
+const WHEEL_COL = ['#F7C6C7', '#FBDDB8', '#FFF0AE', '#CDEBC4', '#BDE3DF', '#C7D8F3', '#DCCCF1', '#F5CBE2'];
+function wheelPool(mode) {
+  let base = RECIPES.filter(r => !(r.tags || []).includes('bebida') && r.id !== 'chicha-morada');
+  if (mode === 'mios' && S.sel.length) base = base.map(r => ({ r, h: matchOf(r).have.length })).filter(x => x.h > 0).sort((a, b) => b.h - a.h).slice(0, 14).map(x => x.r);
+  if (mode === 'rapidas') base = base.filter(r => r.min <= 30);
+  if (mode === 'baratas') base = cheapWeek().concat(base.map(r => ({ r, per: costOf(r).per })).sort((a, b) => a.per - b.per).slice(6, 14)).map(x => x.r);
+  const a = [...base]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a.slice(0, 8).map(r => r.id);
+}
+function wheelSvg(ids) {
+  const n = ids.length, A = 360 / n, C = 150, R = 146, pt = (a, rr = R) => [C + rr * Math.sin(a * Math.PI / 180), C - rr * Math.cos(a * Math.PI / 180)].map(v => v.toFixed(2)).join(' ');
+    return `<svg viewBox="0 0 300 300" class="wheel-svg" role="img" aria-label="Ruleta con ${n} recetas sorpresa">
+    ${ids.map((id, i) => `<path d="M${C} ${C} L${pt(i * A)} A${R} ${R} 0 0 1 ${pt((i + 1) * A)} Z" fill="${WHEEL_COL[i % WHEEL_COL.length]}" stroke="#fff" stroke-width="3"/><circle cx="${pt((i + 0.5) * A, R - 26).split(' ')[0]}" cy="${pt((i + 0.5) * A, R - 26).split(' ')[1]}" r="5" fill="#fff" opacity=".8"/>
+`).join('')}
+    <circle cx="${C}" cy="${C}" r="26" fill="#fff" stroke="#E2E8E2" stroke-width="2"/></svg>`;
+}
+screens.ruleta = () => {
+  const mode = SS.get('cs_wheel_mode', S.sel.length ? 'mios' : 'todas');
+  let st = SS.get('cs_wheel', null);
+  if (!st || st.mode !== mode || !st.ids?.length || st.ids.some(id => !R_BY_ID[id])) { st = { mode, ids: wheelPool(mode) }; SS.set('cs_wheel', st); }
+  const modes = [['mios', `Con mis ingredientes${S.sel.length ? ` (${S.sel.length})` : ''}`], ['todas', 'Cualquier receta'], ['rapidas', 'Rápidas (≤ 30 min)'], ['baratas', 'Económicas']];
+  return {
+    nav: 'buscar',
+    html: `${topbar('¿Qué cocino hoy?', 'buscar')}
+      <div class="sec"><p class="body c2">¿No sabes qué preparar? Hay 8 recetas sorpresa escondidas en la ruleta: gírala y deja que ComeSano elija por ti.</p>
+        <div class="chips wheel-modes" role="radiogroup" aria-label="Qué recetas entran en la ruleta">${modes.map(([k, l]) => `<button type="button" role="radio" aria-checked="${k === mode}" class="chip ${k === mode ? 'on' : ''}" data-act="wheelmode" data-m="${k}" ${k === 'mios' && !S.sel.length ? 'disabled' : ''}>${l}</button>`).join('')}</div>
+        ${!S.sel.length ? '<p class="cap c2">Agrega ingredientes en el buscador para girar solo con recetas que puedes hacer.</p>' : ''}</div>
+      <div class="sec wheel-wrap"><div class="wheel-pointer" aria-hidden="true"></div><div class="wheel" id="wheel" style="transform:rotate(${st.rot || 0}deg)">${wheelSvg(st.ids)}</div>
+        <button type="button" class="wheel-hub" id="spinBtn" aria-label="Girar la ruleta">GIRAR</button></div>
+      <button type="button" class="wheel-sound" data-act="wheelsound" aria-pressed="${soundOn()}">${soundOn() ? '🔊 Sonido activado' : '🔇 Sonido apagado'}</button>
+      <div class="sec" id="wheelRes" aria-live="polite">${st.win && R_BY_ID[st.win] ? wheelResult(R_BY_ID[st.win]) : ''}</div>
+      <div class="sec"><button type="button" class="btn btn-txt" data-act="wheelnew">${ic('leaf', G, 18)}Cambiar las recetas de la ruleta</button></div>`,
+    cta: `<button type="button" class="btn btn-pri" id="spinCta">${ic('flame', W, 20)}Girar la ruleta</button>`,
+    after() { $('#spinBtn').addEventListener('click', spinWheel); $('#spinCta').addEventListener('click', spinWheel); },
+  };
+};
+function wheelResult(r) {
+  const c = costOf(r), m = S.sel.length ? matchOf(r) : null;
+  return `<article class="card wheel-win"><div class="row" style="gap:12px"><div class="fthumb" style="background:${r.art.bg};position:relative">${foodArt(r, { noSteam: true })}${photo(r, 200)}</div>
+    <div style="flex:1;min-width:0"><span class="eyebrow">HOY COCINAS</span><h2 class="h2">${esc(r.t)}</h2><p class="cap c2">${r.min} min · ${money(c.per)} por porción${m ? ` · tienes ${m.have.length} de ${r.items.length} ingredientes` : ''}</p></div></div>
+    <div class="row" style="gap:10px">${btn('pri', 'Ver la receta', `data-act="go" data-to="receta/${r.id}"`)}</div></article>`;
+}
+let spinning = false, actx = null;
+const soundOn = () => LS.get('cs_sound', 1) !== 0;
+function audio() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch { actx = null; } return actx; }
+function tone(freq, dur, vol, type = 'sine', delay = 0) {
+  const c = audio(); if (!c) return;
+  const t = c.currentTime + delay, o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.value = freq; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
+}
+function spinWheel() {
+  if (spinning) return; const st = SS.get('cs_wheel', null), w = $('#wheel'); if (!st || !w) return;
+  spinning = true; $('#spinCta').disabled = true; $('#wheelRes').innerHTML = '';
+  const n = st.ids.length, A = 360 / n, i = Math.floor(Math.random() * n), cur = st.rot || 0;
+  const jitter = (Math.random() - 0.5) * A * 0.6, target = Math.ceil(cur / 360) * 360 + 360 * 5 + (360 - (i + 0.5) * A) + jitter;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches, ms = reduce ? 600 : 4200;
+  w.style.transition = `transform ${ms}ms cubic-bezier(.17,.67,.21,1)`; requestAnimationFrame(() => { w.style.transform = `rotate(${target}deg)`; });
+  if (soundOn()) { audio(); let last = null; const tick = () => { if (!spinning) return; const mtx = getComputedStyle(w).transform; if (mtx && mtx !== 'none') { const [a, b] = mtx.slice(7, -1).split(',').map(Number), deg = (Math.atan2(b, a) * 180 / Math.PI + 360) % 360, seg = Math.floor(deg / A); if (last !== null && seg !== last) tone(1500, 0.03, 0.12, 'square'); last = seg; } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+  try { navigator.vibrate?.(30); } catch { /* */ }
+  setTimeout(() => {
+    spinning = false; st.rot = target % 360; st.win = st.ids[i]; SS.set('cs_wheel', st);
+    w.style.transition = 'none'; w.style.transform = `rotate(${st.rot}deg)`;
+    const res = $('#wheelRes'); if (!res) return; res.innerHTML = wheelResult(R_BY_ID[st.win]); $('#spinCta').disabled = false; $('#spinCta').lastChild.textContent = 'Girar otra vez';
+    try { navigator.vibrate?.([40, 60, 40]); } catch { /* */ }
+    if (soundOn()) [[523, 0], [659, 0.12], [784, 0.24], [1047, 0.38]].forEach(([f, t]) => tone(f, 0.35, 0.18, 'sine', t));
+    res.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+  }, ms + 80);
+}
+
+Object.assign(actions, {
+  recentclear: () => { LS.del('cs_recent'); render(); },
+  buycheck: el => { const s = el.dataset.s, id = el.dataset.ing, all = boughtAll(), l = new Set(all[s] || []); if (l.has(id)) l.delete(id); else l.add(id); all[s] = [...l]; LS.set('cs_bought', all); paintBought(s); },
+  buyclear: el => { const all = boughtAll(); delete all[el.dataset.s]; LS.set('cs_bought', all); paintBought(el.dataset.s); },
+  wheelmode: el => { SS.set('cs_wheel_mode', el.dataset.m); SS.del('cs_wheel'); render(); },
+  wheelnew: () => { SS.del('cs_wheel'); render(); },
+  wheelsound: el => { LS.set('cs_sound', soundOn() ? 0 : 1); el.setAttribute('aria-pressed', soundOn()); el.textContent = soundOn() ? '🔊 Sonido activado' : '🔇 Sonido apagado'; if (soundOn()) tone(880, 0.12, 0.15); },
 });
 
 /* ---------- Inicio ---------- */

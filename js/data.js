@@ -1,4 +1,4 @@
-/* ComeSano v3.11.0 · Catálogo de demostración para la prueba de usabilidad.
+/* ComeSano v3.12.1 · Catálogo de demostración para la prueba de usabilidad.
    Precios de demostración por kg (o litro) y valores
    nutricionales por porción: son datos de DEMOSTRACIÓN, no una cotización ni validación profesional. Antes de publicar la
    versión final, reemplácelos por los datos oficiales (SISAP-MIDAGRI y
@@ -583,7 +583,7 @@ const HEART_SURVEYS = {
       ['E', "Las recetas sugeridas con mis ingredientes me parecieron interesantes para prepararlas."],
       ['E', "Guardar recetas en Favoritos me parece útil para consultarlas después."],
       ['E', "Usaría ComeSano al menos una vez por semana para decidir qué cocinar."],
-      ['A', "Aprendí a usar la aplicación rápidamente."],
+      ['A', "Los globos de ayuda del inicio me ayudaron a empezar a usar la aplicación."],
       ['A', "Agregar mis ingredientes y buscar recetas fue fácil desde la primera vez."],
       ['A', "Entendí qué significan las porciones, las calorías y los gramos que muestra cada receta."],
       ['R', "Volvería a usar ComeSano la próxima vez que no sepa qué cocinar."],
