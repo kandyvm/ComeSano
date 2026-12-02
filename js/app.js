@@ -140,28 +140,72 @@ function bottomNav(active) {
 /* Fotos reales: solo cuando la foto corresponde al plato (Wikimedia Commons, licencias libres).
    Si no carga (sin internet o archivo no disponible) se muestra la ilustración. */
 const PHOTOS = {
-  'arroz-con-pollo':      ['Arroz-con-Pollo.jpg', 'Kobako'],
-  'aji-de-gallina':       ['Ají de gallina - Tradicional.jpg', 'Feralbt'],
-  'rocoto-relleno':       ['Rocoto relleno arequipeño.jpg', 'Angel Olin', 'CC BY 2.0'],
-  'ocopa-arequipena':     ['Ocopa (Peru).JPG', 'Dtarazona'],
-  'papa-huancaina':       ['Papa a la huancaina.jpg', 'Feralbt'],
-  'causa-atun':           ['Causa limeña.JPG', 'Manuel González Olaechea y Franco', 'CC BY-SA'],
-  'arroz-chaufa':         ['Arroz chaufa simple.JPG', 'Dtarazona'],
-  'solterito-arequipeno': ['Ensalada solterito.jpg', 'MiguelAlanCS'],
-  'adobo-arequipeno':     ['Adobo Arequipeño (cropped).jpg', 'Angel Olin', 'CC BY-SA 2.0'],
-  'tacu-tacu':            ['Tacu Tacu.jpg', 'Suedehead', 'CC BY-SA 2.0'],
-  'pescado-sudado':       ['Pescado sudado (dorada).jpg', 'MiguelAlanCS', 'CC BY-SA 4.0'],
-  'papa-rellena-casera':  ['Peru PapasRellenas2.jpg', 'Autor en Wikimedia Commons'],
-  'lomo-saltado':         ['Lomo saltado Arequipa 2013.jpg', 'rat_racer', 'CC BY 2.0'],
-  'ceviche-pescado':      ['Ceviche del Perú.jpg', 'Manuel González Olaechea y Franco', 'CC BY 3.0'],
-  'seco-res-frejoles':    ['Seco de carne peru.jpg', 'MiguelAlanCS'],
-  'trucha-frita':         ['Fried trout Trucha frita con papas y arroz (31008005061).jpg', 'Lucerito Corrales'],
-  'chupe-camarones':      ['Chupe de Camarones arequipeño.jpg', 'Autor en Wikimedia Commons'],
-  'mazamorra-morada':     ['Mazamorra morada.JPG', 'Autor en Wikimedia Commons'],
-  'estofado-pollo':       ['Estofado de pollo.jpg', 'Autor en Wikimedia Commons'],
-  'escabeche-pollo':      ['Escabeche de pollo Peru.jpg', 'Autor en Wikimedia Commons'],
-  'pollo-horno':          ['Pollo al horno Perú.jpg', 'Autor en Wikimedia Commons'],
-  'cuy-chactado':         ['Plat de Cuy fregit a Chachapoyas.jpg', 'Autor en Wikimedia Commons'],
+  'arroz-con-pollo': ['Arroz con pollo peruano.jpg', 'MiguelAlanCS', 'CC BY-SA 4.0'],
+  'sopa-de-pollo': ['Cazuela de Pollo.jpg', 'Restaurant Potokos', 'CC BY-SA 4.0'],
+  'aji-de-gallina': ['Ají de gallina.jpg', 'Feralbt', 'CC BY-SA 3.0'],
+  'locro-de-zapallo': ['Locro de Zapallo (Bolivia).jpg', 'Sheyla Cordova Nuñez', 'CC BY 4.0'],
+  'solterito-arequipeno': ['Solterito.jpg', 'MiguelAlanCS', 'CC BY-SA 4.0'],
+  'lentejas-con-arroz': ['Lentejas con arroz servido en plato hondo, preparado con lentejas cocidas y arroz blanco, combinado con cebolla, ajo y condimentos, típico de la cocina casera argentina y nutritiva.jpg', 'Horacio Cambeiro', 'CC BY-SA 4.0'],
+  'tallarines-rojos': ['Tallarines rojos con pollo.jpg', 'Jorge Castro Ruso', 'CC BY-SA 2.0'],
+  'ocopa-arequipena': ['Ocopa (Peru).JPG', 'Dtarazona', 'CC BY-SA 3.0'],
+  'guiso-de-quinua': ['Guiso de quinua (02).jpg', 'MiguelAlanCS', 'CC BY-SA 4.0'],
+  'arroz-chaufa': ['Arroz chaufa simple.JPG', 'Dtarazona', 'Dominio p\u00fablico'],
+  'olluquito-con-carne': ['Olluquito con carne.jpg', 'Yusuke Kawasaki', 'CC BY 2.0'],
+  'sudado-pescado-yuca': ['Sudado de pescado.jpg', 'tacowitte', 'CC BY 2.0'],
+  'pescado-sudado': ['Pescado sudado (dorada).jpg', 'MiguelAlanCS', 'CC BY-SA 4.0'],
+  'sangrecita-saltada': ['Sangrecita con yuca.jpg', 'MiguelAlanCS', 'CC BY-SA 4.0'],
+  'rocoto-relleno': ['Rocoto relleno arequipeño.jpg', 'Angel Olin', 'CC BY 2.0'],
+  'adobo-arequipeno': ['Adobo Arequipeño (cropped).jpg', 'Angel Olin', 'CC BY-SA 2.0'],
+  'causa-atun': ['Causa limeña.JPG', 'Manuel González Olaechea y Franco', 'CC BY-SA 3.0'],
+  'papa-huancaina': ['Cuisine Perú Papa a la Huancaína.jpg', 'AgainErick', 'CC BY-SA 3.0'],
+  'tacu-tacu': ['Tacu Tacu.jpg', 'Suedehead', 'CC BY-SA 2.0'],
+  'garbanzos-espinaca': ['Garbanzos y espinacas.jpg', 'Xemenendura', 'CC BY-SA 3.0'],
+  'ensalada-tarwi': ['La comida típica Tarwi.JPG', 'Jaime Xenius', 'CC BY-SA 4.0'],
+  'crema-zapallo': ['Crema de zapallo.JPG', 'Daniela Ronda', 'CC BY-SA 4.0'],
+  'tortilla-espinaca': ['Spinach omelette (3278835124).jpg', 'David Pursehouse', 'CC BY 2.0'],
+  'tortilla-verduras': ['Spanish Spinach Omelette - Tivoli Cafe 2025-09-17.jpg', 'Andy Li', 'CC0'],
+  'papa-rellena-casera': ['Peru PapasRellenas2.jpg', 'Håkan Svensson (Xauxa)', 'CC BY-SA 3.0'],
+  'sopa-quinua': ['Sopa de Quinua.jpg', 'Trujillo Wendy', 'CC BY-SA 4.0'],
+  'salteado-higado': ['Higado encebollado.jpg', 'Jorge Díaz', 'CC BY-SA 2.0'],
+  'lomo-saltado': ['Lomo saltado Arequipa 2013.jpg', 'rat_racer', 'CC BY 2.0'],
+  'chupe-camarones': ['Chupe de Camarones arequipeño.jpg', 'MenaPanda18', 'CC BY-SA 4.0'],
+  'trucha-frita': ['Fried trout Trucha frita con papas y arroz (31008005061).jpg', 'Lucerito Corrales', 'CC BY 2.0'],
+  'cuy-chactado': ['Cuy chactao.jpg', 'Jorge Gobbi', 'CC BY 2.0'],
+  'choros-chalaca': ['Choritos a la chalaca.JPG', 'Dtarazona', 'Dominio p\u00fablico'],
+  'ensalada-frutas': ['Ensalada de fruta casera.jpg', 'Andreafc23', 'CC BY-SA 3.0'],
+  'mazamorra-morada': ['Mazamorra morada peruana.jpg', 'Jimena Bernal', 'CC BY-SA 4.0'],
+  'estofado-pollo': ['Estofado de pollo.jpg', 'MiguelAlanCS', 'CC BY-SA 4.0'],
+  'escabeche-pollo': ['Escabeche de pollo Peru.jpg', 'MiguelAlanCS', 'CC BY-SA 4.0'],
+  'seco-res-frejoles': ['Seco y frejoles.jpg', 'MiguelAlanCS', 'CC BY-SA 4.0'],
+  'ceviche-pescado': ['Ceviche peruano.jpg', 'MiguelAlanCS', 'CC BY-SA 4.0'],
+  'pollo-horno': ['Pollo al horno Perú.jpg', 'MiguelAlanCS', 'CC BY-SA 4.0'],
+  'sopa-res-verduras': ['Sopa de carne y verduras (en plato).jpg', 'Horacio Cambeiro', 'CC BY-SA 4.0'],
+  'arroz-con-leche': ['Arroz con leche estilo peruano.jpg', 'Francesc Fort', 'CC BY-SA 4.0'],
+  'pastel-choclo': ['Pastel de choclo (tray).jpg', 'E4024', 'CC BY-SA 4.0'],
+  'sopa-habas': ['Sopa de haba con queso.jpg', 'Pequeño mar', 'CC BY-SA 4.0'],
+  'aguadito-pollo': ['Aguadito.jpg', 'MiguelAlanCS', 'CC BY-SA 4.0'],
+  'arroz-tapado': ['Arroz tapado.jpg', 'MiguelAlanCS', 'CC BY-SA 4.0'],
+  'cau-cau': ['Caucau.jpg', 'MiguelAlanCS', 'CC BY-SA 4.0'],
+  'tallarines-verdes': ['Tallarines verdes.jpg', 'Miguel Alan Córdova Silva', 'CC BY-SA 4.0'],
+  'bistec-pobre': ['Bistec a lo pobre (11246262064).jpg', 'César Ignacio Correa Pérez', 'CC BY-SA 2.0'],
+  'chicha-morada': ['Chicha morada.jpg', 'August Dominus', 'CC0'],
+  'queso-helado': ['Queso helado de Arequipa.jpg', '_e.t', 'CC BY-SA 2.0'],
+  'humitas': ['Humitas (1).jpg', 'JordiCuber', 'CC BY-SA 4.0'],
+  'picarones': ['Peru Picarones.jpg', 'Autor en Wikimedia Commons', 'CC BY-SA 3.0'],
+  'chairo': ['Sopa de chairo andino.jpg', 'Abelchristian111', 'CC BY-SA 4.0'],
+  'ensalada-pollo': ['Ensalada de Pollo y aderezo.jpg', 'Photo.MarioVG', 'CC BY-SA 4.0'],
+  'pescado-frito-sarza': ['Pescado frito diverso.jpg', 'Tamorlan', 'CC BY 3.0'],
+  'sopa-verduras': ['Sopa de verduras con fideos cabellos de ángel.jpg', 'Horacio Cambeiro', 'CC BY 4.0'],
+  'pastel-papa': ['Pastel de papa (porción).jpg', 'Horacio Cambeiro', 'CC BY-SA 4.0'],
+  'ensalada-beterraga': ['Vegan salad of beetroot and carrots 2014-05-31 00-08.jpg', 'Haggis35', 'CC BY-SA 3.0'],
+  'mazamorra-avena': ['Banana oatmeal 2.jpg', 'Shisma', 'CC BY 4.0'],
+  'frejoles-arroz': ['A Plate of Rice Served with Beans Stew.jpg', 'Uthman salma', 'CC0'],
+  'ensalada-garbanzos': ['Colorful healthy Chickpea Salad - 49859083608.jpg', 'FitTasteTic', 'CC BY-SA 2.0'],
+  'chancho-horno': ['Cerdo al horno (preparación).jpg', 'Horacio Cambeiro', 'CC BY-SA 3.0'],
+  'pure-papa-pollo': ['Grilled chicken with mashed potatoes fresh salad.jpg', 'Shark2025', 'CC BY-SA 4.0'],
+  'pollo-plancha-ensalada': ['Gilled chicken breast salad.jpg', 'Sarkar Sayantan', 'CC BY-SA 4.0'],
+  'avena-quinua-manzana': ['Apple cinnamon oatmeal.jpg', 'Shisma', 'CC BY 4.0'],
+  'ensalada-quinua-palta': ['Quinoa Salad (5045982815).jpg', 'Geoff Peters', 'CC BY 2.0'],
 };
 const photoUrl = (id, w = 800) => PHOTOS[id] ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(PHOTOS[id][0])}?width=${w}` : '';
 const photo = (r, w) => PHOTOS[r.id] ? `<img class="dish-photo" src="${photoUrl(r.id, w)}" alt="Foto de ${esc(r.t)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : '';
@@ -233,8 +277,8 @@ screens.manual = () => ({ nav:'cuenta', html:`<div class="sec page-title"><span 
     <div class="manual-actions">${btn('pri','Empezar a buscar recetas','data-act="go" data-to="buscar"')}${btn('sec','Ver la guía paso a paso','data-act="toguide"')}${btn('sec','Créditos de las fotos','data-act="go" data-to="creditos"')}</div>
   </div>` });
 
-screens.creditos = () => ({ nav:'cuenta', html:`${topbar('Créditos de las fotos', 'manual')}
-  <div class="sec"><div class="card" style="gap:10px"><p class="body c2">Las fotos reales provienen de <strong>Wikimedia Commons</strong> y se usan bajo licencias libres, citando a su autor. Las recetas sin foto muestran una ilustración propia de ComeSano. Toca un plato para ver el archivo original y su licencia.</p></div></div>
+screens.creditos = () => ({ nav:'cuenta', html:`${topbar('Créditos de fotos y precios', 'manual')}
+  <div class="sec"><div class="card" style="gap:10px"><p class="body c2">Las fotos reales provienen de <strong>Wikimedia Commons</strong> y se usan bajo licencias libres, citando a su autor. Las recetas sin foto muestran una ilustración propia de ComeSano. Toca un plato para ver el archivo original y su licencia.</p><p class="body c2"><strong>Precios:</strong> referenciales de mercados de Arequipa (noviembre de 2026), según reportes de El Búho (mercado San Camilo), Diario El Pueblo, Diario Correo y HBA Noticias (mercado Metropolitano). Pueden variar según el puesto.</p></div></div>
   <div class="sec credits">${Object.entries(PHOTOS).map(([id, [f, a, l]]) => { const r = RECIPES.find(x => x.id === id); return r ? `<a class="card credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, '_'))}" target="_blank" rel="noopener"><div class="fthumb" style="background:${r.art.bg};position:relative">${foodArt(r, { noSteam: true })}${photo(r, 200)}</div><div><strong>${esc(r.t)}</strong><p class="cap c2">Foto: ${esc(a)} · ${esc(l || 'Licencia libre, ver archivo')}</p><p class="cap c2">${esc(f)}</p></div></a>` : ''; }).join('')}</div>` });
 
 screens.buscar = () => {
@@ -376,7 +420,7 @@ screens.resultados = () => {
         ${S.sort === 'cost' && list.length ? badge('ahorro', `Más económica: ${money(list[0].c.per)} por porción`) : ''}
         ${S.sel.length && list.some(x => !x.m.miss.length) ? `<div class="ready-note">${ic('check', W, 18)}<span><b>${list.filter(x => !x.m.miss.length).length} receta${list.filter(x => !x.m.miss.length).length > 1 ? 's' : ''} que puedes hacer ya</b> con lo que tienes en casa.</span></div>` : ''}</div>
       <div class="sec list">${list.length ? list.map(recipeCard).join('') : `<div class="empty">${ic('search', S2, 40)}<p class="body c2 center">Aún no tenemos recetas con esos ingredientes. Agrega uno de los que más se usan en nuestras recetas:</p><div class="wrap" style="justify-content:center">${TOP_INGS.filter(id => !S.sel.includes(id)).slice(0, 5).map(id => `<button type="button" class="chip sug" data-act="addgo" data-ing="${id}">${ic('plus', G, 18)}${INGREDIENTS[id].n} · ${USE[id]} recetas</button>`).join('')}</div><div class="center">${btn('sec', 'Editar ingredientes', 'data-act="go" data-to="buscar"')}</div></div>`}</div>
-      <div class="sec"><p class="cap c2">Costos orientativos con precios de demostración (SISAP simulado), actualizados al ${CFG.PRECIOS_FECHA}. Pueden variar según el mercado.</p></div>`,
+      <div class="sec"><p class="cap c2">Costos orientativos con precios referenciales de mercados de Arequipa (${CFG.PRECIOS_FECHA}). Pueden variar según el mercado y el puesto.</p></div>`,
   };
 };
 
@@ -417,7 +461,7 @@ screens.receta = (arg) => {
       <section class="sec" aria-labelledby="s3"><div class="card"><h2 class="h2" id="s3">3. Costo referencial de demostración</h2>
         <div class="row" style="gap:12px">${[[`Total (${ppl} ${ppl > 1 ? 'porciones' : 'porción'})`, money(c.total)], ['Por porción', money(c.per)]].map(([l, v]) => `<div class="cost-tile"><div class="cap b-semi cv">${l}</div><div class="cost">${v}</div></div>`).join('')}</div>
         ${c.items.map(it => `<div class="cost-row"><div><div class="body b-semi">${it.ing.n}</div><div class="cap c2">${fmtQty(it.q, it.ing.u)} × ${money(it.ing.p)}/${it.ing.u}</div></div><span class="body b-semi">${money(it.c)}</span></div>`).join('')}
-        <p class="cap c2">Precios de demostración (SISAP simulado), actualizados al ${CFG.PRECIOS_FECHA}. Pueden variar según el mercado.</p></div></section>
+        <p class="cap c2">Precios referenciales de mercados de Arequipa (${CFG.PRECIOS_FECHA}). Pueden variar según el mercado y el puesto.</p></div></section>
       <section class="sec" aria-labelledby="s4"><div class="card"><h2 class="h2" id="s4">4. Perfil nutricional por porción</h2><p class="cap c2">Valores para <b>1 porción</b> (1 plato), sin importar para cuántas personas cocines. <button type="button" class="link" data-act="glosario">¿Qué significa cada uno?</button></p><p class="cap c2">Referencia: Tablas Peruanas de Composición de Alimentos (CENAN/INS). En el sistema final, cada receta se publica solo tras la validación de un Auditor Nutricional colegiado (simulada en este prototipo).</p>
         <div class="wrap" style="gap:12px">${nutr.map(([l, v]) => `<div class="tile"><div class="cap b-semi c2">${l}</div><div class="v">${v}</div></div>`).join('')}
           <div class="tile hl"><div class="row cap b-semi cv" style="gap:6px">${ic('award', GD, 18)}Hierro</div><div class="v">${r.nut.fe.toFixed(1)} mg</div></div></div>
@@ -702,7 +746,7 @@ screens.encuestas = () => ({
   html: `${topbar('Encuestas de la prueba', 'buscar')}
     <div class="sec" style="gap:8px;padding-top:4px"><h1 class="h1">Elige tu encuesta</h1><p class="body c2">Responde solo la que corresponde a tu rol. Toma de 3 a 5 minutos.</p></div>
     <div class="sec list">
-      ${[['encuesta-usuario', 'user', 'Soy usuario', 'Familias y encargadas de cocina · 15 preguntas'], ['encuesta-nutricionista', 'award', 'Soy nutricionista', 'Especialista que valida las recetas · 15 preguntas'], ['encuesta', 'clip', 'Encuesta SUS', 'Usabilidad general · 10 preguntas']]
+      ${[['encuesta-usuario', 'user', 'Soy usuario', 'Personas que cocinan en casa · 15 preguntas'], ['encuesta-nutricionista', 'award', 'Soy especialista en nutrición o salud', 'Nutrición o ciencias de la salud · 15 preguntas'], ['encuesta', 'clip', 'Encuesta SUS', 'Usabilidad general · 10 preguntas']]
         .map(([to, i, t, d]) => `<button type="button" class="card survey-pick" data-act="go" data-to="${to}"><div class="row" style="gap:14px"><span class="circle" style="width:48px;height:48px;background:var(--verde-suave)">${ic(i, G, 24)}</span><div style="flex:1"><div class="h2">${t}</div><div class="cap c2">${d}</div></div>${ic('chevR', S2)}</div></button>`).join('')}
     </div>`,
 });

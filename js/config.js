@@ -13,5 +13,5 @@ window.COMESANO_CONFIG = {
   SHEETS_URL: '',
   PANEL_PIN: 'ComeSano-G6',
   GRUPO: 'ComeSano',
-  PRECIOS_FECHA: '01/10/2026',
+  PRECIOS_FECHA: 'noviembre de 2026',
 };

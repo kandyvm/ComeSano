@@ -253,7 +253,7 @@ const RECIPES = [
     steps: ['Sazona el pollo con sal y pimienta. Dóralo en una olla con un poco de aceite, 4 minutos por lado, y resérvalo.',
             'En la misma olla, sofríe el culantro licuado con ½ taza de agua por 3 minutos. Agrega las alverjas, el pollo y 3 tazas de agua; cocina 15 minutos.',
             'Añade el arroz lavado, mezcla una sola vez y cocina tapado a fuego bajo por 20 minutos, hasta que quede graneado.'],
-    art: { bg: '#E3F1E4', bed: 'greenRice', items: { chicken: 3, pea: 12, carrot: 5 } } },
+    art: { bg: '#E3F1E4', bed: 'greenRice', items: {chicken: 3, pea: 12, herb: 5} } },
 
   { id: 'pollo-guisado', t: 'Pollo Guisado con Zanahoria y Arroz', min: 50, por: 4,
     desc: 'Guiso casero y rendidor, con zanahoria y cebolla roja.',
@@ -283,7 +283,7 @@ const RECIPES = [
             'Licúa el ají amarillo con la leche evaporada y sofríe la mezcla en aceite por 5 minutos.',
             'Agrega el pollo y el caldo reservado; cocina 10 minutos, hasta que espese.',
             'Sirve sobre papas sancochadas, con arroz y huevo duro.'],
-    art: { bg: '#FFF4CC', bed: 'yellowSauce', side: 'rice', items: { egg: 2, olive: 3, potatoSlice: 2 } } },
+    art: { bg: '#FFF4CC', bed: 'yellowSauce', side: 'rice', items: {egg: 2, potatoSlice: 2} } },
 
   { id: 'locro-de-zapallo', t: 'Locro de Zapallo', min: 40, por: 4,
     desc: 'Guiso vegetariano y nutritivo, muy de casa.',
@@ -343,7 +343,7 @@ const RECIPES = [
             'Sofríe el ají amarillo en aceite por 3 minutos.',
             'Licúa el ají, el huacatay, el queso fresco y la leche hasta obtener una crema espesa.',
             'Cubre las papas con la crema y decora con huevo duro.'],
-    art: { bg: '#EEF0D2', bed: 'ocopa', items: { potatoSlice: 5, egg: 2, olive: 3, herb: 2 } } },
+    art: { bg: '#EEF0D2', bed: 'ocopa', items: {potatoSlice: 5, egg: 2, herb: 2} } },
 
   { id: 'guiso-de-quinua', t: 'Guiso de Quinua con Verduras', min: 40, por: 4,
     desc: 'Andino, nutritivo y con mucho hierro.',
@@ -373,7 +373,7 @@ const RECIPES = [
             'Corta la palta, el tomate y el pepino en cubos medianos.',
             'Mezcla con el choclo y agrega jugo de limón, sal y pimienta al gusto.',
             'Sirve inmediatamente para disfrutar la palta fresca.'],
-    art: { bg: '#E6F2DA', bed: 'salad', items: { tomato: 5, corn: 8, herb: 3, cheese: 2 } } },
+    art: { bg: '#E6F2DA', bed: 'salad', items: {tomato: 5, corn: 8, herb: 3} } },
 
   { id: 'camote-con-queso', validated: false, t: 'Camote Dorado con Queso Fresco', min: 35, por: 2,
     desc: 'Una combinación sencilla de dulce y salado para una comida ligera.',
@@ -393,7 +393,7 @@ const RECIPES = [
             'Dora la carne en una olla con un poco de aceite y resérvala.',
             'En la misma olla prepara un aderezo con cebolla y tomate. Incorpora el olluco y la carne.',
             'Agrega un poco de agua, tapa y cocina hasta que el olluco esté tierno. Sirve con arroz.'],
-    art: { bg: '#F4E9D7', bed: 'stew', side: 'rice', items: { potato: 4, carrot: 3, herb: 2 } } },
+    art: { bg: '#F4E9D7', bed: 'stew', side: 'rice', items: {potato: 4, onion: 3, herb: 2} } },
 
   { id: 'sudado-pescado-yuca', validated: false, t: 'Sudado de Pescado con Yuca', min: 35, por: 4,
     desc: 'Pescado cocido con tomate, cebolla y un toque de limón.',
@@ -403,7 +403,7 @@ const RECIPES = [
             'Corta el tomate y la cebolla en rodajas. Colócalos en una olla con un poco de agua.',
             'Añade el pescado, sal y pimienta. Tapa y cocina a fuego medio hasta que el pescado esté cocido.',
             'Termina con unas gotas de limón y sirve con la yuca sancochada.'],
-    art: { bg: '#E4EFF0', bed: 'broth', bowl: true, items: { chicken: 2, tomato: 5, carrot: 3, herb: 2 } } },
+    art: { bg: '#E4EFF0', bed: 'broth', bowl: true, items: {chicken: 2, tomato: 5, onion: 3, herb: 2} } },
 
   { id: 'avena-quinua-platano', validated: false, t: 'Avena con Quinua y Plátano', min: 20, por: 2,
     desc: 'Desayuno tibio y sencillo con cereales y fruta.',
@@ -413,7 +413,7 @@ const RECIPES = [
             'Agrega la avena y la leche. Cocina a fuego bajo, moviendo para que no se pegue.',
             'Añade el plátano en rodajas y cocina un par de minutos más.',
             'Sirve tibio. Puedes ajustar la textura con un poco de agua o leche.'],
-    art: { bg: '#F8EBCF', bed: 'yellowSauce', items: { corn: 5, eggbit: 3, herb: 1 } } },
+    art: { bg: '#F8EBCF', bed: 'yellowSauce', items: {herb: 1} } },
 
   { id: 'guiso-frejol-camote', validated: false, t: 'Guiso de Frejoles con Camote', min: 50, por: 4,
     desc: 'Menestra casera y rendidora con camote y verduras.',
@@ -423,7 +423,7 @@ const RECIPES = [
             'Prepara un aderezo con cebolla y tomate picados.',
             'Agrega el aderezo y el camote en cubos a los frejoles. Cocina hasta que el camote esté tierno.',
             'Prueba la sal y sirve caliente.'],
-    art: { bg: '#F5E6D6', bed: 'lentils', side: 'rice', items: { potato: 4, carrot: 4, herb: 2 } } },
+    art: { bg: '#F5E6D6', bed: 'lentils', side: 'rice', items: {potato: 4, onion: 4, herb: 2} } },
 
   { id: 'ensalada-quinua-palta', validated: false, t: 'Ensalada de Quinua y Palta', min: 25, por: 2,
     desc: 'Ensalada fresca con quinua, palta y verduras de temporada.',
@@ -433,7 +433,7 @@ const RECIPES = [
             'Corta la palta, el tomate y el pepino en cubos.',
             'Mezcla las verduras con la quinua y agrega jugo de limón, sal y pimienta.',
             'Sirve inmediatamente.'],
-    art: { bg: '#E6F2DA', bed: 'salad', items: { tomato: 5, corn: 6, herb: 3, cheese: 1 } } },
+    art: { bg: '#E6F2DA', bed: 'salad', items: {tomato: 5, herb: 3} } },
 
   { id: 'sangrecita-saltada', validated: false, t: 'Sangrecita Saltada con Arroz', min: 30, por: 4,
     desc: 'Preparación casera con sangrecita, cebolla y tomate.',
@@ -469,9 +469,9 @@ const RECIPES = [
   { id: 'ensalada-tarwi', t: 'Ensalada de Tarwi', min: 20, por: 3, desc: 'Ensalada andina fresca con tarwi, tomate y cebolla.',
     items:[['tarwi',0.30],['tomate',0.20],['cebolla',0.10],['limon',0.04],['perejil',0.03]], nut:{kcal:290,prot:18,gras:9,carb:32,fe:3.2},
     steps:['Enjuaga el tarwi desamargado y escúrrelo.','Corta tomate y cebolla en cubos pequeños.','Mezcla con el tarwi, perejil picado y jugo de limón.','Sazona y sirve fría.'], art:{bg:'#E8F1DF',bed:'salad',items:{tomato:4,herb:4}} },
-  { id: 'quinua-desayuno', t: 'Quinua con Leche y Canela', min: 25, por: 2, desc: 'Desayuno tibio de quinua cocida con leche y fruta.',
+  { id: 'quinua-desayuno', t: 'Quinua con Leche y Plátano', min: 25, por: 2, desc: 'Desayuno tibio de quinua cocida con leche y fruta.',
     items:[['quinua',0.12],['leche',0.30],['platano',0.15]], nut:{kcal:300,prot:11,gras:7,carb:50,fe:2.2},
-    steps:['Lava la quinua y cocínala en agua hasta que esté suave.','Añade leche y cocina a fuego bajo unos minutos.','Sirve con plátano en rodajas y canela al gusto.'], art:{bg:'#F7EEDB',bed:'quinoa',items:{cheese:2,herb:2}} },
+    steps:['Lava la quinua y cocínala en agua hasta que esté suave.','Añade leche y cocina a fuego bajo unos minutos.','Sirve con plátano en rodajas y canela al gusto.'], art:{bg:'#F7EEDB',bed:'quinoa',items:{herb:2}} },
   { id: 'panqueques-avena', t: 'Panqueques de Avena y Plátano', min: 20, por: 2, desc: 'Panqueques sencillos para el desayuno, sin harina refinada.',
     items:[['avena',0.12],['platano',0.18],['huevo',0.12],['leche',0.08]], nut:{kcal:290,prot:11,gras:9,carb:40,fe:2.0},
     steps:['Aplasta el plátano y mézclalo con huevo, avena y leche.','Deja reposar la mezcla cinco minutos.','Vierte porciones pequeñas en una sartén antiadherente.','Dora por ambos lados y sirve.'], art:{bg:'#F8EBD8',bed:'omelet',items:{egg:2,herb:2}} },
@@ -486,7 +486,7 @@ const RECIPES = [
     steps:['Cocina zapallo, papa y cebolla en agua hasta que estén suaves.','Licúa con parte del líquido de cocción.','Regresa a la olla, añade leche y calienta sin dejar hervir.','Sazona y sirve.'], art:{bg:'#F9E7D4',bed:'orangeStew',items:{pumpkin:5,herb:2}} },
   { id: 'ensalada-beterraga', t: 'Ensalada de Beterraga', min: 25, por: 3, desc: 'Ensalada fresca de beterraga, zanahoria y limón.',
     items:[['beterraga',0.30],['zanahoria',0.15],['limon',0.04],['perejil',0.02]], nut:{kcal:130,prot:3,gras:4,carb:22,fe:1.2},
-    steps:['Sancocha la beterraga hasta que esté tierna y deja enfriar.','Pélala y córtala en cubos o láminas.','Ralla la zanahoria y mezcla con la beterraga.','Aliña con limón, perejil, sal y pimienta.'], art:{bg:'#F5E4E2',bed:'salad',items:{tomato:4,carrot:4,herb:2}} },
+    steps:['Sancocha la beterraga hasta que esté tierna y deja enfriar.','Pélala y córtala en cubos o láminas.','Ralla la zanahoria y mezcla con la beterraga.','Aliña con limón, perejil, sal y pimienta.'], art:{bg:'#F5E4E2',bed:'salad',items:{carrot:4,carrot:4,herb:2}} },
   { id: 'yuca-huancaina', t: 'Yuca con Salsa de Huancaína', min: 30, por: 4, desc: 'Yuca sancochada acompañada de una crema suave de queso y ají.',
     items:[['yuca',0.70],['queso',0.15],['leche',0.12],['aji',0.08]], nut:{kcal:340,prot:9,gras:12,carb:49,fe:1.5},
     steps:['Pela la yuca, córtala y sancóchala hasta que esté suave.','Licúa queso, leche y ají amarillo hasta obtener una salsa.','Ajusta la sazón y la textura.','Sirve la yuca tibia con la salsa.'], art:{bg:'#F7EBD9',bed:'yellowSauce',items:{potato:5,cheese:3}} },
@@ -499,21 +499,21 @@ const RECIPES = [
   { id: 'brocoli-huevo', t: 'Brócoli Salteado con Huevo', min: 20, por: 2, desc: 'Preparación práctica con brócoli y huevo.',
     items:[['brocoli',0.25],['huevo',0.18],['ajo',0.02],['cebolla',0.06]], nut:{kcal:230,prot:15,gras:13,carb:13,fe:2.0},
     steps:['Separa el brócoli en ramitos y cocínalo brevemente al vapor o en agua.','Sofríe ajo y cebolla picados.','Añade el brócoli y luego el huevo batido.','Remueve hasta que el huevo esté completamente cocido.'], art:{bg:'#E8F0E2',bed:'salad',items:{herb:4,egg:2}} },
-  { id:'tortilla-verduras',t:'Tortilla de Verduras',min:20,por:2,desc:'Una opción sencilla para aprovechar verduras que quedan en la refrigeradora.',items:[['huevo',0.24],['espinaca',0.12],['zanahoria',0.10],['cebolla',0.08]],nut:{kcal:260,prot:17,gras:15,carb:13,fe:2.8},steps:['Lava y pica la espinaca, la zanahoria y la cebolla.','Sofríe las verduras con unas gotas de aceite hasta que estén tiernas.','Bate los huevos, vierte sobre las verduras y cocina a fuego bajo.','Voltea con cuidado y termina de cocinar antes de servir.'],art:{bg:'#E9F1DF',bed:'salad',items:{egg:3,herb:4,carrot:3}}},
+  { id:'tortilla-verduras',t:'Tortilla de Espinaca y Zanahoria',min:20,por:2,desc:'Una opción sencilla para aprovechar verduras que quedan en la refrigeradora.',items:[['huevo',0.24],['espinaca',0.12],['zanahoria',0.10],['cebolla',0.08]],nut:{kcal:260,prot:17,gras:15,carb:13,fe:2.8},steps:['Lava y pica la espinaca, la zanahoria y la cebolla.','Sofríe las verduras con unas gotas de aceite hasta que estén tiernas.','Bate los huevos, vierte sobre las verduras y cocina a fuego bajo.','Voltea con cuidado y termina de cocinar antes de servir.'],art:{bg:'#E9F1DF',bed:'salad',items:{egg:3,herb:4,carrot:3}}},
   { id:'avena-quinua-manzana',t:'Avena de Quinua con Manzana',min:20,por:2,desc:'Desayuno tibio y rendidor con cereal andino y fruta.',items:[['quinua',0.10],['avena',0.08],['leche',0.35],['manzana',0.20]],nut:{kcal:290,prot:11,gras:7,carb:48,fe:2.4},steps:['Enjuaga la quinua y cocínala en agua durante 12 minutos.','Agrega la avena y la leche; remueve a fuego bajo.','Incorpora la manzana picada y cocina hasta que esté suave.','Sirve tibio. Puedes añadir canela si tienes.'],art:{bg:'#F7EBD9',bed:'porridge',items:{apple:4,herb:2}}},
-  { id:'ensalada-lentejas',t:'Ensalada de Lentejas',min:25,por:3,desc:'Una ensalada fresca que también funciona como plato principal.',items:[['lentejas',0.25],['tomate',0.20],['cebolla',0.08],['pepino',0.15],['limon',0.04]],nut:{kcal:310,prot:17,gras:5,carb:48,fe:4.2},steps:['Cocina las lentejas en agua hasta que estén suaves, sin deshacerse.','Escurre y deja enfriar.','Pica tomate, pepino y cebolla en cubos pequeños.','Mezcla todo y aliña con limón, aceite, sal y pimienta.'],art:{bg:'#E8F1E4',bed:'salad',items:{tomato:4,pea:6,herb:3}}},
-  { id:'papa-rellena-casera',t:'Papa Rellena Casera',min:50,por:4,desc:'Papa dorada con un relleno sencillo de carne y verduras.',items:[['papa',0.90],['res',0.25],['cebolla',0.12],['huevo',0.12]],nut:{kcal:390,prot:18,gras:13,carb:49,fe:3.1},steps:['Sancocha las papas, pélalas y prénsalas mientras estén tibias.','Sofríe cebolla y carne molida hasta que la carne esté bien cocida.','Forma porciones de papa, coloca el relleno y cierra.','Dora en sartén con poco aceite por todos los lados.'],art:{bg:'#F6E5D2',bed:'stew',items:{potato:7,carrot:2}}},
-  { id:'salteado-verduras-arroz',t:'Saltado de Verduras con Arroz',min:25,por:3,desc:'Salteado colorido para combinar verduras disponibles.',items:[['arroz',0.30],['zapallito',0.18],['pimiento',0.12],['zanahoria',0.10],['sillao',0.04]],nut:{kcal:340,prot:8,gras:7,carb:61,fe:2.2},steps:['Cocina el arroz y reserva.','Corta las verduras en tiras delgadas.','Saltea primero la zanahoria y luego agrega zapallito y pimiento.','Añade un poco de sillao, mezcla con el arroz y sirve caliente.'],art:{bg:'#F7E8D9',bed:'friedRice',items:{carrot:4,pea:4,tomato:3}}},
+  { id:'ensalada-lentejas',t:'Ensalada de Lentejas',min:25,por:3,desc:'Una ensalada fresca que también funciona como plato principal.',items:[['lentejas',0.25],['tomate',0.20],['cebolla',0.08],['pepino',0.15],['limon',0.04]],nut:{kcal:310,prot:17,gras:5,carb:48,fe:4.2},steps:['Cocina las lentejas en agua hasta que estén suaves, sin deshacerse.','Escurre y deja enfriar.','Pica tomate, pepino y cebolla en cubos pequeños.','Mezcla todo y aliña con limón, aceite, sal y pimienta.'],art:{bg:'#E8F1E4',bed:'salad',items:{tomato:4,haba:6,herb:3}}},
+  { id:'papa-rellena-casera',t:'Papa Rellena Casera',min:50,por:4,desc:'Papa dorada con un relleno sencillo de carne y verduras.',items:[['papa',0.90],['res',0.25],['cebolla',0.12],['huevo',0.12]],nut:{kcal:390,prot:18,gras:13,carb:49,fe:3.1},steps:['Sancocha las papas, pélalas y prénsalas mientras estén tibias.','Sofríe cebolla y carne molida hasta que la carne esté bien cocida; agrega el huevo duro picado.','Forma porciones de papa, coloca el relleno y cierra.','Dora en sartén con poco aceite por todos los lados.'],art:{bg:'#F6E5D2',bed:'stew',items:{potato:7,onion:2}}},
+  { id:'salteado-verduras-arroz',t:'Saltado de Verduras con Arroz',min:25,por:3,desc:'Salteado colorido para combinar verduras disponibles.',items:[['arroz',0.30],['zapallito',0.18],['pimiento',0.12],['zanahoria',0.10],['sillao',0.04]],nut:{kcal:340,prot:8,gras:7,carb:61,fe:2.2},steps:['Cocina el arroz y reserva.','Corta las verduras en tiras delgadas.','Saltea primero la zanahoria y luego agrega zapallito y pimiento.','Añade un poco de sillao, mezcla con el arroz y sirve caliente.'],art:{bg:'#F7E8D9',bed:'friedRice',items:{carrot:4,carrot:4,tomato:3}}},
   { id:'pure-zapallo',t:'Puré de Zapallo y Papa',min:30,por:3,desc:'Acompañamiento suave, económico y fácil de preparar.',items:[['zapallo',0.35],['papa',0.35],['leche',0.10],['queso',0.08]],nut:{kcal:220,prot:7,gras:6,carb:36,fe:1.7},steps:['Pela y corta el zapallo y la papa en cubos.','Cocina en agua hasta que ambos estén muy suaves.','Escurre y aplasta hasta formar un puré.','Agrega leche y queso, mezcla y ajusta la sal.'],art:{bg:'#F8E8D3',bed:'yellowSauce',items:{pumpkin:6,cheese:3}}},
-  { id:'garbanzos-guisados',t:'Garbanzos Guisados',min:45,por:4,desc:'Legumbres con tomate y zanahoria para un almuerzo que rinde.',items:[['garbanzo',0.30],['tomate',0.20],['cebolla',0.12],['zanahoria',0.12],['papa',0.20]],nut:{kcal:390,prot:18,gras:7,carb:63,fe:4.5},steps:['Remoja los garbanzos desde la noche anterior y cocínalos hasta que estén tiernos.','Prepara un aderezo con cebolla y tomate.','Agrega zanahoria, papa y los garbanzos con un poco de su caldo.','Cocina hasta que las verduras estén suaves y sirve.'],art:{bg:'#F2E8D8',bed:'stew',items:{pea:8,carrot:4,potato:3}}},
+  { id:'garbanzos-guisados',t:'Garbanzos Guisados',min:45,por:4,desc:'Legumbres con tomate y zanahoria para un almuerzo que rinde.',items:[['garbanzo',0.30],['tomate',0.20],['cebolla',0.12],['zanahoria',0.12],['papa',0.20]],nut:{kcal:390,prot:18,gras:7,carb:63,fe:4.5},steps:['Remoja los garbanzos desde la noche anterior y cocínalos hasta que estén tiernos.','Prepara un aderezo con cebolla y tomate.','Agrega zanahoria, papa y los garbanzos con un poco de su caldo.','Cocina hasta que las verduras estén suaves y sirve.'],art:{bg:'#F2E8D8',bed:'stew',items:{haba:8,carrot:4,potato:3}}},
   { id:'pescado-sudado',t:'Pescado Sudado con Tomate',min:30,por:2,desc:'Pescado cocido con verduras en su propio jugo.',items:[['pescado',0.35],['tomate',0.20],['cebolla',0.12],['pimiento',0.10],['limon',0.03]],nut:{kcal:280,prot:29,gras:9,carb:18,fe:1.8},steps:['Sazona el pescado con limón, sal y pimienta.','Coloca cebolla, tomate y pimiento en una olla.','Pon el pescado encima, tapa y cocina a fuego medio hasta que esté bien cocido.','Sirve con arroz o papa sancochada si tienes.'],art:{bg:'#E7F0E8',bed:'stew',items:{tomato:5,herb:3}}},
   { id:'camote-huevo',t:'Camote Sancochado con Huevo',min:25,por:2,desc:'Desayuno o cena sencilla con ingredientes accesibles.',items:[['camote',0.35],['huevo',0.18]],nut:{kcal:300,prot:11,gras:7,carb:51,fe:1.7},steps:['Lava y pela el camote; córtalo en trozos medianos.','Cocina en agua hasta que esté suave.','Sancocha los huevos hasta que estén firmes.','Sirve el camote con el huevo y una pizca de sal.'],art:{bg:'#F8E9D7',bed:'stew',items:{potato:5,egg:2}}},
-  { id:'ensalada-garbanzos',t:'Ensalada de Garbanzos y Palta',min:15,por:2,desc:'Ensalada fresca con legumbres ya cocidas.',items:[['garbanzo',0.20],['palta',0.18],['tomate',0.15],['limon',0.03]],nut:{kcal:350,prot:12,gras:17,carb:39,fe:3.6},steps:['Usa garbanzos previamente cocidos y escurridos.','Corta la palta y el tomate en cubos.','Mezcla con los garbanzos con cuidado.','Aliña con limón, sal y pimienta.'],art:{bg:'#E8F1E4',bed:'salad',items:{tomato:4,herb:4,pea:5}}},
+  { id:'ensalada-garbanzos',t:'Ensalada de Garbanzos y Palta',min:15,por:2,desc:'Ensalada fresca con legumbres ya cocidas.',items:[['garbanzo',0.20],['palta',0.18],['tomate',0.15],['limon',0.03]],nut:{kcal:350,prot:12,gras:17,carb:39,fe:3.6},steps:['Usa garbanzos previamente cocidos y escurridos.','Corta la palta y el tomate en cubos.','Mezcla con los garbanzos con cuidado.','Aliña con limón, sal y pimienta.'],art:{bg:'#E8F1E4',bed:'salad',items:{tomato:4,herb:4,haba:5}}},
   { id:'sopa-quinua',t:'Sopa de Quinua y Verduras',min:35,por:4,desc:'Sopa casera con quinua, papa y verduras.',items:[['quinua',0.18],['papa',0.30],['zanahoria',0.12],['apio',0.10],['zapallo',0.18]],nut:{kcal:260,prot:9,gras:5,carb:44,fe:2.8},steps:['Lava la quinua varias veces.','Hierve agua y agrega la quinua con la zanahoria y el apio.','Añade papa y zapallo en cubos.','Cocina hasta que todo esté suave y rectifica la sal.'],art:{bg:'#F7EBD9',bed:'broth',items:{carrot:4,potato:4,pumpkin:3}}},
   { id:'tortitas-atun',t:'Tortitas de Atún y Papa',min:30,por:3,desc:'Una forma práctica de aprovechar una lata de atún.',items:[['atun',0.16],['papa',0.35],['huevo',0.12],['cebolla',0.06]],nut:{kcal:310,prot:20,gras:9,carb:35,fe:2.0},steps:['Sancocha la papa y prénsala.','Escurre el atún y mézclalo con papa, cebolla picada y huevo.','Forma tortitas pequeñas.','Dóralas en sartén con poco aceite hasta que estén firmes por ambos lados.'],art:{bg:'#F6E8D8',bed:'stew',items:{potato:5,egg:2,herb:2}}},
   { id:'salteado-higado',t:'Hígado Encebollado',min:25,por:2,desc:'Preparación rica en hierro; acompaña con arroz o papa.',items:[['higado',0.25],['cebolla',0.15],['tomate',0.10],['pimiento',0.08]],nut:{kcal:290,prot:27,gras:12,carb:17,fe:8.5},steps:['Limpia el hígado y córtalo en tiras.','Sofríe la cebolla y el pimiento.','Agrega el hígado y cocina completamente, evitando que quede crudo.','Añade tomate, ajusta la sazón y sirve caliente.'],art:{bg:'#F4E3D8',bed:'stew',items:{tomato:3,onion:4,herb:2}}},
   { id:'mazamorra-avena',t:'Mazamorra de Avena y Plátano',min:15,por:2,desc:'Preparación dulce sencilla para desayuno o merienda.',items:[['avena',0.10],['platano',0.18],['leche',0.25]],nut:{kcal:280,prot:9,gras:6,carb:49,fe:1.8},steps:['Coloca la avena y la leche en una olla pequeña.','Cocina a fuego bajo removiendo para que no se pegue.','Agrega el plátano aplastado y mezcla.','Retira cuando espese y sirve tibio.'],art:{bg:'#F8EBD9',bed:'porridge',items:{banana:4,herb:2}}},
-  { id:'frejoles-arroz',t:'Frejoles con Arroz',min:40,por:4,desc:'Plato rendidor de legumbres, ideal para cocinar en cantidad.',items:[['frejol',0.30],['arroz',0.35],['cebolla',0.12],['tomate',0.12]],nut:{kcal:430,prot:17,gras:6,carb:77,fe:4.6},steps:['Remoja los frejoles y cocínalos hasta que estén tiernos.','Prepara un aderezo con cebolla y tomate.','Agrega los frejoles con parte de su caldo y cocina unos minutos.','Sirve acompañado de arroz graneado.'],art:{bg:'#F1E6D9',bed:'stew',side:'rice',items:{pea:7,carrot:2,herb:2}}}
+  { id:'frejoles-arroz',t:'Frejoles con Arroz',min:40,por:4,desc:'Plato rendidor de legumbres, ideal para cocinar en cantidad.',items:[['frejol',0.30],['arroz',0.35],['cebolla',0.12],['tomate',0.12]],nut:{kcal:430,prot:17,gras:6,carb:77,fe:4.6},steps:['Remoja los frejoles y cocínalos hasta que estén tiernos.','Prepara un aderezo con cebolla y tomate.','Agrega los frejoles con parte de su caldo y cocina unos minutos.','Sirve acompañado de arroz graneado.'],art:{bg:'#F1E6D9',bed:'stew',side:'rice',items:{haba:7,herb:2}}}
 
 ];
 
@@ -541,7 +541,7 @@ const RECIPE_TAGS = {
   'ensalada-quinua-palta': ['desayuno', 'cena', 'vegano', 'vegetariano', 'tiempo'],
   'sangrecita-saltada': ['almuerzo', 'hierro', 'economico'],
   'rocoto-relleno': ['almuerzo', 'hierro'], 'pastel-papa': ['almuerzo', 'cena', 'vegetariano'],
-  'adobo-arequipeno': ['almuerzo', 'hierro'], 'causa-atun': ['almuerzo', 'cena', 'tiempo'],
+  'adobo-arequipeno': ['almuerzo', 'hierro'], 'causa-atun': ['almuerzo', 'cena'],
   'papa-huancaina': ['almuerzo', 'vegetariano', 'tiempo'], 'tacu-tacu': ['almuerzo', 'vegano', 'hierro', 'economico'],
   'pallares-guisados': ['almuerzo', 'vegano', 'hierro', 'economico'], 'garbanzos-espinaca': ['almuerzo', 'cena', 'vegano', 'hierro'],
   'ensalada-tarwi': ['almuerzo', 'cena', 'vegano', 'vegetariano', 'tiempo'], 'quinua-desayuno': ['desayuno', 'vegetariano'],
@@ -578,50 +578,50 @@ const HEART_DIMS = {
   R: 'Retention · Retención',
   T: 'Task Success · Éxito en la tarea',
 };
-const HEART_SCALE = ['Muy en desacuerdo', 'En desacuerdo', 'Neutral', 'De acuerdo', 'Totalmente de acuerdo'];
+const HEART_SCALE = ['Muy en desacuerdo', 'En desacuerdo', 'Ni de acuerdo ni en desacuerdo', 'De acuerdo', 'Totalmente de acuerdo'];
 const HEART_SURVEYS = {
   usuario: {
     title: 'Encuesta para el usuario',
-    who: 'Familias y encargadas de cocina',
-    intro: 'Cuéntanos cómo fue tu experiencia buscando recetas, guardándolas y cocinando con ComeSano.',
+    who: 'Personas que cocinan en casa',
+    intro: "Gracias por probar ComeSano, una aplicación que sugiere recetas con los ingredientes que tienes en casa. Responde según tu experiencia. No hay respuestas correctas o incorrectas y tus respuestas son anónimas.",
     items: [
-      ['H', 'En general, estoy satisfecha(o) con las recetas que ComeSano me propone para mi familia.'],
-      ['H', 'Disfruto usar la aplicación; el diseño y las imágenes de los platos son atractivos.'],
-      ['H', 'Me sentí segura(o) usando la app porque entendía qué pasaba en cada paso.'],
-      ['E', 'Usaría ComeSano casi todos los días para decidir qué cocinar con lo que tengo en casa.'],
-      ['E', 'Las recetas sugeridas según mis ingredientes suelen llamar mi atención.'],
-      ['E', 'Me resulta útil guardar recetas en Favoritos para verlas después, incluso sin internet.'],
-      ['A', 'Fue fácil crear mi cuenta y aceptar la política de privacidad la primera vez.'],
-      ['A', 'Entendí rápidamente cómo agregar mis ingredientes y buscar recetas sin necesidad de ayuda.'],
-      ['A', 'Entendí sin ayuda qué significan las porciones, el % de coincidencia y los indicadores nutricionales (calorías, proteínas, hierro).'],
-      ['R', 'Volveré a usar ComeSano la próxima vez que no sepa qué cocinar.'],
-      ['R', 'Prefiero usar esta app en lugar de buscar recetas en redes sociales u otras webs.'],
-      ['R', 'Recomendaría ComeSano a otras familias de Arequipa.'],
-      ['T', 'Pude encontrar una receta con los ingredientes que tenía sin dificultad.'],
-      ['T', 'El costo estimado en soles y los ingredientes que me faltan fueron claros para decidir qué cocinar.'],
-      ['T', 'Los pasos de preparación fueron claros y pude seguirlos sin errores.'],
+      ['H', "En general, estoy satisfecha(o) con las recetas que ComeSano me sugirió."],
+      ['H', "Me gustó la forma en que se presenta cada receta."],
+      ['H', "Me sentí cómoda(o) usando la aplicación."],
+      ['E', "Las recetas sugeridas con mis ingredientes me parecieron interesantes para prepararlas."],
+      ['E', "Guardar recetas en Favoritos me parece útil para consultarlas después."],
+      ['E', "Usaría ComeSano al menos una vez por semana para decidir qué cocinar."],
+      ['A', "Aprendí a usar la aplicación rápidamente."],
+      ['A', "Agregar mis ingredientes y buscar recetas fue fácil desde la primera vez."],
+      ['A', "Entendí qué significan las porciones, las calorías y los gramos que muestra cada receta."],
+      ['R', "Volvería a usar ComeSano la próxima vez que no sepa qué cocinar."],
+      ['R', "Recomendaría ComeSano a otras familias."],
+      ['R', "Volvería a consultar las recetas que guardé en Favoritos."],
+      ['T', "Encontré sin dificultad una receta que podía preparar con mis ingredientes."],
+      ['T', "Entendí con claridad qué ingredientes me faltaban para preparar cada receta."],
+      ['T', "Los pasos de preparación de la receta fueron fáciles de seguir."],
     ],
   },
   nutricionista: {
-    title: 'Encuesta para el nutricionista',
-    who: 'Especialista que valida las recetas',
-    intro: 'Evalúe ComeSano desde su rol de especialista: la calidad nutricional de las recetas y cómo se presenta la información a las familias.',
+    title: "Encuesta para el especialista",
+    who: "Nutricionistas, estudiantes de nutrición y profesionales de salud",
+    intro: "Gracias por revisar ComeSano, una aplicación que sugiere recetas con los ingredientes disponibles en casa y muestra su información nutricional. Responde desde tu formación en nutrición o salud. Tus respuestas son anónimas. Los valores nutricionales del prototipo son referenciales.",
     items: [
-      ['H', 'En general, estoy satisfecha(o) con la calidad nutricional de las recetas que propone ComeSano.'],
-      ['H', 'La forma en que la app presenta la información nutricional es clara y agradable de revisar.'],
-      ['H', 'Me siento segura(o) respaldando con mi validación las recetas publicadas en la app.'],
-      ['E', 'Consideraría ComeSano parte de mis recomendaciones habituales a familias o pacientes.'],
-      ['E', 'Revisaría con frecuencia las nuevas recetas y sus perfiles nutricionales en la plataforma.'],
-      ['E', 'Destacar el hierro y el costo por porción es útil para la orientación alimentaria que realizo.'],
-      ['A', 'Entendí rápidamente cómo se calculan las porciones, el costo y el perfil nutricional de cada receta.'],
-      ['A', 'Los indicadores nutricionales (calorías, proteínas, grasas, carbohidratos, hierro) se entienden bien para una persona sin formación en nutrición.'],
-      ['A', 'Usar las Tablas Peruanas de Composición de Alimentos (CENAN/INS) como referencia me da confianza en los datos.'],
-      ['R', 'Si esta herramienta desapareciera, extrañaría tenerla como apoyo para orientar a las familias.'],
-      ['R', 'Seguiría colaborando como auditor(a) nutricional de la app en las siguientes versiones.'],
-      ['R', 'Recomendaría ComeSano a otros profesionales de la salud y la nutrición.'],
-      ['T', 'Pude revisar los ingredientes, cantidades y porciones de una receta sin dificultad.'],
-      ['T', 'Los valores nutricionales por porción son coherentes con las cantidades indicadas.'],
-      ['T', 'Las recetas ordenadas por menor costo mantienen un aporte nutricional adecuado para la familia.'],
+      ['H', "En general, estoy satisfecha(o) con la calidad nutricional de las recetas que revisé."],
+      ['H', "La información nutricional de cada receta se presenta de forma clara y ordenada."],
+      ['H', "Confiaría en las recetas de ComeSano para orientar la alimentación de una familia."],
+      ['E', "Revisaría con frecuencia las recetas de ComeSano si se agregaran nuevas."],
+      ['E', "Destacar el contenido de hierro en cada receta es útil para prevenir la anemia."],
+      ['E', "Mostrar el costo por porción es útil para orientar a familias con poco presupuesto."],
+      ['A', "Ubiqué la información nutricional de una receta sin necesidad de ayuda."],
+      ['A', "Entendí rápidamente cómo se ajustan las cantidades según el número de personas."],
+      ['A', "Los indicadores nutricionales (calorías, proteínas, grasas, carbohidratos y hierro) pueden ser entendidos por una persona sin formación en nutrición."],
+      ['R', "Volvería a usar ComeSano como apoyo para orientar la alimentación de las familias."],
+      ['R', "Si la aplicación dejara de existir, extrañaría tenerla como herramienta de apoyo."],
+      ['R', "Recomendaría ComeSano a otros profesionales o estudiantes de salud."],
+      ['T', "Pude revisar los ingredientes, las cantidades y las porciones de una receta sin dificultad."],
+      ['T', "Los valores nutricionales por porción me parecen coherentes con los ingredientes de la receta."],
+      ['T', "Al cambiar el número de personas, las cantidades se ajustaron de forma correcta."],
     ],
   },
 };
@@ -690,12 +690,12 @@ const GLOSARIO = [
       items:[['trucha',0.60],['papa',0.40],['arroz',0.20],['limon',0.05],['cebolla',0.08]],
       nut:{kcal:520,prot:36,gras:18,carb:52,fe:1.6},
       steps:['Limpia la trucha, sécala y sazónala con sal, ajo y limón.','Sancocha las papas y cocina el arroz.','Pasa la trucha por un poco de harina y dórala en sartén con poco aceite, 4 a 5 minutos por lado.','Sirve con papa, arroz, una ensalada de cebolla y limón.'],
-      art:{bg:'#E6EFEA',bed:'stew',side:'rice',items:{potato:4,tomato:2,herb:3}}, tags:['almuerzo','cena'] }),
+      art:{bg:'#E6EFEA',bed:'stew',side:'rice',items:{potato:4,onion:2,herb:3}}, tags:['almuerzo','cena'] }),
     T({ id:'cuy-chactado', t:'Cuy Chactado', min:50, por:2, desc:'Plato andino de cuy dorado, servido con papa y ensalada.',
       items:[['cuy',0.90],['papa',0.50],['ajo',0.02],['comino',0.005],['harina_maiz',0.05],['lechuga',0.10]],
       nut:{kcal:610,prot:42,gras:30,carb:40,fe:3.5},
-      steps:['Limpia el cuy y sazónalo con ajo, comino y sal; deja reposar 30 minutos.','Pásalo por harina de maíz.','Dóralo en sartén con aceite, aplastándolo con una piedra o peso, hasta que esté bien cocido por dentro.','Sirve con papa sancochada y ensalada.'],
-      art:{bg:'#F3E2D3',bed:'stew',items:{potato:5,herb:3,tomato:2}}, tags:['almuerzo','hierro'] }),
+      steps:['Limpia el cuy y sazónalo con ajo, comino y sal; deja reposar 30 minutos.','Pásalo por harina de maíz.','Dóralo en sartén con aceite, aplastándolo con una piedra o peso, hasta que esté bien cocido por dentro.','Sirve con papa sancochada y ensalada de lechuga.'],
+      art:{bg:'#F3E2D3',bed:'stew',items:{potato:5,herb:3,herb:2}}, tags:['almuerzo','hierro'] }),
     T({ id:'choros-chalaca', t:'Choros a la Chalaca', min:25, por:4, desc:'Choros con una sarza fresca de cebolla, tomate, choclo y limón.',
       items:[['choros',0.80],['cebolla',0.20],['tomate',0.20],['choclo',0.25],['limon',0.10],['aji',0.03],['culantro',0.02]],
       nut:{kcal:230,prot:20,gras:4,carb:28,fe:5.5},
@@ -775,4 +775,232 @@ const GLOSARIO = [
     'frejoles-arroz':['almuerzo','vegano','vegetariano','hierro','economico'],
   };
   for (const r of RECIPES) if (!r.tags || !r.tags.length) r.tags = extra[r.id] || [];
+})();
+
+/* v3.9 · Precios referenciales actualizados a noviembre de 2026 (mercados de Arequipa).
+   Fuentes: El Búho (mercado San Camilo, 22/11/2026), Diario El Pueblo (29/11/2026),
+   Diario Correo y HBA Noticias (mercado Metropolitano, oct.–nov. 2026). */
+(function () {
+  const P = {
+    pollo: 10.5, res: 20, cerdo: 14, higado: 10, cuy: 30, carne_cordero: 22.5, pavo: 18,
+    papa: 3.5, papa_peruanita: 7, papa_canchan: 4, papa_huamantanga: 5, camote: 3.8, yuca: 4, olluco: 4.5, oca: 4.5,
+    cebolla: 3.5, zanahoria: 5, tomate: 4, choclo: 7, alverjas: 8, zapallo: 5.5, pimiento: 9, beterraga: 4,
+    vainita: 6, brocoli: 4, coliflor: 4, lechuga: 3, rocoto: 10, ajo: 18, aji: 8, kion: 8, kion_fresco: 8,
+    limon: 5.5, palta: 14, manzana: 6.5, platano: 4.5, papaya: 5.5, piña: 5, mango: 6, naranja: 9,
+    mandarina: 7, uva: 8, durazno: 10, sandia: 2, melon: 2,
+    trucha: 20, langostino: 32, pescado: 14, quinua: 10, arroz: 3.8, huevo: 7, chuño: 6,
+  };
+  for (const [k, v] of Object.entries(P)) if (INGREDIENTS[k]) INGREDIENTS[k].p = v;
+})();
+
+/* v3.9 · Correcciones de recetas: ingredientes que se usaban en los pasos pero no estaban
+   en la lista, y recetas tradicionales ajustadas a su preparación habitual. */
+(function () {
+  Object.assign(INGREDIENTS, {
+    pan: { n: 'Pan francés', p: 7, u: 'kg', syn: ['pan', 'pan de molde', 'pan del día', 'pan tres puntas', 'marraqueta'] },
+    galleta: { n: 'Galleta de soda', p: 12, u: 'kg', syn: ['galletas', 'galleta soda', 'galletas de soda', 'galleta salada'] },
+  });
+  const R = id => RECIPES.find(r => r.id === id);
+  const add = (id, ...items) => { const r = R(id); if (!r) return; for (const it of items) if (!r.items.some(x => x[0] === it[0])) r.items.push(it); };
+  const set = (id, o) => { const r = R(id); if (r) Object.assign(r, o); };
+
+  set('adobo-arequipeno', {
+    desc: 'Plato tradicional de los domingos en Arequipa: cerdo macerado en ají panca y cocido a fuego lento.',
+    items: [['cerdo', 0.70], ['cebolla', 0.45], ['aji_panca', 0.10], ['ajo', 0.04], ['vinagre', 0.05], ['comino', 0.005], ['pan', 0.30]],
+    steps: ['Licúa el ají panca con el ajo, el comino, el vinagre, sal y un poco de agua.',
+      'Corta el cerdo en trozos grandes y cúbrelo con esa mezcla; déjalo macerar al menos 2 horas (mejor toda la noche).',
+      'Coloca la carne en una olla con la cebolla en trozos grandes y una taza de agua.',
+      'Cocina tapado a fuego bajo durante 1 hora y media, hasta que la carne esté tierna.',
+      'Sirve caliente con pan para acompañar el jugo.'] });
+  set('aji-de-gallina', {
+    items: [['pollo', 0.60], ['aji', 0.15], ['leche', 0.40], ['pan', 0.15], ['cebolla', 0.20], ['ajo', 0.02], ['papa', 0.80], ['arroz', 0.40], ['huevo', 0.12, '2 unid.'], ['aceituna', 0.04]],
+    steps: ['Sancocha el pollo en agua con sal por 25 minutos y deshiláchalo. Guarda 2 tazas del caldo.',
+      'Remoja el pan en la leche evaporada y lícualo hasta obtener una mezcla suave.',
+      'Prepara un aderezo con cebolla picada, ajo y ají amarillo licuado; cocina 5 minutos.',
+      'Agrega el pan licuado y el caldo; cocina a fuego bajo, removiendo, hasta que espese. Incorpora el pollo.',
+      'Sirve sobre papas sancochadas, con arroz, huevo duro y aceitunas.'] });
+  set('ocopa-arequipena', {
+    items: [['papa', 1.00], ['queso', 0.20], ['huacatay', 0.05], ['aji', 0.10], ['mani', 0.05], ['galleta', 0.05], ['cebolla', 0.10], ['ajo', 0.02], ['leche', 0.15], ['huevo', 0.24, '4 unid.']],
+    steps: ['Sancocha las papas y los huevos. Pela las papas y córtalas en rodajas.',
+      'Dora en un poco de aceite el ají amarillo, la cebolla y el ajo por 5 minutos.',
+      'Licúa lo dorado con el huacatay, el maní tostado, las galletas, el queso fresco y la leche hasta obtener una crema espesa.',
+      'Cubre las papas con la crema y decora con huevo duro.'] });
+  set('papa-huancaina', {
+    items: [['papa', 0.90], ['queso', 0.18], ['leche', 0.15], ['aji', 0.10], ['galleta', 0.04], ['huevo', 0.12, '2 unid.'], ['aceituna', 0.03]],
+    steps: ['Sancocha las papas y los huevos; corta las papas en rodajas.',
+      'Licúa el queso, la leche, el ají amarillo y las galletas hasta lograr una crema.',
+      'Ajusta la textura con un poco más de leche si hace falta.',
+      'Sirve la crema sobre las papas y acompaña con huevo duro y aceitunas.'] });
+  set('arroz-con-pollo', {
+    items: [['pollo', 0.80], ['arroz', 0.50], ['culantro', 0.20], ['alverjas', 0.20], ['zanahoria', 0.10], ['cebolla', 0.20], ['ajo', 0.02], ['aji', 0.05]],
+    steps: ['Sazona el pollo con sal y pimienta. Dóralo en una olla con un poco de aceite, 4 minutos por lado, y resérvalo.',
+      'En la misma olla prepara un aderezo con cebolla picada, ajo y ají amarillo; agrega el culantro licuado con ½ taza de agua y cocina 3 minutos.',
+      'Incorpora el pollo, las alverjas, la zanahoria en cubos y 3 tazas de agua; cocina 15 minutos.',
+      'Añade el arroz lavado, mezcla una sola vez y cocina tapado a fuego bajo por 20 minutos, hasta que quede graneado.'] });
+  add('locro-de-zapallo', ['cebolla', 0.15], ['ajo', 0.02], ['aji', 0.03]);
+  set('locro-de-zapallo', { steps: ['Prepara un aderezo con cebolla picada, ajo y ají amarillo.',
+    'Agrega el zapallo y la papa en trozos con 1 taza de agua; cocina 20 minutos.',
+    'Añade el choclo en rodajas y aplasta ligeramente el zapallo con una cuchara.',
+    'Incorpora la leche y el queso en cubos; cocina 3 minutos sin dejar que hierva.',
+    'Sirve con arroz graneado.'] });
+  add('olluquito-con-carne', ['ajo', 0.02], ['aji_panca', 0.02]);
+  set('olluquito-con-carne', { steps: ['Lava el olluco y córtalo en tiras delgadas. Pica la cebolla y el tomate.',
+    'Dora la carne en una olla con un poco de aceite y resérvala.',
+    'En la misma olla prepara un aderezo con cebolla, ajo, ají panca y tomate. Incorpora el olluco y la carne.',
+    'Agrega un poco de agua, tapa y cocina hasta que el olluco esté tierno. Sirve con arroz.'] });
+  add('rocoto-relleno', ['ajo', 0.02], ['mani', 0.03], ['leche', 0.10]);
+  set('rocoto-relleno', { steps: ['Limpia los rocotos retirando venas y semillas; blanquéalos 3 veces en agua hirviendo para quitarles el picor.',
+    'Sofríe cebolla, ajo y la carne picada; agrega el maní molido, las aceitunas y el huevo duro picado.',
+    'Rellena los rocotos, cúbrelos con una tajada de queso y un chorrito de leche.',
+    'Hornea a 180 °C por 20 minutos, hasta gratinar, y sirve caliente.'] });
+  add('papa-rellena-casera', ['aceituna', 0.04], ['ajo', 0.01]);
+  set('papa-rellena-casera', { steps: ['Sancocha las papas, pélalas y prénsalas mientras estén tibias.',
+    'Sofríe cebolla, ajo y carne molida hasta que la carne esté bien cocida; agrega el huevo duro y las aceitunas picadas.',
+    'Forma porciones de papa, coloca el relleno al centro y cierra.',
+    'Dora en sartén con poco aceite por todos los lados.'] });
+  add('lomo-saltado', ['ajo', 0.02]);
+  add('chupe-camarones', ['cebolla', 0.20], ['ajo', 0.02]);
+  add('trucha-frita', ['ajo', 0.02], ['harina_trigo', 0.05]);
+  add('sopa-habas', ['ajo', 0.02]);
+})();
+
+/* v3.9 · Se quitan ingredientes repetidos (mismo producto con dos nombres). */
+(function () {
+  const dup = { coco_leche: 'leche_coco', olluco_fresco: 'olluco', kion_fresco: 'kion' };
+  for (const [d, keep] of Object.entries(dup)) {
+    if (!INGREDIENTS[d] || !INGREDIENTS[keep]) continue;
+    const s = new Set([...(INGREDIENTS[keep].syn || []), ...(INGREDIENTS[d].syn || []), INGREDIENTS[d].n.toLowerCase()]);
+    s.delete(INGREDIENTS[keep].n.toLowerCase());
+    INGREDIENTS[keep].syn = [...s];
+    delete INGREDIENTS[d];
+  }
+})();
+
+/* v3.9 · 20 recetas nuevas de cocina peruana y arequipeña para el día a día.
+   Valores nutricionales aproximados por porción, pendientes de validación por nutricionista. */
+(function () {
+  if (!INGREDIENTS.albahaca) INGREDIENTS.albahaca = { n: 'Albahaca', p: 10, u: 'kg', syn: ['albaca', 'hojas de albahaca'] };
+  const T = o => Object.assign({ validated: false }, o);
+  const nuevas = [
+    T({ id: 'aguadito-pollo', t: 'Aguadito de Pollo', min: 50, por: 4, desc: 'Sopa espesa de arroz al culantro con pollo y verduras; reconfortante y económica.',
+      items: [['pollo', 0.70], ['arroz', 0.25], ['culantro', 0.15], ['alverjas', 0.15], ['zanahoria', 0.15], ['choclo', 0.30], ['cebolla', 0.15], ['ajo', 0.02], ['aji', 0.04]],
+      nut: { kcal: 420, prot: 30, gras: 11, carb: 50, fe: 2.6 },
+      steps: ['Licúa el culantro con media taza de agua.', 'Prepara un aderezo con cebolla, ajo y ají amarillo; agrega el pollo en presas y dóralo.',
+        'Añade 6 tazas de agua y cocina 20 minutos.', 'Incorpora el arroz, la zanahoria, el choclo, las alverjas y el culantro licuado; cocina 20 minutos más hasta que el arroz esté suave.'],
+      art: { bg: '#E4EFD9', bed: 'greenRice', items: { chicken: 3, pea: 5, carrot: 3, corn: 2 } }, tags: ['almuerzo', 'cena', 'economico'] }),
+    T({ id: 'arroz-tapado', t: 'Arroz Tapado', min: 40, por: 4, desc: 'Arroz moldeado relleno de carne molida, huevo y aceitunas.',
+      items: [['arroz', 0.40], ['res', 0.35], ['cebolla', 0.20], ['tomate', 0.15], ['huevo', 0.12, '2 unid.'], ['aceituna', 0.04], ['pasas', 0.03], ['ajo', 0.02]],
+      nut: { kcal: 540, prot: 26, gras: 18, carb: 68, fe: 3.4 },
+      steps: ['Cocina el arroz graneado.', 'Prepara un aderezo con cebolla, ajo y tomate; agrega la carne molida y cocina hasta que esté bien cocida.',
+        'Añade el huevo duro picado, las aceitunas y las pasas.', 'En un tazón engrasado coloca una capa de arroz, luego el relleno y cubre con más arroz; presiona y voltea sobre el plato.'],
+      art: { bg: '#F5E9D8', bed: 'rice', items: { egg: 2, olive: 3, tomato: 2, herb: 1 } }, tags: ['almuerzo', 'hierro'] }),
+    T({ id: 'sopa-minuta', t: 'Sopa a la Minuta', min: 25, por: 4, desc: 'Sopa rápida de carne molida, fideo cabello de ángel y leche.',
+      items: [['res', 0.25], ['fideo_cabello', 0.15], ['leche', 0.20], ['tomate', 0.20], ['cebolla', 0.15], ['huevo', 0.12, '2 unid.'], ['ajo', 0.02], ['oregano', 0.003]],
+      nut: { kcal: 360, prot: 21, gras: 13, carb: 38, fe: 2.6 },
+      steps: ['Prepara un aderezo con cebolla, ajo y tomate picado; agrega la carne molida.', 'Añade 5 tazas de agua y deja hervir 10 minutos.',
+        'Incorpora el fideo cabello de ángel y cocina 4 minutos.', 'Baja el fuego, agrega la leche y los huevos batidos removiendo; termina con orégano.'],
+      art: { bg: '#F7E6D2', bed: 'broth', items: { tomato: 3, eggbit: 3, herb: 2 } }, tags: ['cena', 'tiempo', 'economico'] }),
+    T({ id: 'cau-cau', t: 'Cau Cau', min: 90, por: 4, desc: 'Guiso criollo de mondongo con papa amarilla, palillo y hierbabuena.',
+      items: [['mondongo', 0.60], ['papa', 0.60], ['cebolla', 0.20], ['aji', 0.06], ['palillo', 0.005], ['hierbabuena', 0.02], ['ajo', 0.02], ['arroz', 0.40]],
+      nut: { kcal: 470, prot: 24, gras: 12, carb: 64, fe: 3.0 },
+      steps: ['Lava muy bien el mondongo y cocínalo en agua con sal hasta que esté suave (unos 60 minutos). Córtalo en cubos.',
+        'Prepara un aderezo con cebolla, ajo, ají amarillo y palillo.', 'Agrega el mondongo, la papa en cubos y un poco del caldo; cocina hasta que la papa esté tierna.',
+        'Termina con hierbabuena picada y sirve con arroz.'], art: { bg: '#F6E3B9', bed: 'yellowSauce', items: { potato: 6, herb: 3 } }, tags: ['almuerzo'] }),
+    T({ id: 'ensalada-rusa', t: 'Ensalada Rusa', min: 30, por: 4, desc: 'Ensalada fría de papa, beterraga, zanahoria y alverjas.',
+      items: [['papa', 0.50], ['beterraga', 0.30], ['zanahoria', 0.20], ['alverjas', 0.15], ['mayonesa', 0.08], ['limon', 0.03]],
+      nut: { kcal: 230, prot: 5, gras: 9, carb: 32, fe: 1.3 },
+      steps: ['Sancocha por separado la papa, la beterraga, la zanahoria y las alverjas.', 'Deja enfriar y corta todo en cubos pequeños.',
+        'Mezcla con la mayonesa, unas gotas de limón y sal.', 'Sirve frío como acompañamiento.'],
+      art: { bg: '#F4DDE3', bed: 'salad', items: { potato: 4, carrot: 4, pea: 6 } }, tags: ['almuerzo', 'cena', 'vegetariano', 'economico'] }),
+    T({ id: 'tallarines-verdes', t: 'Tallarines Verdes', min: 30, por: 4, desc: 'Fideos con salsa de albahaca, espinaca y queso fresco.',
+      items: [['fideos', 0.50], ['albahaca', 0.08], ['espinaca', 0.15], ['queso', 0.15], ['leche', 0.20], ['cebolla', 0.10], ['ajo', 0.02]],
+      nut: { kcal: 520, prot: 20, gras: 14, carb: 78, fe: 3.6 },
+      steps: ['Cocina los fideos en agua con sal según el paquete.', 'Blanquea la albahaca y la espinaca 1 minuto en agua hirviendo.',
+        'Licúa las hojas con el queso fresco, la leche, la cebolla y el ajo previamente dorados.', 'Calienta la salsa 3 minutos y mézclala con los fideos.'],
+      art: { bg: '#E3EFD8', bed: 'noodles', items: { herb: 6, cheese: 3 } }, tags: ['almuerzo', 'cena', 'vegetariano', 'hierro'] }),
+    T({ id: 'saltado-pollo', t: 'Pollo Saltado', min: 30, por: 4, desc: 'Versión de pollo del saltado, con cebolla, tomate y papas.',
+      items: [['pollo', 0.60], ['cebolla', 0.30], ['tomate', 0.30], ['papa', 0.60], ['aji', 0.04], ['sillao', 0.03], ['vinagre', 0.02], ['ajo', 0.02], ['arroz', 0.40]],
+      nut: { kcal: 520, prot: 33, gras: 14, carb: 66, fe: 2.2 },
+      steps: ['Corta el pollo en tiras y sazónalo con sal, pimienta y ajo.', 'Corta las papas en bastones y dóralas en poco aceite o al horno.',
+        'Saltea el pollo a fuego alto hasta que esté bien cocido y resérvalo.', 'Saltea la cebolla y el tomate en gajos con el ají; agrega sillao y vinagre.',
+        'Junta el pollo con las verduras y las papas; sirve con arroz.'], art: { bg: '#F5E3D6', bed: 'stew', side: 'rice', items: { chicken: 3, tomato: 3, onion: 3, potatoSlice: 3 } }, tags: ['almuerzo'] }),
+    T({ id: 'bistec-pobre', t: 'Bistec a lo Pobre', min: 30, por: 2, desc: 'Bistec con arroz, papas, plátano frito y huevo frito.',
+      items: [['res', 0.35], ['arroz', 0.20], ['papa', 0.40], ['platano', 0.30], ['huevo', 0.12, '2 unid.'], ['ajo', 0.01]],
+      nut: { kcal: 780, prot: 42, gras: 28, carb: 90, fe: 4.8 },
+      steps: ['Sazona los bistecs con sal, pimienta y ajo.', 'Cocina el arroz y fríe o dora las papas en bastones.',
+        'Dora el plátano en rodajas y fríe los huevos.', 'Cocina los bistecs a fuego alto 3 minutos por lado y sirve todo junto.'],
+      art: { bg: '#F4E2CF', bed: 'stew', side: 'rice', items: { egg: 2, banana: 2, potatoSlice: 3 } }, tags: ['almuerzo', 'hierro'] }),
+    T({ id: 'chicha-morada', t: 'Chicha Morada', min: 60, por: 8, desc: 'Bebida tradicional de maíz morado con piña, manzana y canela.',
+      items: [['maiz_morado', 0.50], ['piña', 0.30], ['manzana', 0.20], ['limon', 0.05], ['azucar', 0.20], ['canela', 0.005], ['clavo', 0.002]],
+      nut: { kcal: 110, prot: 1, gras: 0, carb: 27, fe: 0.4 },
+      steps: ['Hierve el maíz morado con la cáscara de piña, la canela y el clavo en 3 litros de agua por 45 minutos.', 'Cuela y deja enfriar.',
+        'Endulza con azúcar y agrega jugo de limón al gusto.', 'Sirve frío con trocitos de piña y manzana.'],
+      art: { bg: '#E9DBEA', bed: 'porridge', items: { apple: 4 } }, tags: ['desayuno', 'vegano', 'vegetariano', 'economico'] }),
+    T({ id: 'queso-helado', t: 'Queso Helado Arequipeño', min: 40, por: 6, desc: 'Postre emblemático de Arequipa a base de leche, canela y coco.',
+      items: [['leche', 0.80], ['leche_cond', 0.40], ['coco_rallado', 0.05], ['canela', 0.005], ['clavo', 0.002], ['huevo', 0.06, '1 unid.']],
+      nut: { kcal: 290, prot: 9, gras: 10, carb: 41, fe: 0.4 },
+      steps: ['Hierve la leche evaporada con la canela y el clavo por 10 minutos; retira las especias.', 'Agrega la leche condensada y la yema batida, removiendo a fuego bajo hasta que espese un poco.',
+        'Deja enfriar, coloca en un molde y lleva al congelador, removiendo cada 30 minutos para que no se formen cristales.', 'Sirve en rebanadas con canela en polvo y coco rallado.'],
+      art: { bg: '#F7EEDD', bed: 'porridge', items: { cheese: 3 } }, tags: ['vegetariano'] }),
+    T({ id: 'humitas', t: 'Humitas de Choclo', min: 70, por: 6, desc: 'Masa de choclo molido envuelta en panca y cocida al vapor.',
+      items: [['choclo', 1.20], ['mantequilla', 0.08], ['azucar', 0.06], ['leche', 0.10], ['queso', 0.15]],
+      nut: { kcal: 280, prot: 8, gras: 11, carb: 40, fe: 0.9 },
+      steps: ['Desgrana el choclo, reserva las pancas y muele los granos.', 'Mezcla el choclo molido con la mantequilla derretida, la leche, el azúcar y una pizca de sal.',
+        'Coloca porciones de masa en las pancas con un trozo de queso y ciérralas.', 'Cocina al vapor por 45 minutos.'],
+      art: { bg: '#FAEBC8', bed: 'omelet', items: { corn: 6, cheese: 2 } }, tags: ['desayuno', 'vegetariano'] }),
+    T({ id: 'picarones', t: 'Picarones', min: 120, por: 6, desc: 'Buñuelos de camote y zapallo con miel de panela.',
+      items: [['camote', 0.30], ['zapallo', 0.30], ['harina_trigo', 0.50], ['levadura', 0.01], ['panela', 0.30], ['canela', 0.005], ['clavo', 0.002]],
+      nut: { kcal: 380, prot: 6, gras: 9, carb: 70, fe: 1.8 },
+      steps: ['Sancocha el camote y el zapallo y prénsalos; guarda un poco del agua de cocción.', 'Mezcla el puré tibio con la levadura disuelta y la harina; amasa y deja reposar 1 hora.',
+        'Prepara la miel hirviendo la panela con canela, clavo y un poco de agua hasta que espese.', 'Forma anillos y fríelos en aceite caliente hasta dorar; sirve con la miel.'],
+      art: { bg: '#F6E0C4', bed: 'orangeStew', items: { pumpkin: 4 } }, tags: ['vegano', 'vegetariano'] }),
+    T({ id: 'chairo', t: 'Chairo', min: 120, por: 6, desc: 'Sopa andina de carne, chuño, habas y verduras, típica del sur del Perú.',
+      items: [['res', 0.50], ['chuño', 0.20], ['papa', 0.50], ['habas', 0.20], ['zanahoria', 0.15], ['cebada', 0.10], ['cebolla', 0.15], ['hierbabuena', 0.01]],
+      nut: { kcal: 410, prot: 25, gras: 9, carb: 57, fe: 4.2 },
+      steps: ['Remoja el chuño desde la noche anterior, pélalo y desmenúzalo.', 'Hierve la carne con la cebolla en 3 litros de agua por 1 hora.',
+        'Agrega la cebada, el chuño, las habas, la zanahoria y la papa en cubos; cocina 40 minutos.', 'Sirve caliente con hierbabuena picada.'],
+      art: { bg: '#EFE3D0', bed: 'broth', items: { haba: 4, potato: 4, carrot: 3, herb: 2 } }, tags: ['almuerzo', 'hierro'] }),
+    T({ id: 'ensalada-pollo', t: 'Ensalada de Pollo', min: 25, por: 2, desc: 'Ensalada fresca con pollo sancochado, lechuga, tomate y zanahoria.',
+      items: [['pollo', 0.30], ['lechuga', 0.20], ['tomate', 0.20], ['zanahoria', 0.10], ['palta', 0.15], ['limon', 0.04]],
+      nut: { kcal: 330, prot: 30, gras: 17, carb: 15, fe: 1.8 },
+      steps: ['Sancocha el pollo 20 minutos en agua con sal y deshiláchalo.', 'Lava y corta la lechuga, el tomate y la palta; ralla la zanahoria.',
+        'Mezcla todo con jugo de limón, sal y un chorrito de aceite.'], art: { bg: '#E6F0DC', bed: 'salad', items: { chicken: 2, tomato: 3, carrot: 3 } }, tags: ['cena', 'tiempo'] }),
+    T({ id: 'pescado-frito-sarza', t: 'Pescado Frito con Sarza', min: 30, por: 4, desc: 'Filetes de pescado dorados con sarza criolla y arroz.',
+      items: [['pescado', 0.80], ['cebolla', 0.30], ['limon', 0.08], ['aji', 0.03], ['harina_trigo', 0.08], ['arroz', 0.40], ['ajo', 0.02]],
+      nut: { kcal: 480, prot: 36, gras: 14, carb: 50, fe: 1.6 },
+      steps: ['Sazona el pescado con sal, ajo y limón.', 'Pásalo por harina y dóralo en sartén con poco aceite, 3 a 4 minutos por lado.',
+        'Prepara la sarza con cebolla en pluma, ají en tiras, limón y sal.', 'Sirve el pescado con la sarza y arroz.'],
+      art: { bg: '#E5EEF0', bed: 'stew', side: 'rice', items: { onion: 5, herb: 2 } }, tags: ['almuerzo', 'tiempo'] }),
+    T({ id: 'chancho-horno', t: 'Chancho al Horno con Camote', min: 120, por: 4, desc: 'Cerdo macerado y horneado, acompañado de camote.',
+      items: [['cerdo', 0.90], ['camote', 0.60], ['ajo', 0.03], ['comino', 0.005], ['aji_panca', 0.04], ['vinagre', 0.03], ['cebolla', 0.15]],
+      nut: { kcal: 650, prot: 38, gras: 34, carb: 46, fe: 2.6 },
+      steps: ['Macera el cerdo con ajo, comino, ají panca, vinagre y sal por al menos 2 horas.', 'Colócalo en una fuente con la cebolla y un poco de agua.',
+        'Hornea a 180 °C por 1 hora y media, bañándolo con su jugo.', 'En los últimos 40 minutos agrega el camote en trozos y sirve todo junto.'],
+      art: { bg: '#F4DECF', bed: 'stew', items: { potatoSlice: 5, onion: 2, herb: 2 } }, tags: ['almuerzo'] }),
+    T({ id: 'pure-papa-pollo', t: 'Puré de Papa con Pollo a la Plancha', min: 35, por: 4, desc: 'Pechuga a la plancha con puré de papa casero.',
+      items: [['pollo', 0.60], ['papa', 1.00], ['leche', 0.20], ['mantequilla', 0.04], ['ajo', 0.01], ['lechuga', 0.15]],
+      nut: { kcal: 470, prot: 36, gras: 13, carb: 52, fe: 1.9 },
+      steps: ['Sancocha las papas, pélalas y prénsalas con la leche caliente, la mantequilla y sal.', 'Sazona los filetes de pollo con sal, pimienta y ajo.',
+        'Cocínalos en una sartén caliente con unas gotas de aceite, 5 minutos por lado.', 'Sirve con el puré y una ensalada de lechuga.'],
+      art: { bg: '#F2EBDC', bed: 'porridge', items: { chicken: 3, herb: 3 } }, tags: ['almuerzo', 'cena'] }),
+    T({ id: 'choclo-queso', t: 'Choclo con Queso', min: 20, por: 4, desc: 'Choclo sancochado con queso fresco: el clásico piqueo arequipeño.',
+      items: [['choclo', 1.00], ['queso', 0.25], ['aji', 0.02], ['huacatay', 0.01]],
+      nut: { kcal: 300, prot: 13, gras: 11, carb: 40, fe: 1.0 },
+      steps: ['Sancocha los choclos en agua con un poco de azúcar por 15 minutos (sin sal para que no se endurezcan).', 'Corta el queso fresco en tajadas.',
+        'Si deseas, prepara una uchucuta licuando ají y huacatay.', 'Sirve el choclo caliente con el queso.'],
+      art: { bg: '#FAEED0', bed: 'omelet', items: { corn: 6, cheese: 4 } }, tags: ['desayuno', 'cena', 'vegetariano', 'tiempo'] }),
+    T({ id: 'sopa-verduras', t: 'Sopa de Verduras', min: 35, por: 4, desc: 'Sopa ligera de verduras de estación con fideos.',
+      items: [['zanahoria', 0.20], ['zapallo', 0.25], ['papa', 0.40], ['vainita', 0.15], ['apio', 0.10], ['fideos', 0.10], ['cebolla', 0.15]],
+      nut: { kcal: 220, prot: 6, gras: 3, carb: 42, fe: 1.8 },
+      steps: ['Prepara un aderezo ligero con la cebolla.', 'Agrega 6 tazas de agua y las verduras en cubos; cocina 20 minutos.',
+        'Añade los fideos y cocina 8 minutos más.', 'Sirve caliente con perejil o culantro picado si tienes.'],
+      art: { bg: '#F2EAD4', bed: 'broth', items: { carrot: 4, pumpkin: 3, celery: 3, potato: 2 } }, tags: ['cena', 'vegano', 'vegetariano', 'economico'] }),
+    T({ id: 'pollo-plancha-ensalada', t: 'Pollo a la Plancha con Ensalada', min: 25, por: 2, desc: 'Plato ligero y rápido con pechuga, ensalada fresca y camote.',
+      items: [['pollo', 0.35], ['lechuga', 0.15], ['tomate', 0.20], ['pepino', 0.15], ['camote', 0.30], ['limon', 0.03]],
+      nut: { kcal: 390, prot: 36, gras: 8, carb: 42, fe: 1.7 },
+      steps: ['Sancocha el camote en rodajas.', 'Sazona el pollo y cocínalo en sartén caliente con unas gotas de aceite, 5 minutos por lado.',
+        'Corta la lechuga, el tomate y el pepino; aliña con limón y sal.', 'Sirve el pollo con la ensalada y el camote.'],
+      art: { bg: '#E6F0DC', bed: 'salad', items: { chicken: 3, tomato: 3, potatoSlice: 2 } }, tags: ['almuerzo', 'cena', 'tiempo'] }),
+  ];
+  for (const r of nuevas) if (!RECIPES.some(x => x.id === r.id)) RECIPES.push(r);
 })();

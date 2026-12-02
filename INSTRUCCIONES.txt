@@ -1,12 +1,12 @@
 COMESANO v3.8.0 - PROTOTIPO NAVEGABLE DE ALTA FIDELIDAD
 
 Versión final: fusión de la v3.4 (guía paso a paso al abrir la app) y la v3.6
-(manual de uso en Mi cuenta, 71 recetas, OTP, cambio de correo y contraseña).
+(manual de uso en Mi cuenta, 91 recetas, OTP, cambio de correo y contraseña).
 
 1. Extrae el ZIP. Quedará la carpeta comesano.
 2. Para verlo en tu computadora: abre index.html con Google Chrome o Edge.
 3. Para publicarlo en el MISMO enlace: entra a https://app.netlify.com, abre el sitio
-   marvelous-buttercream-33bc59 > pestaña Deploys > arrastra la carpeta comesano completa.
+   tu sitio (comesano-arequipa) > pestaña Deploys > arrastra la carpeta comesano completa.
 4. Mantén juntas las carpetas css, js, icons, assets y descargas con index.html.
 
 Cambios de la v3.8: 17 recetas nuevas (71 en total), fotos reales de 22 platos

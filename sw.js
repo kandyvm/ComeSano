@@ -1,6 +1,6 @@
 /* Service worker de ComeSano: guarda la app en el dispositivo para que
    funcione sin internet (las recetas favoritas siguen disponibles). */
-const CACHE = 'comesano-v3.8.2';
+const CACHE = 'comesano-v3.9.1';
 const SHELL = [
   './', 'index.html', 'css/styles.css', 'js/config.js', 'js/data.js', 'js/illustrations.js', 'js/app.js',
   'manifest.webmanifest', 'assets/plate-cover.png', 'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',

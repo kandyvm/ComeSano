@@ -1,9 +1,17 @@
 # ComeSano v3.8 · Prototipo navegable de alta fidelidad
 
-**Demo en línea:** https://marvelous-buttercream-33bc59.netlify.app/
+**Demo en línea:** https://comesano-arequipa.netlify.app/
 
 **Curso:** Análisis y Diseño de Software · NRC 40441 · Universidad Continental · Docente: Cornejo Arismendi, Víctor Alfonzo  
 **Integrantes:** Lima Chamorro, Poul Fernando · Mamani Canaza, Mirian Nicol · Vicente Machaca, Kandy Jennyfer
+
+## Novedades de la v3.9
+
+- 91 recetas (20 nuevas: aguadito, arroz tapado, cau cau, chairo, queso helado, picarones, humitas, chicha morada, bistec a lo pobre, entre otras).
+- Fotos reales verificadas una por una en 66 platos (Wikimedia Commons, con autor y licencia en «Créditos de fotos y precios»).
+- Precios referenciales actualizados a noviembre de 2026 con reportes de mercados de Arequipa.
+- Recetas corregidas: ingredientes que faltaban en la lista (ajo, cebolla, pan, galletas, maní) y recetas tradicionales ajustadas (adobo con ají panca, ají de gallina con pan, ocopa con maní y galleta).
+- Se quitaron ingredientes repetidos.
 
 ## Novedades de la v3.8
 
@@ -56,7 +64,7 @@ PWA para familias de Arequipa: buscas recetas con los ingredientes que tienes en
 
 ## Novedades de v3.5.3
 
-- Catálogo ampliado a 71 recetas, con opciones de desayuno, almuerzo, cena, alternativas veganas y preparaciones con ingredientes habituales del Perú.
+- Catálogo ampliado a 91 recetas, con opciones de desayuno, almuerzo, cena, alternativas veganas y preparaciones con ingredientes habituales del Perú.
 - Diccionario ampliado a 179 ingredientes, con nombres alternativos como palta/aguacate, choclo/maíz, frejol/frijol/poroto, olluco/papalisa, chuño/tunta y kion/jengibre.
 - Las recomendaciones rápidas filtran el recetario por categoría; no sustituyen ni inventan ingredientes en la despensa.
 - La búsqueda distingue mejor términos parecidos para reducir sugerencias incorrectas y reconoce plurales comunes.
@@ -68,7 +76,7 @@ PWA para familias de Arequipa: buscas recetas con los ingredientes que tienes en
 | Función | Cómo funciona en esta versión |
 |---|---|
 | Buscador | Autocompletado con sinónimos regionales, variantes con y sin tilde, plurales y tolerancia prudente a errores de escritura. Máximo 5 ingredientes; la despensa básica no cuenta. |
-| Resultados | 71 recetas. Se ordenan por mayor coincidencia, menos faltantes, menor costo o tiempo. |
+| Resultados | 91 recetas. Se ordenan por mayor coincidencia, menos faltantes, menor costo o tiempo. |
 | Ficha de receta | Ingredientes (los que tienes y los que te faltan), pasos, costo desglosado y perfil nutricional con hierro. |
 | Cuentas | Registro e inicio de sesión locales con correo y contraseña (la contraseña se almacena como hash SHA-256); no existe servidor de cuentas en esta versión. El consentimiento de la Ley N.º 29733 es obligatorio y empieza **sin marcar**. |
 | Favoritos | Se guardan por usuario. «Simular modo sin internet» permite probar el modo offline. Al quitar un favorito puedes deshacerlo. |
