@@ -786,3 +786,33 @@ button:active { transform: scale(.985); }
 .step-item.done .step-txt{text-decoration:line-through;color:var(--txt2,#6B7280);opacity:.75}
 .step-item.done .step-n{background:#8FB39A}
 .buy-list li>.body:last-child{white-space:nowrap;flex-shrink:0}
+
+/* ===== v3.9.9 · Mis precios, platos en el buscador, modo cocina y menú ===== */
+.recipe-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.recipe-tools .btn{min-width:0;padding-left:10px;padding-right:10px}
+.price-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.price-list li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--borde)}
+.price-list li[hidden]{display:none}
+.pl-name{flex:1;min-width:0}
+.price-in{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--verde-osc,#1f4d36)}
+.price-in input{width:84px;height:44px;border:1.5px solid var(--borde);border-radius:10px;padding:0 10px;font:600 16px/1 inherit;font-family:inherit;text-align:right;background:#fff;color:var(--txt)}
+.price-in input:focus-visible{outline:3px solid rgba(49,93,69,.28);outline-offset:1px;border-color:var(--verde)}
+.dish-opt .dish-thumb{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:0 0 36px}
+.dish-opt{align-items:center}
+.cook-step{font-size:clamp(22px,5.6vw,30px);line-height:1.45;font-weight:600;color:var(--txt);margin:8px 0;min-height:6em}
+.cook-progress{display:flex;gap:6px}
+.cook-progress span{flex:1}
+.cook-nav{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+.cook-nav .btn[disabled]{opacity:.45}
+.cook-timer{display:flex;align-items:center;gap:12px;background:var(--verde);color:#fff;border-radius:16px;padding:12px 14px}
+.cook-timer[hidden]{display:none}
+.cook-timer .ct-time{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+.cook-timer .ct-lbl{flex:1;font-size:13px;opacity:.9}
+.cook-ings ul{list-style:none;margin:8px 0 0;padding:0}
+.cook-ings li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--borde)}
+.cook-ings summary{cursor:pointer}
+.menu-link{width:100%;display:flex;align-items:center;gap:12px;cursor:pointer;border:1.5px solid var(--borde);font:inherit;color:inherit}
+.menu-link:hover{border-color:#A9BDA8}
+.menu-item{gap:12px}
+.check-line{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
+.check-line input{width:20px;height:20px;accent-color:var(--verde)}

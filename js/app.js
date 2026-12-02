@@ -1,5 +1,5 @@
 'use strict';
-/* ComeSano v3.9.8 · Aplicación (SPA sin dependencias) */
+/* ComeSano v3.9.9 · Aplicación (SPA sin dependencias) */
 
 /* ---------- Utilidades ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -226,7 +226,7 @@ const PHOTOS = {
   'pollo-plancha-ensalada': ['Gilled chicken breast salad.jpg', 'Sarkar Sayantan', 'CC BY-SA 4.0'],
   'avena-quinua-manzana': ['Apple cinnamon oatmeal.jpg', 'Shisma', 'CC BY 4.0'],
   'ensalada-quinua-palta': ['Quinoa Salad (5045982815).jpg', 'Geoff Peters', 'CC BY 2.0'],
-  // v3.9.8 · 16 fotos más, revisadas una por una (el plato coincide con la receta)
+  // v3.9.9 · 16 fotos más, revisadas una por una (el plato coincide con la receta)
   'tortilla-de-verduras': ['Vegetable Omelette with slice of bread and chutney.JPG', 'TriptaG', 'CC BY-SA 4.0'],
   'tortitas-atun': ['Fish Cakes (49849478523).jpg', 'Ross Dunn', 'CC BY-SA 2.0'],
   'avena-quinua-platano': ['Banana oatmeal.jpg', 'Shisma', 'CC BY 4.0'],
@@ -307,8 +307,9 @@ screens.manual = () => ({ nav:'cuenta', html:`<div class="sec page-title"><span 
     <article class="card manual-step"><span class="manual-num">01</span><div><h2 class="h2">Busca tus ingredientes</h2><p class="body c2">Escribe el nombre de un alimento, por ejemplo papa, palta, arroz o choclo. También puedes probar nombres alternativos.</p></div></article>
     <article class="card manual-step"><span class="manual-num">02</span><div><h2 class="h2">Selecciona lo que tienes</h2><p class="body c2">Agrega de 3 a 5 ingredientes. La app considera básicos como agua, sal, aceite y pimienta.</p></div></article>
     <article class="card manual-step"><span class="manual-num">03</span><div><h2 class="h2">Explora las recetas</h2><p class="body c2">Revisa cuánto coincide cada receta con tus ingredientes y qué productos te faltan.</p></div></article>
-    <article class="card manual-step"><span class="manual-num">04</span><div><h2 class="h2">Elige y cocina</h2><p class="body c2">Abre una receta para ver cantidades, porciones, preparación, costo estimado e información nutricional. La «Lista de compras» junta lo que te falta para copiarlo o enviarlo por WhatsApp, y puedes tocar cada paso al terminarlo.</p></div></article>
+    <article class="card manual-step"><span class="manual-num">04</span><div><h2 class="h2">Elige y cocina</h2><p class="body c2">Abre una receta para ver cantidades, porciones, preparación, costo estimado e información nutricional. La «Lista de compras» junta lo que te falta para copiarlo o enviarlo por WhatsApp, y puedes tocar cada paso al terminarlo. Con el «Modo cocina» ves un paso a la vez, con letra grande y temporizador.</p></div></article>
     <article class="card manual-step"><span class="manual-num">05</span><div><h2 class="h2">Guarda tus favoritas</h2><p class="body c2">Puedes crear una cuenta para conservar tus recetas favoritas en este dispositivo.</p></div></article>
+    <article class="card manual-step"><span class="manual-num">06</span><div><h2 class="h2">Arma tu menú y ajusta precios</h2><p class="body c2">Toca «Agregar a mi menú» en varias recetas y obtén una sola lista de compras (Favoritos → Mi menú de la semana). En Mi cuenta → Mis precios puedes poner lo que cuesta cada ingrediente en tu mercado. También puedes escribir el nombre de un plato en el buscador.</p></div></article>
     <div class="card"><h2 class="h2">Glosario: ¿qué significa cada término?</h2><dl class="gloss">${GLOSARIO.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl></div>
     <div class="card manual-tip"><h2 class="h2">Consejo</h2><p class="body c2">Si no encuentras un ingrediente, intenta con otro nombre. Por ejemplo, también puedes buscar palta como aguacate, camote como batata o vainita como ejote.</p></div>
     <div class="manual-actions">${btn('pri','Empezar a buscar recetas','data-act="go" data-to="buscar"')}${btn('sec','Ver la guía paso a paso','data-act="toguide"')}${btn('sec','Créditos de fotos y precios','data-act="go" data-to="creditos"')}</div>
@@ -367,7 +368,7 @@ screens.buscar = () => {
       q.addEventListener('focus', () => document.body.classList.add('typing'));
       q.addEventListener('blur', () => setTimeout(() => document.body.classList.remove('typing'), 200));
       q.addEventListener('keydown', e => {
-        if (e.key === 'Enter') { e.preventDefault(); const a = alreadyIn(q.value); if (a) { announce(`Ya agregaste ${INGREDIENTS[a].n}.`); return; } const first = $('#dd [data-ing]'); if (first) addIng(first.dataset.ing); }
+        if (e.key === 'Enter') { e.preventDefault(); if ($('#dd')?.dataset.dish === '1') { const d = $('#dd .dish-opt'); if (d) { go(d.dataset.to); return; } } const a = alreadyIn(q.value); if (a) { announce(`Ya agregaste ${INGREDIENTS[a].n}.`); return; } const first = $('#dd [data-ing]'); if (first) addIng(first.dataset.ing); }
         if (e.key === 'Escape') { q.value = ''; renderDropdown(''); }
       });
       refreshPicker();
@@ -407,6 +408,12 @@ function renderDropdown(v) {
         <span class="add-pill">${ic('plus', W, 18)}Agregar</span></button>`).join('');
     } else if (!pantryHit && !already) html += `<div class="dd-msg">${ic('alert', TT, 20)}<span>No encontramos «${esc(v.trim())}». Prueba con otro nombre o con uno de estos ingredientes que tienen más recetas:</span></div><div class="dd-chips">${TOP_INGS.filter(id => !S.sel.includes(id)).slice(0, 4).map(id => `<button type="button" class="chip sug sm" data-act="add" data-ing="${id}">${ic('plus', G, 16)}${INGREDIENTS[id].n}</button>`).join('')}</div>`;
   }
+  const dishes = dishMatches(v), k = norm(v).trim();
+  // Si lo escrito es claramente el nombre de un plato («ají de gallina») y no hay un ingrediente que empiece así, el plato va primero y Enter lo abre.
+  const strong = dishes.length > 0 && k.includes(' ') && norm(dishes[0].t).includes(k) && !suggestions(v).some(x => x.prefix);
+  if (dishes.length) html = html.replace(/<div class="dd-msg">[^]*?No encontramos[^]*?<\/div><div class="dd-chips">[^]*?<\/div>/, '');
+  html = strong ? dishHtml(dishes) + html : html + dishHtml(dishes);
+  dd.dataset.dish = strong ? '1' : '';
   dd.innerHTML = html; dd.hidden = false;
   dd.dataset.already = S.sel.length < 5 && alreadyIn(v) ? '1' : '';
 }
@@ -485,14 +492,8 @@ screens.receta = (arg) => {
   const shareTxt = [`*${r.t}* — ComeSano`, `Para ${ppl} persona${ppl > 1 ? 's' : ''} · ${r.min} min · Costo aprox.: ${money(c.total)}`, '', '*Ingredientes:*', ...c.items.map(it => `• ${it.ing.n}: ${fmtQty(it.q, it.ing.u)}${it.note ? ` (${it.note})` : ''}`), '• Despensa básica: agua, sal, aceite y pimienta', '', '*Preparación:*', ...r.steps.map((t, i) => `${i + 1}. ${t}`), '', `Ver la receta: ${location.origin}${location.pathname}#/receta/${r.id}`].join('\n');
   const prep = r.steps.some(t => /noche anterior/i.test(t)) ? ' + remojo de una noche' : r.steps.some(t => /macer/i.test(t)) ? ' + macerado previo' : '';
   // (1) Lista de compras: lo que falta (o todo, si no se eligieron ingredientes)
-  // En el mercado se compra por unidad, atado, lata o ¼ kg, y cada producto cuesta como mínimo S/ 0.50 (redondeado a 10 céntimos).
-  const buyOf = it => {
-    const [step, one, many] = BUY[it.id] || [0.25, 'cuarto de kilo', 'cuartos de kilo'], n = Math.max(1, Math.ceil(it.q / step - 1e-9));
-    const cost = Math.max(BUY_MIN, Math.ceil(n * step * it.ing.p * 10 - 1e-9) / 10);
-    const kg = n * step, w = Math.floor(kg + 1e-9), fr = { 0.25: '¼', 0.5: '½', 0.75: '¾' }[Math.round((kg - w) * 100) / 100] || '';
-    const lbl = BUY[it.id] && !/kilo/.test(one) ? `${n} ${n > 1 ? many : one}` : `${w ? w : ''}${fr} kg`;
-    return { ...it, nBuy: n, buyLbl: lbl, pay: cost };
-  };
+  // En el mercado se compra por unidad, atado, lata o ¼ kg, con un mínimo por producto (ver buyItem).
+  const buyOf = buyItem;
   const buy = c.items.filter(it => !S.sel.includes(it.id)).map(buyOf), buyTotal = r2(buy.reduce((a, b) => a + b.pay, 0)), useTotal = r2(buy.reduce((a, b) => a + b.c, 0));
   const buyTxt = [`*Lista de compras · ${r.t}* (${ppl} persona${ppl > 1 ? 's' : ''})`, ...buy.map(it => `• ${it.ing.n}: ${it.buyLbl} — ${money(it.pay)}`), `Total aprox.: ${money(buyTotal)}`, '', 'Hecho con ComeSano'].join('\n');
   const doneSteps = (SS.get('cs_steps', {}) || {})[r.id] || [];
@@ -509,6 +510,7 @@ screens.receta = (arg) => {
         ${saved ? btn('fav-on', `<span class="heart-ico filled">${ic('heart', '#fff', 24, true)}</span>Guardado en Favoritos`, `data-act="unfav" data-id="${r.id}" aria-pressed="true"`)
                 : btn('fav', `<span class="heart-ico">${ic('heart', '#E11D48', 24)}</span>Guardar en Favoritos`, `data-act="fav" data-id="${r.id}" aria-pressed="false"`)}
         <a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(shareTxt)}" target="_blank" rel="noopener">${ic('share', '#fff', 20)}Compartir por WhatsApp</a>
+        <div class="recipe-tools">${btn('sec', `${ic('flame', G, 20)}Modo cocina`, `data-act="go" data-to="cocinar/${r.id}"`)}${btn('sec', inMenu(r.id) ? `${ic('check', G, 20)}En mi menú` : `${ic('clip', G, 20)}Agregar a mi menú`, `data-act="menuadd" data-id="${r.id}" aria-pressed="${inMenu(r.id)}"`)}</div>
 </div>
       <section class="sec" aria-labelledby="s1"><div class="card">
         <div class="row between"><h2 class="h2" id="s1">1. Ingredientes para ${ppl} persona${ppl > 1 ? 's' : ''}</h2>${hasSel ? `<span class="cap b-semi cv">Tienes ${m.have.length} de ${r.items.length}</span>` : ''}</div>
@@ -523,12 +525,13 @@ screens.receta = (arg) => {
         <div class="buy-actions"><button type="button" class="btn btn-sec" data-act="copylist" data-txt="${esc(buyTxt)}">${ic('copy', G, 20)}Copiar lista</button>
           <a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(buyTxt)}" target="_blank" rel="noopener">${ic('share', '#fff', 20)}Enviar por WhatsApp</a></div></div></section>` : ''}
       <section class="sec" aria-labelledby="s2"><div class="card"><h2 class="h2" id="s2">2. Preparación paso a paso</h2>
-        <p class="cap c2">Toca un paso cuando lo termines para saber por dónde vas.</p>
+        <p class="cap c2">Toca un paso cuando lo termines para saber por dónde vas, o usa el <button type="button" class="link" data-act="go" data-to="cocinar/${r.id}">modo cocina</button> para verlos uno por uno con letra grande y temporizador.</p>
         <ol class="steps">${r.steps.map((t, i) => { const d = doneSteps.includes(i); return `<li><button type="button" class="step-item ${d ? 'done' : ''}" data-act="stepdone" data-id="${r.id}" data-i="${i}" aria-pressed="${d}"><span class="step-n" aria-hidden="true">${d ? ic('check', W, 18, false, 3) : i + 1}</span><span class="body step-txt">${esc(t)}</span><span class="sr-only">${d ? ' (hecho)' : ''}</span></button></li>`; }).join('')}</ol></div></section>
       <section class="sec" aria-labelledby="s3"><div class="card"><h2 class="h2" id="s3">3. Costo referencial</h2>
         <div class="row" style="gap:12px">${[[`Total (${ppl} ${ppl > 1 ? 'porciones' : 'porción'})`, money(c.total)], ['Por porción', money(c.per)]].map(([l, v]) => `<div class="cost-tile"><div class="cap b-semi cv">${l}</div><div class="cost">${v}</div></div>`).join('')}</div>
-        ${c.items.map(it => `<div class="cost-row"><div><div class="body b-semi">${it.ing.n}</div><div class="cap c2">${fmtQty(it.q, it.ing.u)} × ${money(it.ing.p)}/${it.ing.u}</div></div><span class="body b-semi">${money(it.c)}</span></div>`).join('')}
-        <p class="cap c2">Es el costo de la cantidad que usa la receta, con precios referenciales por kilo de mercados de Arequipa (${CFG.PRECIOS_FECHA}). En el puesto pagarás algo más, porque se compra por unidad o por cuarto de kilo: lo ves en la «Lista de compras».</p></div></section>
+        ${c.items.map(it => `<div class="cost-row"><div><div class="body b-semi">${it.ing.n}</div><div class="cap c2">${fmtQty(it.q, it.ing.u)} × ${money(it.ing.p)}/${it.ing.u}${isMine(it.id) ? ' · <b class="cv">tu precio</b>' : ''}</div></div><span class="body b-semi">${money(it.c)}</span></div>`).join('')}
+        <p class="cap c2">Es el costo de la cantidad que usa la receta, con precios referenciales por kilo de mercados de Arequipa (${CFG.PRECIOS_FECHA}). En el puesto pagarás algo más, porque se compra por unidad o por cuarto de kilo: lo ves en la «Lista de compras».</p>
+        ${btn('txt', `${ic('pencil', G, 18)}¿En tu mercado cuesta distinto? Cambia los precios`, 'data-act="go" data-to="precios"')}</div></section>
       <section class="sec" aria-labelledby="s4"><div class="card"><h2 class="h2" id="s4">4. Perfil nutricional por porción</h2><p class="cap c2">Valores para <b>1 porción</b> (1 plato), sin importar para cuántas personas cocines. <button type="button" class="link" data-act="glosario">¿Qué significa cada uno?</button></p><p class="cap c2">Referencia: Tablas Peruanas de Composición de Alimentos (CENAN/INS). En el sistema final, cada receta se publica solo tras la validación de un Auditor Nutricional colegiado (simulada en este prototipo).</p>
         <div class="wrap" style="gap:12px">${nutr.map(([l, v]) => `<div class="tile"><div class="cap b-semi c2">${l}</div><div class="v">${v}</div></div>`).join('')}
           <div class="tile hl"><div class="row cap b-semi cv" style="gap:6px">${ic('award', GD, 18)}Hierro</div><div class="v">${r.nut.fe.toFixed(1)} mg</div></div></div>
@@ -604,11 +607,12 @@ async function submitAuth(reg) {
 }
 
 screens.favoritos = () => {
-  if (!S.session) return { nav: 'favoritos', html: `<div class="sec page-title"><div class="row between"><h1 class="h1">Mis favoritos</h1></div></div>${gate('Guarda tus recetas favoritas', 'Crea una cuenta gratis para guardar recetas y verlas incluso sin internet.')}` };
+  const menuLink = `<div class="sec"><button type="button" class="card menu-link" data-act="go" data-to="menu">${ic('cart', G, 24)}<span style="flex:1;text-align:left"><span class="body b-semi d-block">Mi menú de la semana</span><span class="cap c2">${menu().length ? `${menu().length} receta${menu().length > 1 ? 's' : ''} · una sola lista de compras` : 'Junta recetas y arma una sola lista de compras'}</span></span>${ic('chevR', S2, 18)}</button></div>`;
+  if (!S.session) return { nav: 'favoritos', html: `<div class="sec page-title"><div class="row between"><h1 class="h1">Mis favoritos</h1></div></div>${menuLink}${gate('Guarda tus recetas favoritas', 'Crea una cuenta gratis para guardar recetas y verlas incluso sin internet.')}` };
   const list = favs().map(id => R_BY_ID[id]).filter(Boolean), off = isOffline();
   return {
     nav: 'favoritos',
-    html: `<div class="sec page-title"><div class="row between"><h1 class="h1">Mis favoritos</h1></div><p class="body c2">${list.length} receta${list.length === 1 ? '' : 's'} guardada${list.length === 1 ? '' : 's'} en este dispositivo</p></div>
+    html: `<div class="sec page-title"><div class="row between"><h1 class="h1">Mis favoritos</h1></div><p class="body c2">${list.length} receta${list.length === 1 ? '' : 's'} guardada${list.length === 1 ? '' : 's'} en este dispositivo</p></div>${menuLink}
       <div class="sec">${off ? `<div class="card status off"><div class="row body b-semi" style="align-items:flex-start;gap:10px">${ic('wifiOff', O)}<span style="flex:1">Modo Sin Conexión (Offline) — Mostrando recetas guardadas en tu dispositivo</span></div>${S.offlineSim ? btn('sec', `${ic('wifi', G, 20)}Volver a conectarme`, 'data-act="online"') : '<p class="cap">Se reconectará automáticamente cuando vuelva tu internet.</p>'}</div>`
         : `<div class="card status on"><div class="row body b-semi cv" style="gap:10px"><span class="dot"></span>Guardado en este dispositivo</div>${btn('sec', `${ic('wifiOff', G, 20)}Simular modo sin internet`, 'data-act="offline"')}</div>`}</div>
       <div class="sec list">${list.length ? list.map(r => { const c = costOf(r); return `<article class="fcard"><div class="fcard-top"><div class="fthumb" style="background:${r.art.bg};position:relative">${foodArt(r, { noSteam: true })}${photo(r, 200)}</div>
@@ -621,6 +625,8 @@ screens.favoritos = () => {
 
 screens.cuenta = () => {
   const helpLinks = `<div class="sec"><div class="card account-links"><h2 class="h2">Ayuda y participación</h2>
+    ${btn('sec', `${ic('clip', G, 20)}Mi menú de la semana${menu().length ? ` (${menu().length})` : ''}${ic('chevR', S2, 18)}`, 'data-act="go" data-to="menu"')}
+    ${btn('sec', `${ic('coins', G, 20)}Mis precios${ic('chevR', S2, 18)}`, 'data-act="go" data-to="precios"')}
     ${btn('sec', `${ic('clip', G, 20)}Manual de uso${ic('chevR', S2, 18)}`, 'data-act="go" data-to="manual"')}
     ${btn('sec', `${ic('info', G, 20)}Información de la cuenta y privacidad${ic('chevR', S2, 18)}`, 'data-act="go" data-to="privacidad"')}
     ${btn('sec', `${ic('chart', G, 20)}Encuestas de la prueba${ic('chevR', S2, 18)}`, 'data-act="go" data-to="encuestas"')}
@@ -1106,7 +1112,7 @@ const actions = {
   optout: () => { const all = users(), u = all[S.session]; u.optOut = !u.optOut; setUsers(all); render(); toast(u.optOut ? 'Listo: no usaremos tus datos para estadísticas.' : 'Preferencia actualizada.'); },
   export: () => {
     const u = me();
-    const data = { app: 'ComeSano v3.9.8', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
+    const data = { app: 'ComeSano v3.9.9', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
     download('comesano_mis_datos.json', JSON.stringify(data, null, 2), 'application/json');
     toast('Descargamos «comesano_mis_datos.json» con tus datos.');
   },
@@ -1137,7 +1143,7 @@ const actions = {
   resetapp: async () => {
     if (await dialog({ icon: 'info', title: '¿Reiniciar para el siguiente participante?', body: 'Se cierra la sesión y se limpian los ingredientes elegidos. Las cuentas creadas y las respuestas de la encuesta se conservan.', ok: 'Reiniciar' })) {
       LS.del('cs_session'); S.session = null; S.sel = []; S.quickFilter = null; S.sort = 'coin'; S.offlineSim = false; S.pendingFav = null; save();
-      ['cs_welcomed', 'cs_participant', 'cs_panel_ok'].forEach(k => SS.del(k)); replace('bienvenida');
+      ['cs_welcomed', 'cs_participant', 'cs_panel_ok', 'cs_cook', 'cs_steps', 'cs_menu_all'].forEach(k => SS.del(k)); LS.del('cs_prices'); LS.del('cs_menu'); applyMyPrices(); replace('bienvenida');
     }
   },
 };
@@ -1149,6 +1155,174 @@ document.addEventListener('click', e => {
   const fn = actions[el.dataset.act]; if (fn) { e.preventDefault(); fn(el); }
 });
 document.addEventListener('click', e => { const dd = $('#dd'); if (dd && !e.target.closest('.search-wrap')) dd.hidden = true; });
+
+/* ===================== v3.9.9 · Mis precios, búsqueda de platos, modo cocina y menú de la semana ===================== */
+
+/* ---------- Mis precios: cada persona puede poner lo que cuesta un ingrediente en su mercado ---------- */
+const BASE_P = Object.fromEntries(Object.entries(INGREDIENTS).map(([k, v]) => [k, v.p]));
+const myPrices = () => { const m = LS.get('cs_prices', {}); return m && typeof m === 'object' ? m : {}; };
+function applyMyPrices() { const m = myPrices(); for (const k of Object.keys(BASE_P)) INGREDIENTS[k].p = m[k] > 0 ? m[k] : BASE_P[k]; }
+const isMine = id => myPrices()[id] > 0;
+applyMyPrices();
+
+screens.precios = () => {
+  const used = Object.keys(USE).filter(id => INGREDIENTS[id]).sort((a, b) => USE[b] - USE[a] || INGREDIENTS[a].n.localeCompare(INGREDIENTS[b].n));
+  const m = myPrices(), nMine = Object.keys(m).filter(k => m[k] > 0).length;
+  const capOf = id => `Referencia: ${money(BASE_P[id])}/${INGREDIENTS[id].u} · en ${USE[id]} receta${USE[id] > 1 ? 's' : ''}${m[id] > 0 ? ' · <b class="cv">usando tu precio</b>' : ''}`;
+  return {
+    nav: 'cuenta',
+    html: `${topbar('Mis precios', 'cuenta')}
+      <div class="sec" style="gap:12px"><p class="body c2">Cada mercado y cada puesto cobra distinto. Escribe cuánto cuesta un ingrediente donde tú compras: se guarda solo en este dispositivo y las recetas, los costos y las listas de compras se recalculan con tu precio.</p>
+        <div class="field-box search-box">${ic('search', S2, 22)}<input id="pq" type="search" autocomplete="off" placeholder="Busca un ingrediente, por ejemplo pollo" aria-label="Buscar ingrediente"></div>
+        <p class="cap c2" id="pinfo">${nMine ? `Tienes ${nMine} precio${nMine > 1 ? 's' : ''} propio${nMine > 1 ? 's' : ''}.` : 'Aún usas los precios de referencia de mercados de Arequipa (' + esc(CFG.PRECIOS_FECHA) + ').'}</p>
+        ${nMine ? btn('txt', `${ic('x', G, 18)}Volver a los precios de referencia`, 'data-act="resetprices"') : ''}</div>
+      <div class="sec"><ul class="price-list" id="plist">${used.map(id => { const ing = INGREDIENTS[id]; return `<li data-name="${esc(norm([ing.n, ...(ing.syn || [])].join(' ')))}">
+        <div class="pl-name"><div class="body b-semi">${ing.n}</div><div class="cap c2" id="pc-${id}">${capOf(id)}</div></div>
+        <label class="price-in"><span class="sr-only">Tu precio de ${esc(ing.n)} en soles por ${ing.u === 'L' ? 'litro' : 'kilo'}</span><span aria-hidden="true">S/</span><input type="text" inputmode="decimal" maxlength="7" data-pid="${id}" value="${m[id] > 0 ? m[id].toFixed(2) : ''}" placeholder="${BASE_P[id].toFixed(2)}"><span class="cap c2" aria-hidden="true">/${ing.u}</span></label></li>`; }).join('')}</ul>
+        <p class="cap c2" id="pnone" hidden>No hay ingredientes con ese nombre en las recetas.</p></div>`,
+    after() {
+      $('#pq').addEventListener('input', e => { const k = norm(e.target.value).trim(); let n = 0; $$('#plist li').forEach(li => { const show = !k || li.dataset.name.includes(k); li.hidden = !show; if (show) n++; }); $('#pnone').hidden = n > 0; });
+      $$('#plist input').forEach(inp => inp.addEventListener('change', () => {
+        const id = inp.dataset.pid, raw = String(inp.value).trim().replace(',', '.'), all = myPrices(), name = INGREDIENTS[id].n, u = INGREDIENTS[id].u;
+        if (!raw) delete all[id];
+        else { const v = parseFloat(raw); if (!(v >= 0.1 && v < 1000) || !/^\d+(\.\d{1,2})?$/.test(raw)) { toast(`Escribe un precio válido para ${name}, por ejemplo 3.50.`); inp.value = all[id] > 0 ? all[id].toFixed(2) : ''; return; } all[id] = Math.round(v * 100) / 100; inp.value = all[id].toFixed(2); }
+        LS.set('cs_prices', all); applyMyPrices();
+        m[id] = all[id]; if (!all[id]) delete m[id];
+        $('#pc-' + id).innerHTML = capOf(id);
+        const n = Object.keys(all).length; $('#pinfo').textContent = n ? `Tienes ${n} precio${n > 1 ? 's' : ''} propio${n > 1 ? 's' : ''}.` : 'Aún usas los precios de referencia.';
+        toast(all[id] ? `Guardado: ${name} a ${money(all[id])} por ${u === 'L' ? 'litro' : 'kilo'}.` : `${name} vuelve al precio de referencia.`);
+      }));
+    },
+  };
+};
+
+/* ---------- Búsqueda de platos por nombre (se muestran debajo de los ingredientes) ---------- */
+function dishMatches(v) {
+  const k = norm(v).trim(); if (k.length < 3) return [];
+  const ws = k.split(/\s+/).filter(w => w.length > 1 && !['de', 'la', 'el', 'con', 'los', 'las', 'a', 'y'].includes(w));
+  return RECIPES.map(r => { const t = norm(r.t); const score = t.includes(k) ? 2 : ws.length && ws.every(w => t.split(/[\s,]+/).some(tw => tw.startsWith(w))) ? 1 : 0; return { r, score }; })
+    .filter(x => x.score).sort((a, b) => b.score - a.score || a.r.t.length - b.r.t.length).slice(0, 3).map(x => x.r);
+}
+const dishHtml = list => list.length ? `<div class="cap b-semi c2 dd-head">Platos con ese nombre</div>${list.map(r => `<button type="button" class="dd-opt dish-opt" role="option" data-act="go" data-to="receta/${r.id}"><span class="dish-thumb" style="background:${r.art.bg}" aria-hidden="true">${ic('bowl', G, 18)}</span><span style="flex:1"><span class="body b-semi d-block">${esc(r.t)}</span><span class="cap c2">${r.min} min · ${r.items.length} ingredientes</span></span><span class="cap b-semi cv">Ver receta ${ic('chevR', G, 16)}</span></button>`).join('')}` : '';
+
+/* ---------- Lista de compras reutilizable (receta y menú) ---------- */
+function buyItem(it) {
+  const [step, one, many] = BUY[it.id] || [0.25, 'cuarto de kilo', 'cuartos de kilo'], n = Math.max(1, Math.ceil(it.q / step - 1e-9));
+  const cost = Math.max(BUY_MIN, Math.ceil(n * step * it.ing.p * 10 - 1e-9) / 10);
+  const kg = n * step, w = Math.floor(kg + 1e-9), fr = { 0.25: '¼', 0.5: '½', 0.75: '¾' }[Math.round((kg - w) * 100) / 100] || '';
+  const lbl = BUY[it.id] && !/kilo/.test(one) ? `${n} ${n > 1 ? many : one}` : `${w ? w : ''}${fr} kg`;
+  return { ...it, nBuy: n, buyLbl: lbl, pay: cost };
+}
+
+/* ---------- Modo cocina: un paso a la vez, letra grande, pantalla encendida y temporizador ---------- */
+const NUM_WORDS = { un: 1, una: 1, uno: 1, dos: 2, tres: 3, cuatro: 4, cinco: 5, seis: 6, siete: 7, ocho: 8, nueve: 9, diez: 10, quince: 15, veinte: 20, treinta: 30 };
+function stepMinutes(t) {
+  const s = norm(t);
+  if (/noche/.test(s) || (/remoj/.test(s) && /hora/.test(s))) return 0; // el remojo de una noche no lleva temporizador
+  let m = s.match(/(\d+)\s*hora(?:s)?\s*y\s*media/); if (m) return +m[1] * 60 + 30;
+  m = s.match(/(\d+)(?:\s*a\s*\d+)?\s*hora/); if (m) return +m[1] * 60;
+  m = s.match(/(\d+)(?:\s*a\s*\d+)?\s*minuto/); if (m) return +m[1];
+  m = s.match(/\b(un|una|uno|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|quince|veinte|treinta)\s+minuto/); if (m) return NUM_WORDS[m[1]];
+  m = s.match(/(un par de|unos)\s+minutos/); if (m) return 2;
+  return 0;
+}
+let wakeLock = null;
+async function keepAwake(on) {
+  try {
+    if (on && 'wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener?.('release', () => { wakeLock = null; }); }
+    if (!on && wakeLock) { await wakeLock.release(); wakeLock = null; }
+  } catch { wakeLock = null; }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && parse().name === 'cocinar') keepAwake(true); });
+window.addEventListener('hashchange', () => { if (parse().name !== 'cocinar') keepAwake(false); });
+const COOK = { timer: null, end: 0, label: '', recipe: '' };
+function beep() {
+  try { const ctx = new (window.AudioContext || window.webkitAudioContext)(); [0, 0.35, 0.7].forEach(t => { const o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 880; o.connect(g); g.connect(ctx.destination); g.gain.setValueAtTime(0.25, ctx.currentTime + t); g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + t + 0.3); o.start(ctx.currentTime + t); o.stop(ctx.currentTime + t + 0.3); }); } catch { /* sin sonido */ }
+  try { navigator.vibrate?.([300, 150, 300, 150, 300]); } catch { /* */ }
+}
+const fmtClock = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+function paintTimer() {
+  const el = $('#cookTimer'); if (!el) return;
+  if (!COOK.end) { el.hidden = true; return; }
+  el.hidden = false; el.querySelector('.ct-time').textContent = fmtClock(COOK.end - Date.now()); el.querySelector('.ct-lbl').textContent = COOK.label;
+}
+function startTimer(min, label, recipe) {
+  clearInterval(COOK.timer); COOK.end = Date.now() + min * 60000; COOK.label = label; COOK.recipe = recipe;
+  COOK.timer = setInterval(() => {
+    if (Date.now() >= COOK.end) { clearInterval(COOK.timer); COOK.end = 0; paintTimer(); beep(); toast(`¡Tiempo! Terminó el temporizador: ${label}.`); announce('Terminó el temporizador.'); return; }
+    paintTimer();
+  }, 500);
+  paintTimer();
+}
+screens.cocinar = (arg) => {
+  const r = R_BY_ID[arg];
+  if (!r) return { redirect: 'buscar' };
+  const st = SS.get('cs_cook', {}) || {}, i = Math.min(r.steps.length - 1, Math.max(0, st.id === r.id ? st.i || 0 : 0)), t = r.steps[i], min = stepMinutes(t);
+  const ppl = S.ppl, f = ppl / r.por, c = costOf(r);
+  return {
+    html: `${topbar('Modo cocina', 'receta/' + r.id)}
+      <div class="sec cook" style="gap:14px">
+        <div class="row between"><span class="cap b-semi cv">${esc(r.t)} · ${ppl} persona${ppl > 1 ? 's' : ''}</span><span class="cap b-semi c2">Paso ${i + 1} de ${r.steps.length}</span></div>
+        <div class="progress cook-progress" aria-hidden="true">${r.steps.map((_, k) => `<span class="${k <= i ? 'on' : ''}"></span>`).join('')}</div>
+        <div id="cookTimer" class="cook-timer" role="timer" aria-live="off" hidden><span>${ic('clock', W, 22)}</span><span class="ct-time">0:00</span><span class="ct-lbl"></span><button type="button" class="iconbtn sm" aria-label="Detener temporizador" data-act="stoptimer">${ic('x', W, 18)}</button></div>
+        <p class="cook-step" aria-live="polite">${esc(t)}</p>
+        ${min ? btn('sec', `${ic('clock', G, 20)}Iniciar temporizador de ${min >= 60 ? (min % 60 ? `${Math.floor(min / 60)} h ${min % 60} min` : `${min / 60} h`) : `${min} min`}`, `data-act="starttimer" data-min="${min}" data-lbl="Paso ${i + 1}"`) : ''}
+        <div class="cook-nav">${btn('sec', `${ic('arrowL', G, 20)}Anterior`, `data-act="cookstep" data-d="-1" ${i === 0 ? 'disabled' : ''}`)}${i < r.steps.length - 1 ? btn('pri', `Siguiente paso${ic('chevR', W, 20)}`, 'data-act="cookstep" data-d="1"') : btn('pri', `${ic('check', W, 20)}¡Terminé!`, `data-act="cookdone" data-id="${r.id}"`)}</div>
+        <details class="card cook-ings"><summary class="body b-semi">Ver ingredientes (${r.items.length})</summary><ul>${c.items.map(it => `<li><span>${it.ing.n}</span><span class="cap c2">${fmtQty(it.q * f, it.ing.u)}</span></li>`).join('')}</ul><p class="cap c2">Despensa básica: agua, sal, aceite y pimienta.</p></details>
+        <p class="cap c2 center" id="awakeNote">${'wakeLock' in navigator ? 'La pantalla se mantiene encendida mientras estás en el modo cocina.' : 'Consejo: sube el tiempo de bloqueo de tu celular mientras cocinas.'}</p>
+      </div>`,
+    after() { keepAwake(true); paintTimer(); },
+  };
+};
+
+/* ---------- Mi menú de la semana: varias recetas y una sola lista de compras ---------- */
+const menu = () => { const m = LS.get('cs_menu', []); return Array.isArray(m) ? m.filter(x => x && R_BY_ID[x.id]) : []; };
+const setMenu = m => LS.set('cs_menu', m);
+const inMenu = id => menu().some(x => x.id === id);
+function menuList(excludeMine) {
+  const acc = {};
+  for (const { id, ppl } of menu()) { const r = R_BY_ID[id]; for (const [ing, q] of r.items) { if (excludeMine && S.sel.includes(ing)) continue; acc[ing] = (acc[ing] || 0) + q * ppl / r.por; } }
+  return Object.entries(acc).map(([id, q]) => buyItem({ id, q, ing: INGREDIENTS[id], c: r2(q * INGREDIENTS[id].p) })).sort((a, b) => b.pay - a.pay);
+}
+screens.menu = () => {
+  const m = menu(), excl = S.sel.length > 0 && SS.get('cs_menu_all', false) !== true, list = m.length ? menuList(excl) : [];
+  const total = r2(list.reduce((a, b) => a + b.pay, 0)), use = r2(list.reduce((a, b) => a + b.c, 0)), porciones = m.reduce((a, b) => a + b.ppl, 0);
+  const txt = [`*Mi menú de la semana* — ComeSano`, ...m.map(x => `• ${R_BY_ID[x.id].t} (${x.ppl} persona${x.ppl > 1 ? 's' : ''})`), '', '*Lista de compras:*', ...list.map(it => `• ${it.ing.n}: ${it.buyLbl} — ${money(it.pay)}`), `Total aprox.: ${money(total)}`].join('\n');
+  return {
+    nav: 'favoritos',
+    html: `${topbar('Mi menú de la semana', 'favoritos')}
+      <div class="sec"><p class="body c2">Junta varias recetas y obtén una sola lista de compras con todo sumado, como se compra en el mercado. Se guarda en este dispositivo.</p></div>
+      ${m.length ? `<div class="sec list">${m.map(x => { const r = R_BY_ID[x.id]; return `<article class="card menu-item"><div class="row" style="gap:12px"><div class="fthumb" style="background:${r.art.bg};position:relative">${foodArt(r, { noSteam: true })}${photo(r, 200)}</div>
+          <div style="flex:1;min-width:0"><h2 class="h2">${esc(r.t)}</h2><p class="cap c2">${r.min} min · ${money(r2(costOf(r).total * x.ppl / r.por))} de ingredientes</p></div>
+          <button type="button" class="trash" aria-label="Quitar ${esc(r.t)} del menú" data-act="menurm" data-id="${r.id}">${ic('trash', R, 22)}</button></div>
+          <div class="row between"><span class="cap b-semi c2">Personas</span><div class="stepper sm"><button type="button" class="step-btn" data-act="menuppl" data-id="${r.id}" data-d="-1" aria-label="Una persona menos en ${esc(r.t)}" ${x.ppl <= 1 ? 'disabled' : ''}>−</button><output class="step-val">${x.ppl}</output><button type="button" class="step-btn" data-act="menuppl" data-id="${r.id}" data-d="1" aria-label="Una persona más en ${esc(r.t)}" ${x.ppl >= 12 ? 'disabled' : ''}>+</button></div>${btn('txt', 'Ver receta', `data-act="go" data-to="receta/${r.id}"`)}</div></article>`; }).join('')}</div>
+      <section class="sec" aria-labelledby="smenu"><div class="card buy-card">
+        <div class="row between"><h2 class="h2" id="smenu">${ic('cart', G, 22)} Lista de compras del menú</h2><span class="cap b-semi cv">${list.length} productos</span></div>
+        <p class="cap c2">${m.length} receta${m.length > 1 ? 's' : ''} · ${porciones} porciones en total. Por unidad, atado, lata o ¼ kg (mínimo S/ ${BUY_MIN.toFixed(2)} por producto).</p>
+        ${S.sel.length ? `<label class="check-line"><input type="checkbox" id="menuAll" ${excl ? '' : 'checked'}> Incluir lo que ya tengo (${S.sel.map(id => INGREDIENTS[id].n).join(', ')})</label>` : ''}
+        ${list.length ? `<ul class="buy-list">${list.map(it => `<li><span class="body">${it.ing.n} <span class="cap c2 d-block">Compra ${it.buyLbl} · el menú usa ${fmtQty(it.q, it.ing.u)}</span></span><span class="body b-semi">${money(it.pay)}</span></li>`).join('')}
+          <li class="buy-total"><span class="body b-semi">Pagarías aprox.</span><span class="body b-bold">${money(total)}</span></li></ul>
+        <p class="cap c2">De eso, el menú usa ${money(use)}; lo demás te queda para otras comidas.</p>
+        <div class="buy-actions"><button type="button" class="btn btn-sec" data-act="copylist" data-txt="${esc(txt)}">${ic('copy', G, 20)}Copiar lista</button><a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">${ic('share', '#fff', 20)}Enviar por WhatsApp</a></div>` : '<p class="body c2">Ya tienes todo lo necesario para estas recetas.</p>'}
+        ${btn('txt', `${ic('trash', G, 18)}Vaciar el menú`, 'data-act="menuclear"')}</div></section>`
+      : `<div class="empty">${ic('clip', S2, 40)}<p class="body c2 center">Tu menú está vacío. Abre una receta y toca «Agregar a mi menú».</p>${btn('pri', 'Buscar recetas', 'data-act="go" data-to="buscar"')}</div>`}`,
+    after() { $('#menuAll')?.addEventListener('change', e => { SS.set('cs_menu_all', e.target.checked); render(); }); },
+  };
+};
+
+Object.assign(actions, {
+  resetprices: async () => {
+    if (await dialog({ icon: 'info', title: '¿Volver a los precios de referencia?', body: 'Se borran los precios que escribiste y se usan otra vez los de mercados de Arequipa.', ok: 'Sí, volver', cancel: 'Cancelar' })) { LS.del('cs_prices'); applyMyPrices(); render(); toast('Listo: se usan los precios de referencia.'); }
+  },
+  starttimer: el => { startTimer(Number(el.dataset.min), el.dataset.lbl, parse().arg); announce(`Temporizador de ${el.dataset.min} minutos iniciado.`); },
+  stoptimer: () => { clearInterval(COOK.timer); COOK.end = 0; paintTimer(); announce('Temporizador detenido.'); },
+  cookstep: el => { const id = parse().arg, r = R_BY_ID[id], st = SS.get('cs_cook', {}) || {}; const i = Math.min(r.steps.length - 1, Math.max(0, (st.id === id ? st.i || 0 : 0) + Number(el.dataset.d))); SS.set('cs_cook', { id, i }); const all = SS.get('cs_steps', {}) || {}; if (Number(el.dataset.d) > 0) { all[id] = [...new Set([...(all[id] || []), i - 1])]; SS.set('cs_steps', all); } render(); window.scrollTo(0, 0); },
+  cookdone: el => { const id = el.dataset.id, r = R_BY_ID[id], all = SS.get('cs_steps', {}) || {}; all[id] = r.steps.map((_, k) => k); SS.set('cs_steps', all); SS.del('cs_cook'); keepAwake(false); go('receta/' + id); setTimeout(() => toast('¡Buen provecho! Marcamos todos los pasos como hechos.'), 80); },
+  menuadd: el => { const id = el.dataset.id, m = menu(); if (m.some(x => x.id === id)) { setMenu(m.filter(x => x.id !== id)); render(); toast('Quitada de tu menú.'); return; } m.push({ id, ppl: S.ppl }); setMenu(m); render(); toast(`Agregada a tu menú para ${S.ppl} persona${S.ppl > 1 ? 's' : ''}.`, { label: 'Ver mi menú', to: 'menu' }); },
+  menurm: el => { setMenu(menu().filter(x => x.id !== el.dataset.id)); render(); },
+  menuppl: el => { const m = menu(), it = m.find(x => x.id === el.dataset.id); if (it) { it.ppl = Math.min(12, Math.max(1, it.ppl + Number(el.dataset.d))); setMenu(m); const y = window.scrollY; render(); window.scrollTo(0, y); } },
+  menuclear: async () => { if (await dialog({ icon: 'trash', danger: true, title: '¿Vaciar el menú?', body: 'Se quitan todas las recetas de tu menú de la semana.', ok: 'Sí, vaciar', cancel: 'Cancelar' })) { setMenu([]); render(); } },
+});
 
 /* ---------- Inicio ---------- */
 if (S.session && !users()[S.session]) { S.session = null; LS.del('cs_session'); }

@@ -1,4 +1,4 @@
-/* ===== Configuración de ComeSano v3.9.8 (edítala antes de publicar) =====
+/* ===== Configuración de ComeSano v3.9.9 (edítala antes de publicar) =====
 
    SHEETS_URL: URL de la aplicación web de Google Apps Script que guarda las
    respuestas de la encuesta en una hoja de cálculo (ver README.md, paso 2).
