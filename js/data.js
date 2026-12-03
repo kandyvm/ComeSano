@@ -1,4 +1,4 @@
-/* ComeSano v3.12.1 · Catálogo de demostración para la prueba de usabilidad.
+/* ComeSano v3.13.0 · Catálogo de demostración para la prueba de usabilidad.
    Precios de demostración por kg (o litro) y valores
    nutricionales por porción: son datos de DEMOSTRACIÓN, no una cotización ni validación profesional. Antes de publicar la
    versión final, reemplácelos por los datos oficiales (SISAP-MIDAGRI y
@@ -621,18 +621,15 @@ const HEART_SURVEYS = {
 /* Guía paso a paso que aparece al abrir la app (integrada desde la v3.4).
    El paso 1 responde al hallazgo de la SUS: el usuario no traía los conceptos de porciones y nutrientes. */
 const ONBOARDING_STEPS = [
-  { step: 1, color: 'emerald', badge: 'Paso 1 · Conceptos clave', title: '¿Qué son porciones, calorías y gramos?',
-    desc: 'Antes de empezar, estas palabras te ayudarán a leer cada receta:', glossary: true,
-    tip: 'En cada receta puedes elegir para cuántas personas cocinar y la app recalcula las cantidades y el costo.' },
-  { step: 2, color: 'amber', badge: 'Paso 2 · Búsqueda rápida', title: 'Elige de 3 a 5 ingredientes que tengas en casa',
-    desc: 'Toca las opciones frecuentes o escribe en el buscador; tolera errores como «zanoria». Verás cuántos de tus ingredientes usa cada plato.',
-    tip: 'Prueba con Pollo + Arroz + Zanahoria.' },
-  { step: 3, color: 'coral', badge: 'Paso 3 · Receta y costo', title: 'Compara precios por porción y guarda tus favoritas',
-    desc: 'Ordena por mayor coincidencia, menos faltantes, menor costo (S/) o menor tiempo. En la ficha verás la lista de compras de lo que te falta, los pasos (tócalos al terminarlos), el costo y el perfil nutricional.',
-    tip: 'Las recetas guardadas en Favoritos se pueden ver sin internet.' },
-  { step: 4, color: 'indigo', badge: 'Paso 4 · Ayuda siempre a mano', title: 'El manual de uso está en Mi cuenta',
-    desc: 'Si en algún momento tienes dudas, entra a Mi cuenta → Manual de uso. Ahí también encontrarás las encuestas de la prueba.',
-    tip: 'No evaluamos tus habilidades: evaluamos qué tan clara es la app.' },
+  { step: 1, color: 'amber', badge: 'Paso 1', title: 'Elige lo que tienes en casa',
+    desc: 'Escribe o toca de 3 a 5 ingredientes.',
+    tip: 'Prueba con pollo + arroz + zanahoria.' },
+  { step: 2, color: 'coral', badge: 'Paso 2', title: 'Abre una receta',
+    desc: 'Verás qué te falta, cuánto cuesta y los pasos para prepararla.',
+    tip: 'Guarda tus favoritas: se pueden ver sin internet.' },
+  { step: 3, color: 'indigo', badge: 'Paso 3', title: '¿Dudas? Mira el manual',
+    desc: 'Está en Mi cuenta → Manual de uso, junto con el glosario.',
+    tip: 'Evaluamos la app, no a ti.' },
 ];
 
 /* v3.7 · Sinónimos e ingredientes que la gente busca (revisión del buscador) */
@@ -1615,3 +1612,11 @@ const SUBS = {
   limon: ['vinagre'], vinagre: ['limon'], zapallito: ['zapallo'],
 };
 const SUBS_TXT = { mantequilla: 'un poco de aceite de tu despensa', leche_cond: 'leche evaporada con azúcar' };
+
+
+/* v3.13 · Precios actualizados con fuente (mercado San Camilo, Arequipa, 22 nov 2026) */
+const PRICE_SRC = {};
+(function () {
+  const sanCamilo = { cebolla: 4, zanahoria: 5, alverjas: 8, pimiento: 10, camote: 4, papa: 4, papa_canchan: 4, pollo: 11, limon: 5, platano: 5, manzana: 6, zapallo: 5.5, beterraga: 4, mandarina: 7, papaya: 5.5, sandia: 2, melon: 2 };
+  for (const [k, v] of Object.entries(sanCamilo)) if (INGREDIENTS[k]) { INGREDIENTS[k].p = v; PRICE_SRC[k] = 'Mercado San Camilo, 22 nov 2026'; }
+})();

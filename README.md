@@ -1,4 +1,4 @@
-# ComeSano v3.12.1 · Prototipo navegable de alta fidelidad
+# ComeSano v3.13.0 · Prototipo navegable de alta fidelidad
 
 **Demo en línea:** https://comesano-arequipa.netlify.app/
 
@@ -8,10 +8,27 @@
 ## Novedades de la v3.9
 
 - 91 recetas (20 nuevas: aguadito, arroz tapado, cau cau, chairo, queso helado, picarones, humitas, chicha morada, bistec a lo pobre, entre otras).
-- Fotos reales verificadas una por una en 66 platos (82 desde la v3.9.6) (Wikimedia Commons, con autor y licencia en «Créditos de fotos y precios»).
-- Precios referenciales de mercados de Arequipa (actualizados a fines de noviembre de 2026 en la v3.9.7).
+- Fotos reales verificadas una por una en 81 platos (en la v3.13.0 se quitó la de la ensalada de beterraga, que no correspondía) (Wikimedia Commons, con autor y licencia en «Créditos de fotos y precios»).
+- Precios de mercados de Arequipa con su fuente (mercado San Camilo, 22 de noviembre de 2026, en la v3.13.0) y carga de reportes SISAP-MIDAGRI en CSV.
 - Recetas corregidas: ingredientes que faltaban en la lista (ajo, cebolla, pan, galletas, maní) y recetas tradicionales ajustadas (adobo con ají panca, ají de gallina con pan, ocopa con maní y galleta).
 - Se quitaron ingredientes repetidos.
+
+### Versión 3.13.0 (retroalimentación del docente y de la encuesta HEART)
+- **Precios con fuente**: papa, cebolla, zanahoria, camote, alverjas, pimiento, pollo, limón y frutas actualizados con el mercado San Camilo de Arequipa (22 nov 2026); cada precio indica su fuente en *Mis precios*.
+- **SISAP-MIDAGRI** (sugerencia del docente): botón para abrir el portal oficial y opción para **subir el reporte en CSV**; la app reconoce los productos y actualiza los precios (con ajuste opcional de +35 % si son mayoristas).
+- **Ficha de receta más corta** (3 personas dijeron que había mucha información): ingredientes y pasos a la vista; lista de compras, costo y nutrición en secciones plegables.
+- **Pasos más claros** (P15 fue la más baja): cada paso indica el **fuego** y **cuándo está listo**; botón **Ver en YouTube**; **dificultad** al inicio; **Modo cocina** junto a la preparación.
+- **Tiempo según personas**: al cocinar para más personas el tiempo estimado sube.
+- **Nutrición en palabras simples** (P9): qué es 1 porción, % de la energía diaria y para qué sirve cada nutriente.
+- **Guía inicial de 3 pasos** y bienvenida con menos texto (2 personas la sintieron larga).
+- **Buscador más cerca**: los ingredientes elegidos aparecen justo debajo del campo y el cartel de arriba es más bajo en el celular.
+- **Fotos**: se quitó la foto que no correspondía a la ensalada de beterraga; las recetas sin foto verificada muestran «Ilustración».
+- **Mis datos en imagen**: además del JSON, se pueden descargar como imagen PNG.
+
+### Versión 3.12.2 (consentimiento y encuestadores)
+- La **encuesta de usuario** (en la app y en el Google Form) empieza con una página de **consentimiento**: si la persona elige «No acepto», no se guarda nada.
+- Pregunta de **autorización de foto** (sin rostro / con rostro / no).
+- Sección **Solo para el encuestador** con listas de **Encuestador** (Poul, Nicol, Kandy) y **N.º de participante** (1 a 15). El código, por ejemplo «Kandy 07», identifica la respuesta y la foto sin usar nombres; la app recuerda al encuestador y sugiere el siguiente número.
 
 ### Versión 3.12.1 (ajustes pedidos tras la prueba en celular)
 - **Ayuda inicial**: vuelve a mostrarse en los dispositivos donde se había cerrado al empezar a escribir; si la persona escribe, el globo se oculta y la ayuda continúa cuando agrega el ingrediente.

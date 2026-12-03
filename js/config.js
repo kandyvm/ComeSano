@@ -1,4 +1,4 @@
-/* ===== Configuración de ComeSano v3.12.1 (edítala antes de publicar) =====
+/* ===== Configuración de ComeSano v3.13.0 (edítala antes de publicar) =====
 
    SHEETS_URL: URL de la aplicación web de Google Apps Script que guarda las
    respuestas de la encuesta en una hoja de cálculo (ver README.md, paso 2).
@@ -13,5 +13,7 @@ window.COMESANO_CONFIG = {
   SHEETS_URL: '',
   PANEL_PIN: 'ComeSano-G6',
   GRUPO: 'ComeSano',
-  PRECIOS_FECHA: 'fines de noviembre de 2026',
+  PRECIOS_FECHA: 'noviembre de 2026',
+  SISAP_URL: 'http://sistemas.midagri.gob.pe/sisap/portal/',
+  SIEA_URL: 'https://siea.midagri.gob.pe/portal/precios',
 };

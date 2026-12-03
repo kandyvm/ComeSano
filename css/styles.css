@@ -915,3 +915,59 @@ html.dark .star.on{color:#1F5EFF;background:#00071A;border-color:#143791}
 .rate-lbl{color:#B07C00;min-height:1.3em;margin:0}
 html.dark .star:not(.on) svg{fill:#C9CFC6;stroke:#9AA49C}
 @media (prefers-reduced-motion:reduce){.just-rated .star.on,.just-rated .star.on svg{animation:none}.star svg{transition:none}}
+
+/* ===== v3.12.2 · Consentimiento y datos del encuestador en la encuesta de la app ===== */
+.consent-list{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.consent-q{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.consent-q legend{margin-bottom:6px;padding:0}
+.consent-q .check-line{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.consent-q input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--verde);flex:0 0 auto}
+.consent-no{display:flex;flex-direction:column;gap:10px}
+#susForm.no-consent>:not(.consent-card),#susForm.no-consent .consent-foto{display:none}
+#enc,#encn{width:100%;min-height:48px;font:inherit;font-size:16px;color:var(--txt);background:#fff;border:1.5px solid var(--borde);border-radius:12px;padding:0 12px}
+#enc:focus-visible,#encn:focus-visible{outline:3px solid rgba(27,122,67,.3);outline-offset:1px}
+
+/* ===== v3.13 · Cambios pedidos en la encuesta y por el docente ===== */
+/* Buscador: cartel más bajo en celular y lo elegido junto al campo */
+.ingredient-panel .selected-section{display:flex;flex-direction:column;gap:10px}
+.ingredient-panel .selected-section:empty{display:none}
+.pantry-mini{display:flex;align-items:center;gap:6px;margin:0}
+@media (max-width:700px){
+  .discover-hero{padding:18px 20px 8px}
+  .discover-art,.discover-points,.discover-lead{display:none}
+  .display-title{font-size:26px;line-height:1.15}
+  .search-wrap{scroll-margin-top:12px}
+}
+/* Ficha de receta */
+.art-tag{position:absolute;right:10px;bottom:10px;background:rgba(26,33,28,.72);color:#fff;padding:3px 8px;border-radius:999px}
+.hero{position:relative}
+.dif{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;font-size:13px;font-weight:700}
+.dif-1{background:#E6F3EA;color:#145C32}.dif-2{background:#FFF1DC;color:#8A4B00}.dif-3{background:#FDE7E1;color:#9A2E13}
+.recipe-facts{gap:16px}
+.recipe-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.recipe-actions .btn{min-height:48px}
+.prep-tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.step-txt{display:flex;flex-direction:column;gap:6px;flex:1;text-align:left}
+.step-hint{display:flex;flex-wrap:wrap;gap:6px 12px;color:#3E4A42}
+.step-hint>span{display:inline-flex;align-items:center;gap:4px;background:#F2F5EF;border-radius:8px;padding:3px 8px}
+.step-item.done .step-hint{opacity:.6}
+.cook-hint{font-size:15px;justify-content:center}
+details.fold{gap:0;padding:0;overflow:hidden}
+details.fold>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:16px 18px;cursor:pointer;min-height:56px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary .h2{display:inline-flex;align-items:center;gap:8px;flex:1;margin:0}
+details.fold>summary>svg{transition:transform .2s ease;flex:0 0 auto}
+details.fold[open]>summary>svg{transform:rotate(90deg)}
+details.fold>summary:focus-visible{outline:3px solid rgba(27,122,67,.35);outline-offset:-3px;border-radius:16px}
+.fold-body{display:flex;flex-direction:column;gap:12px;padding:0 18px 18px}
+.fold-extra{white-space:nowrap}
+.kcal-bar{height:10px;border-radius:999px;background:#E9EEE6;overflow:hidden}
+.kcal-bar span{display:block;height:100%;background:linear-gradient(90deg,#1B7A43,#E8B23A);border-radius:999px}
+.nut-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.nut-grid .tile{width:auto}
+.btn-inline{display:inline-flex;min-height:0;padding:0;border:0;background:none;color:var(--verde);font-weight:700;width:auto}
+/* SISAP */
+.file-btn{cursor:pointer}
+.sisap-card .stack{display:flex;flex-direction:column;gap:10px}
+@media (prefers-reduced-motion:reduce){details.fold>summary>svg{transition:none}}
+a.btn{text-decoration:none}

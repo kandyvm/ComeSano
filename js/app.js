@@ -1,5 +1,5 @@
 'use strict';
-/* ComeSano v3.12.1 · Aplicación (SPA sin dependencias) */
+/* ComeSano v3.13.0 · Aplicación (SPA sin dependencias) */
 
 /* ---------- Utilidades ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -48,6 +48,8 @@ const similarity = (a, b) => { const m = Math.max(a.length, b.length); return m 
 
 /* ---------- Íconos ---------- */
 const P = {share:'<path d="M3 21l1.65-4.95A9 9 0 1 1 8 19.5Z"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',arrowL:'<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',check:'<path d="M20 6 9 17l-5-5"/>',alert:'<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',wifiOff:'<path d="m2 2 20 20"/><path d="M8.5 16.5a5 5 0 0 1 7 0"/><path d="M5 12.86a10 10 0 0 1 5.17-2.69"/><path d="M19 12.86a10 10 0 0 0-2-1.43"/><path d="M2 8.82a15 15 0 0 1 4.17-2.65"/><path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"/><path d="M12 20h.01"/>',wifi:'<path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><path d="M12 20h.01"/>',trash:'<path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>',plus:'<path d="M12 5v14"/><path d="M5 12h14"/>',shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',x:'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',coins:'<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/>',award:'<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',mail:'<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',chevR:'<path d="m9 18 6-6-6-6"/>',leaf:'<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>',pkg:'<path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5"/><path d="M12 13v8"/>',pencil:'<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',okCircle:'<circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/>',clip:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/>',eye:'<path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>',eyeOff:'<path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/><path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="m2 2 20 20"/>',logout:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>',chart:'<path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/>',file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/>',cart:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',bowl:'<path d="M4 13c1 4.7 3.8 7 8 7s7-2.3 8-7H4Z"/><path d="M3 12h18"/><path d="M11 11c-2-2-2-5 1-8 2 3 2 5 0 8"/><path d="M13 10c0-3 2-5 6-6 0 4-2 6-6 7"/>'};
+P.play = '<rect x="2" y="5" width="20" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>';
+P.upload = '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/>';
 const ic = (n, c = 'currentColor', s = 24, fill = false, w = 2) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill ? c : 'none'}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${P[n]}</svg>`;
 const G = '#1B7A43', GD = '#145C32', TT = '#9A4313', S2 = '#526056', W = '#FFFFFF', R = '#B42318', O = '#4A5550', K = '#1A211C';
 
@@ -221,7 +223,6 @@ const PHOTOS = {
   'pescado-frito-sarza': ['Pescado frito diverso.jpg', 'Tamorlan', 'CC BY 3.0'],
   'sopa-verduras': ['Sopa de verduras con fideos cabellos de ángel.jpg', 'Horacio Cambeiro', 'CC BY 4.0'],
   'pastel-papa': ['Pastel de papa (porción).jpg', 'Horacio Cambeiro', 'CC BY-SA 4.0'],
-  'ensalada-beterraga': ['Vegan salad of beetroot and carrots 2014-05-31 00-08.jpg', 'Haggis35', 'CC BY-SA 3.0'],
   'mazamorra-avena': ['Banana oatmeal 2.jpg', 'Shisma', 'CC BY 4.0'],
   'frejoles-arroz': ['A Plate of Rice Served with Beans Stew.jpg', 'Uthman salma', 'CC0'],
   'ensalada-garbanzos': ['Colorful healthy Chickpea Salad - 49859083608.jpg', 'FitTasteTic', 'CC BY-SA 2.0'],
@@ -277,13 +278,10 @@ screens.bienvenida = () => ({
     <div class="welcome-art"><div class="welcome-brand-lockup"><div class="welcome-plate"><img src="assets/plate-cover.png" alt="Plato saludable con pollo a la plancha y verduras" width="760" height="760" fetchpriority="high"></div><div class="welcome-brand-text"><span class="welcome-kicker">TU COCINA, TU PUNTO DE PARTIDA</span><h1 class="welcome-title">ComeSano</h1><p class="welcome-subtitle">Cocina rico con lo que ya tienes.</p></div></div></div>
     <div class="sec" style="gap:14px;padding-top:24px">
       <p class="welcome-kicker">UNA FORMA MÁS FÁCIL DE COCINAR</p><h2 class="welcome-title welcome-intro-title">¡Aprovecha lo que ya tienes en casa!</h2><p class="welcome-subtitle">Encuentra recetas para tus ingredientes y tu presupuesto.</p>
-      <p class="body c2">Encuentra ideas para tus comidas, aprovecha tus ingredientes y cuida tu presupuesto. Descubre nuevas formas de preparar platos de todos los días.</p>
       <ul class="tips">
         <li>${ic('search', G, 20)}<span>Busca recetas con los ingredientes que tienes en casa.</span></li>
         <li>${ic('heart', G, 20)}<span>Crea tu cuenta y guarda tus recetas favoritas.</span></li>
-        <li>${ic('clip', G, 20)}<span>Consulta el Manual cuando quieras aprender a usar cada función de ComeSano.</span></li>
       </ul>
-      <p class="cap c2 note-box">Los costos son estimados y la información nutricional es referencial. El manual está disponible en Mi cuenta.</p>
     </div></div>`,
   cta: btn('pri', 'Comenzar', 'data-act="toguide"'),
 });
@@ -294,13 +292,12 @@ screens.guia = () => {
   const idx = Math.max(0, Math.min(ONBOARDING_STEPS.length - 1, Number(SS.get('cs_guide_step', 0)) || 0));
   const cur = ONBOARDING_STEPS[idx], isLast = idx === ONBOARDING_STEPS.length - 1;
   return {
-    html: `<div class="sec page-title"><div class="row between"><span class="eyebrow">GUÍA DE PRUEBA PASO A PASO</span><button type="button" class="skip-btn" data-act="start">Saltar guía →</button></div>
-      <h1 class="h1">Antes de empezar</h1><p class="body c2">En 4 pasos te mostramos cómo funciona ComeSano.</p></div>
+    html: `<div class="sec page-title"><div class="row between"><span class="eyebrow">GUÍA RÁPIDA</span><button type="button" class="skip-btn" data-act="start">Saltar guía →</button></div>
+      <h1 class="h1">Antes de empezar</h1><p class="body c2">En ${ONBOARDING_STEPS.length} pasos cortos.</p></div>
       <div class="sec" style="gap:14px">
         <div class="row between"><span class="cap b-semi c2">Paso ${cur.step} de ${ONBOARDING_STEPS.length}</span><span class="badge badge-step-${cur.color}">${esc(cur.badge)}</span></div>
         <div class="stepper-bar" role="tablist" aria-label="Pasos de la guía">${ONBOARDING_STEPS.map((st, i) => `<button type="button" role="tab" aria-selected="${i === idx}" class="step-dot ${i === idx ? 'active ' + st.color : i < idx ? 'done' : ''}" data-act="setstep" data-step="${i}" aria-label="Ir al paso ${st.step}"><span>${i < idx ? '✓' : st.step}</span></button>`).join('')}</div>
         <article class="wizard-card theme-${cur.color}" aria-live="polite"><h2 class="h1">${esc(cur.title)}</h2><p class="body">${esc(cur.desc)}</p>${cur.glossary ? `<dl class="gloss">${GLOSARIO.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>` : ''}<div class="wizard-tip">${ic('info', 'currentColor', 18)}<span>${esc(cur.tip)}</span></div></article>
-        <div class="mini-steps-list">${ONBOARDING_STEPS.map((st, i) => `<button type="button" class="mini-step-row ${i === idx ? 'current' : ''}" data-act="setstep" data-step="${i}"><span class="mini-num bg-${st.color}">${i < idx ? '✓' : st.step}</span><span class="cap b-semi" style="flex:1">${esc(st.title)}</span>${i === idx ? '<span class="cap b-semi">Actual</span>' : ''}</button>`).join('')}</div>
       </div>`,
     cta: `<div class="row" style="gap:10px">${idx > 0 ? btn('sec', '← Anterior', 'data-act="prevstep" style="flex:1"') : ''}${isLast ? btn('pri', '¡Empezar a buscar recetas!', 'data-act="start" style="flex:2"') : btn('pri', 'Siguiente paso →', 'data-act="nextstep" style="flex:2"')}</div>`,
   };
@@ -321,7 +318,7 @@ screens.manual = () => ({ nav:'cuenta', html:`<div class="sec page-title"><span 
   </div>` });
 
 screens.creditos = () => ({ nav:'cuenta', html:`${topbar('Créditos de fotos y precios', 'manual')}
-  <div class="sec"><div class="card" style="gap:10px"><p class="body c2">Las fotos reales provienen de <strong>Wikimedia Commons</strong> y se usan bajo licencias libres, citando a su autor. Las recetas sin foto muestran una ilustración propia de ComeSano. Toca un plato para ver el archivo original y su licencia.</p><p class="body c2"><strong>Precios:</strong> referenciales de mercados de Arequipa (${CFG.PRECIOS_FECHA}): Mi Mercado y Nueva Esperanza de la plataforma Andrés Avelino Cáceres y Feria Altiplano, según reportes de Diario Correo (14 y 28 de noviembre), Diario El Pueblo (21 y 29 de noviembre) y Revelación (15 de noviembre). Leche evaporada, leche condensada y otros envasados: precios de Plaza Vea. Pueden variar según el mercado y el puesto.</p></div></div>
+  <div class="sec"><div class="card" style="gap:10px"><p class="body c2">Las fotos reales provienen de <strong>Wikimedia Commons</strong> y se usan bajo licencias libres, citando a su autor. Las recetas sin foto verificada muestran una ilustración propia de ComeSano, marcada como «Ilustración». Toca un plato para ver el archivo original y su licencia.</p><p class="body c2"><strong>Precios:</strong> mercado San Camilo de Arequipa (diario El Búho, 22 de noviembre de 2026) para papa, cebolla, zanahoria, camote, alverjas, pimiento, pollo, limón y frutas; y referencias de mercados de Arequipa (${CFG.PRECIOS_FECHA}): Mi Mercado y Nueva Esperanza de la plataforma Andrés Avelino Cáceres y Feria Altiplano, según reportes de Diario Correo (14 y 28 de noviembre), Diario El Pueblo (21 y 29 de noviembre) y Revelación (15 de noviembre). Leche evaporada, leche condensada y otros envasados: precios de Plaza Vea. Pueden variar según el mercado y el puesto.</p></div></div>
   <div class="sec credits">${Object.entries(PHOTOS).map(([id, [f, a, l]]) => { const r = RECIPES.find(x => x.id === id); return r ? `<a class="card credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, '_'))}" target="_blank" rel="noopener"><div class="fthumb" style="background:${r.art.bg};position:relative">${foodArt(r, { noSteam: true })}${photo(r, 200)}</div><div><strong>${esc(r.t)}</strong><p class="cap c2">Foto: ${esc(a)} · ${esc(l || 'Licencia libre, ver archivo')}</p><p class="cap c2">${esc(f)}</p></div></a>` : ''; }).join('')}</div>` });
 
 screens.buscar = () => {
@@ -348,9 +345,9 @@ screens.buscar = () => {
           <div class="field-box search-box">${ic('search', S2, 22)}<input id="q" type="search" autocomplete="off" enterkeyhint="done" placeholder="Prueba con palta, papa, choclo…" aria-controls="dd" aria-autocomplete="list"><button type="button" class="search-go" data-act="searchgo" aria-label="Agregar el ingrediente escrito">${ic('plus', W, 18)}<span>Agregar</span></button></div>
           <div id="dd" class="dropdown" role="listbox" hidden></div>
         </div>
-        <div class="pantry">${ic('info', GD)}<p class="body">Consideramos que ya tienes agua, sal, aceite vegetal y pimienta. No ocupan espacio entre tus 5 ingredientes.</p></div>
+        <div class="selected-section" id="selbox"></div>
+        <p class="pantry-mini cap c2">${ic('info', GD, 16)} Ya cuentas con agua, sal, aceite y pimienta: no hace falta agregarlos.</p>
       </section>
-      <div class="sec selected-section" id="selbox"></div>
       <div class="sec popular-section" id="popbox"></div>
       <div class="sec"><button type="button" class="card wheel-cta" data-act="go" data-to="ruleta"><span class="wheel-mini" aria-hidden="true"></span><span style="flex:1;text-align:left"><span class="body b-semi d-block">¿No sabes qué cocinar hoy?</span><span class="cap c2">Gira la ruleta y te elegimos una receta</span></span>${ic('chevR', S2, 18)}</button></div>
       <section class="sec cheap-week" aria-labelledby="cheapTitle"><div class="row between"><h2 class="h2" id="cheapTitle">Más económicas esta semana</h2><span class="cap c2">por porción</span></div>
@@ -375,7 +372,7 @@ screens.buscar = () => {
       if (!LS.get('cs_coach2', 0)) setTimeout(() => { if (parse().name === 'buscar' || !parse().name) coach(0); }, 450);
       const q = $('#q');
       q.addEventListener('input', () => renderDropdown(q.value));
-      q.addEventListener('focus', () => document.body.classList.add('typing'));
+      q.addEventListener('focus', () => { document.body.classList.add('typing'); if (innerWidth < 700 && !$('#coach')) setTimeout(() => $('.search-wrap')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 250); });
       q.addEventListener('blur', () => setTimeout(() => document.body.classList.remove('typing'), 200));
       q.addEventListener('keydown', e => {
         if (e.key === 'Enter') { e.preventDefault(); if ($('#dd')?.dataset.dish === '1') { const d = $('#dd .dish-opt'); if (d) { go(d.dataset.to); return; } } const a = alreadyIn(q.value); if (a) { announce(`Ya agregaste ${INGREDIENTS[a].n}.`); return; } const first = $('#dd [data-ing]'); if (first) addIng(first.dataset.ing); }
@@ -498,6 +495,48 @@ screens.resultados = () => {
   };
 };
 
+/* ---------- v3.13 · Ayudas de la receta (pedidas en la encuesta) ---------- */
+// Dificultad: según tiempo, número de pasos y si necesita remojo.
+const difficulty = r => { const soak = r.steps.some(t => /noche anterior/i.test(t)); return soak || r.min > 60 || r.steps.length > 6 ? ['Elaborada', 'dif-3'] : r.min > 30 || r.steps.length > 4 ? ['Media', 'dif-2'] : ['Fácil', 'dif-1']; };
+// Tiempo: cocinar para más personas tarda un poco más (más cantidad que picar y que hervir).
+const timeFor = (r, ppl) => { const f = ppl / r.por; return f <= 1 ? r.min : Math.round(r.min * (1 + 0.12 * (f - 1)) / 5) * 5; };
+// Señales de fuego y de «listo» que se muestran debajo de cada paso.
+const STEP_HINTS = [
+  [/sin (dejar )?(que )?(hierva|hervir)|sin hervir/i, 'Fuego bajo', null],
+  [/fuego (muy )?bajo|a fuego lento/i, 'Fuego bajo', null],
+  [/fuego medio/i, 'Fuego medio', null],
+  [/fuego alto|fuego fuerte/i, 'Fuego alto', null],
+  [/hornea|horno a \d|horno precalentado/i, 'Horno a 180 °C', 'cuando esté dorado por encima'],
+  [/\bd[oó]ra(lo|la|los|las|r)?\b|\bdóra/i, 'Fuego medio-alto', 'cuando tenga color dorado por fuera'],
+  [/\bfr[ií]e(lo|la|los|las)?\b|\bfre[ií]r\b/i, 'Fuego medio-alto', 'cuando esté dorado y crocante; escúrrelo en papel'],
+  [/aderezo|\bsofr[ií]e|\bsofre[ií]r/i, 'Fuego medio', 'cuando la cebolla se vea transparente y huela rico'],
+  [/\bhierv|\bherv|\bsancocha(r|n)?\b/i, 'Fuego alto hasta que hierva, luego medio', null],
+  [/\bsaltea|\bsaltéa/i, 'Fuego alto', 'cuando las verduras sigan algo crocantes'],
+];
+const READY_HINTS = [
+  [/\b(papas?|camote|yuca|oca|olluco)\b/i, 'cuando la pinches con un tenedor y entre fácil'],
+  [/\bpollo\b/i, 'cuando por dentro ya no esté rosado'],
+  [/\b(pescado|trucha)\b/i, 'cuando la carne se separe fácil con un tenedor'],
+  [/\b(frejoles|lentejas|pallares|garbanzos|habas)\b/i, 'cuando estén suaves al apretarlas'],
+  [/\b(fideos?|tallarines)\b/i, 'cuando estén suaves pero firmes al morder'],
+  [/\barroz\b/i, 'cuando ya no quede agua y el grano esté suave'],
+  [/\b(carne|res|cerdo|h[ií]gado|bistecs?)\b/i, 'cuando esté suave al pincharla'],
+];
+function stepHint(t) {
+  if (/^(lic[uú]a|mezcla|sirve|termina|prueba|decora|corta|pela|lava|bate|añade el br)/i.test(t.trim()) && !/\b(cocina|hierv|fr[ií]e|d[oó]ra|sancocha\b|saltea|hornea)/i.test(t)) return null;
+  if (/\bsirve\b/i.test(t) && !/\b(cocina|hierv|fr[ií]e|d[oó]ra|sancocha\b|saltea|hornea)/i.test(t)) return null;
+  let fire = null, ready = null;
+  for (const [re, f, rd] of STEP_HINTS) if (re.test(t)) { fire ||= f; ready ||= rd; }
+  const temp = t.match(/(\d{3})\s?°\s?C/); if (fire && /^Horno/.test(fire) && temp) fire = `Horno a ${temp[1]} °C`;
+  if (/\b(cocina|hierv|herv|sancocha\b|tapa|d[oó]ra|fr[ií]e)/i.test(t)) for (const [re, rd] of READY_HINTS) if (re.test(t)) { ready = rd; break; }
+  if (/\bhuevos?\b/i.test(t) && !/duro/i.test(t) && /\b(fr[ií]e|cuaj|cocina|sartén)/i.test(t)) ready = 'cuando la clara esté blanca y firme';
+  if (/hasta que|hasta dorar|hasta cuajar|hasta que espese/i.test(t)) ready = null; // el paso ya dice cuándo está listo
+  if (/sopa|caldo|tazas de agua|litros de agua/i.test(t) && ready && /grano/.test(ready)) ready = null;
+  return fire || ready ? { fire, ready } : null;
+}
+const hintHtml = t => { const h = stepHint(t); return h ? `<span class="step-hint cap">${h.fire ? `<span>${ic('flame', TT, 14)}${h.fire}</span>` : ''}${h.ready ? `<span>${ic('check', G, 14)}Listo ${h.ready}</span>` : ''}</span>` : ''; };
+const NUT_HELP = { Calorías: 'energía para el día', Proteínas: 'forman los músculos', Grasas: 'energía de reserva', Carbohidratos: 'energía rápida', Hierro: 'previene la anemia' };
+
 screens.receta = (arg) => {
   const r = R_BY_ID[arg];
   if (!r) return { nav: 'buscar', html: `${topbar('Receta', 'buscar')}<div class="empty">${ic('alert', TT, 40)}<p class="body center">No encontramos esta receta.</p></div>` };
@@ -509,59 +548,62 @@ screens.receta = (arg) => {
   }
   const m = matchOf(r), base = costOf(r), hasSel = S.sel.length > 0;
   const ppl = S.ppl, f = ppl / r.por;
-  // Unidades (huevos): menos de 1 se redondea a cuartos (¼, ½, ¾) y nunca queda en 0; desde 1, a medios (1½, 2…).
   const units = v => { const r = v < 1 ? Math.max(0.25, Math.round(v * 4) / 4) : Math.round(v * 2) / 2, w = Math.floor(r), fr = { 0.25: '¼', 0.5: '½', 0.75: '¾' }[r - w] || ''; return (w ? String(w) : '') + fr; };
   const scaleNote = n => n ? n.replace(/(\d+(?:[.,]\d+)?)/, x => units(parseFloat(x.replace(',', '.')) * f)) : n;
   const c = { items: base.items.map(it => ({ ...it, q: it.q * f, c: r2(it.c * f), note: it.note ? scaleNote(it.note) : it.id === 'huevo' ? `${units(it.q * f / 0.06)} unid.` : '' })), total: r2(base.total * f), per: base.per };
-  const shareTxt = [`*${r.t}* — ComeSano`, `Para ${ppl} persona${ppl > 1 ? 's' : ''} · ${r.min} min · Costo aprox.: ${money(c.total)}`, '', '*Ingredientes:*', ...c.items.map(it => `• ${it.ing.n}: ${fmtQty(it.q, it.ing.u)}${it.note ? ` (${it.note})` : ''}`), '• Despensa básica: agua, sal, aceite y pimienta', '', '*Preparación:*', ...r.steps.map((t, i) => `${i + 1}. ${t}`), '', `Ver la receta: ${location.origin}${location.pathname}#/receta/${r.id}`].join('\n');
+  const mins = timeFor(r, ppl), [dif, difCls] = difficulty(r);
+  const shareTxt = [`*${r.t}* — ComeSano`, `Para ${ppl} persona${ppl > 1 ? 's' : ''} · ${mins} min · Costo aprox.: ${money(c.total)}`, '', '*Ingredientes:*', ...c.items.map(it => `• ${it.ing.n}: ${fmtQty(it.q, it.ing.u)}${it.note ? ` (${it.note})` : ''}`), '• Despensa básica: agua, sal, aceite y pimienta', '', '*Preparación:*', ...r.steps.map((t, i) => `${i + 1}. ${t}`), '', `Ver la receta: ${location.origin}${location.pathname}#/receta/${r.id}`].join('\n');
   const prep = r.steps.some(t => /noche anterior/i.test(t)) ? ' + remojo de una noche' : r.steps.some(t => /macer/i.test(t)) ? ' + macerado previo' : '';
-  // (1) Lista de compras: lo que falta (o todo, si no se eligieron ingredientes)
-  // En el mercado se compra por unidad, atado, lata o ¼ kg, con un mínimo por producto (ver buyItem).
-  const buyOf = buyItem;
-  const buy = c.items.filter(it => !S.sel.includes(it.id)).map(buyOf), buyTotal = r2(buy.reduce((a, b) => a + b.pay, 0)), useTotal = r2(buy.reduce((a, b) => a + b.c, 0));
+  const buy = c.items.filter(it => !S.sel.includes(it.id)).map(buyItem), buyTotal = r2(buy.reduce((a, b) => a + b.pay, 0)), useTotal = r2(buy.reduce((a, b) => a + b.c, 0));
   const buyTxt = [`*Lista de compras · ${r.t}* (${ppl} persona${ppl > 1 ? 's' : ''})`, ...buy.map(it => `• ${it.ing.n}: ${it.buyLbl} — ${money(it.pay)}`), `Total aprox.: ${money(buyTotal)}`, '', 'Hecho con ComeSano'].join('\n');
   const doneSteps = (SS.get('cs_steps', {}) || {})[r.id] || [];
+  const kcalPct = Math.round(r.nut.kcal / 2000 * 100);
   const nutr = [['Calorías', `${r.nut.kcal} kcal`], ['Proteínas', `${r.nut.prot.toFixed(1)} g`], ['Grasas', `${r.nut.gras.toFixed(1)} g`], ['Carbohidratos', `${r.nut.carb.toFixed(1)} g`]];
+  const open = SS.get('cs_open', {}) || {};
+  const fold = (key, title, extra, body) => `<details class="card fold" data-fold="${key}" ${open[key] ? 'open' : ''}><summary><span class="h2">${title}</span><span class="fold-extra cap b-semi cv">${extra}</span>${ic('chevR', S2, 18)}</summary><div class="fold-body">${body}</div></details>`;
   return {
     nav: 'buscar',
     html: `${topbar('Ficha de receta')}
       ${offlineBanner()}
-      <div class="hero" style="background:${r.art.bg}">${foodArt(r)}${photo(r)}</div>
-      <div class="sec"><h1 class="h1">${esc(r.t)}</h1><p class="body c2">${esc(r.desc)}</p>
+      <div class="hero" style="background:${r.art.bg}">${foodArt(r)}${photo(r)}${PHOTOS[r.id] ? '' : '<span class="art-tag cap">Ilustración</span>'}</div>
+      <div class="sec"><div class="row" style="gap:8px;flex-wrap:wrap"><span class="dif ${difCls}">${dif}</span>${hasSel && m.have.length ? badge('match', m.have.length === S.sel.length ? `Usa tus ${S.sel.length} ingredientes` : `Usa ${m.have.length} de tus ${S.sel.length} ingredientes`) : ''}</div>
+        <h1 class="h1">${esc(r.t)}</h1><p class="body c2">${esc(r.desc)}</p>
+        <div class="wrap recipe-facts">${[['clock', `${mins} min${prep}`], ['coins', money(c.total)], ['flame', `${r.nut.kcal} kcal/plato`]].map(([i, t]) => `<span class="row body b-med" style="gap:6px">${ic(i, S2, 18)}${t}</span>`).join('')}</div>
         ${pplStepper(true)}
-        <div class="wrap">${hasSel && m.have.length ? badge('match', m.have.length === S.sel.length ? `Usa tus ${S.sel.length} ingredientes` : `Usa ${m.have.length} de tus ${S.sel.length} ingredientes`) : ''}${badge('valid', 'Catálogo de prueba')}</div>
-        <div class="wrap" style="gap:16px">${[['coins', money(c.total)], ['flame', `${r.nut.kcal} kcal`], ['users', `${ppl} ${ppl > 1 ? 'porciones' : 'porción'}`], ['clock', `${r.min} min${prep}`]].map(([i, t]) => `<span class="row body b-med" style="gap:6px">${ic(i, S2, 18)}${t}</span>`).join('')}</div>
+        ${ppl > r.por ? `<p class="cap c2">Para ${ppl} personas calcula unos ${mins} min: hay más que picar y cocinar.</p>` : ''}
         ${saved ? btn('fav-on', `<span class="heart-ico filled">${ic('heart', '#fff', 24, true)}</span>Guardado en Favoritos`, `data-act="unfav" data-id="${r.id}" aria-pressed="true"`)
                 : btn('fav', `<span class="heart-ico">${ic('heart', '#E11D48', 24)}</span>Guardar en Favoritos`, `data-act="fav" data-id="${r.id}" aria-pressed="false"`)}
         <a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(shareTxt)}" target="_blank" rel="noopener">${ic('share', '#fff', 20)}Compartir por WhatsApp</a>
-        <div class="recipe-tools">${btn('sec', `${ic('flame', G, 20)}Modo cocina`, `data-act="go" data-to="cocinar/${r.id}"`)}${btn('sec', inMenu(r.id) ? `${ic('check', G, 20)}En mi menú` : `${ic('clip', G, 20)}Agregar a mi menú`, `data-act="menuadd" data-id="${r.id}" aria-pressed="${inMenu(r.id)}"`)}</div>
-</div>
+      </div>
       <section class="sec" aria-labelledby="s1"><div class="card">
-        <div class="row between"><h2 class="h2" id="s1">1. Ingredientes para ${ppl} persona${ppl > 1 ? 's' : ''}</h2>${hasSel ? `<span class="cap b-semi cv">Tienes ${m.have.length} de ${r.items.length}</span>` : ''}</div>
+        <div class="row between"><h2 class="h2" id="s1">Ingredientes para ${ppl} persona${ppl > 1 ? 's' : ''}</h2>${hasSel ? `<span class="cap b-semi cv">Tienes ${m.have.length} de ${r.items.length}</span>` : ''}</div>
         ${c.items.map(it => { const has = S.sel.includes(it.id), sub = has ? null : subOf(it.id); return `<div class="ing">${hasSel ? ic(has ? 'check' : 'alert', has ? G : TT) : ic('leaf', S2)}<div style="flex:1"><div class="body b-semi">${it.ing.n}</div><div class="cap c2">${fmtQty(it.q, it.ing.u)}${it.note ? ` · ${it.note}` : ''}</div>${sub ? `<div class="cap sub-line ${sub.mine ? 'mine' : ''}">${ic(sub.mine ? 'check' : 'info', sub.mine ? G : S2, 15)}${sub.mine ? `Puedes usar tu ${esc(sub.mine)} en su lugar` : `Se puede reemplazar por ${esc(sub.txt)}`}</div>` : ''}</div>${hasSel ? (has ? badge('tiene', 'Lo tienes') : badge('falta', 'Te falta')) : ''}</div>`; }).join('')}
-        <div class="row cap c2" style="align-items:flex-start;gap:10px">${ic('pkg', S2, 20)}Despensa básica incluida: agua, sal, aceite y pimienta.</div></div></section>
-      ${buy.length ? `<section class="sec" aria-labelledby="sbuy"><div class="card buy-card">
-        <div class="row between"><h2 class="h2" id="sbuy">${ic('cart', G, 22)} Lista de compras</h2><span class="cap b-semi cv">${buy.length} ${buy.length > 1 ? 'productos' : 'producto'}</span></div>
-        <p class="cap c2">${hasSel ? 'Solo lo que te falta' : 'Todos los ingredientes'} para ${ppl} persona${ppl > 1 ? 's' : ''}, como se vende en el mercado: por unidad, atado, lata o ¼ kg (mínimo S/ ${BUY_MIN.toFixed(2)} por producto).</p>
+        <p class="cap c2">${ic('pkg', S2, 16)} Ya cuentas con agua, sal, aceite y pimienta.</p></div></section>
+      <section class="sec" aria-labelledby="s2"><div class="card"><div class="row between" style="align-items:center"><h2 class="h2" id="s2">Preparación paso a paso</h2></div>
+        <div class="prep-tools">${btn('pri', `${ic('flame', W, 20)}Modo cocina`, `data-act="go" data-to="cocinar/${r.id}"`)}<a class="btn btn-sec" href="https://www.youtube.com/results?search_query=${encodeURIComponent('receta ' + r.t + ' peruana')}" target="_blank" rel="noopener">${ic('play', G, 20)}Ver en YouTube</a></div>
+        <p class="cap c2">El <b>modo cocina</b> muestra un paso a la vez con letra grande y temporizador. Aquí también puedes tocar cada paso al terminarlo.</p>
+        <ol class="steps">${r.steps.map((t, i) => { const d = doneSteps.includes(i); return `<li><button type="button" class="step-item ${d ? 'done' : ''}" data-act="stepdone" data-id="${r.id}" data-i="${i}" aria-pressed="${d}"><span class="step-n" aria-hidden="true">${d ? ic('check', W, 18, false, 3) : i + 1}</span><span class="step-txt"><span class="body">${esc(t)}</span>${hintHtml(t)}</span><span class="sr-only">${d ? ' (hecho)' : ''}</span></button></li>`; }).join('')}</ol>
+        ${btn('txt', inMenu(r.id) ? `${ic('check', G, 18)}Está en mi menú de la semana` : `${ic('clip', G, 18)}Agregar a mi menú de la semana`, `data-act="menuadd" data-id="${r.id}" aria-pressed="${inMenu(r.id)}"`)}</div></section>
+      ${buy.length ? `<section class="sec">${fold('buy', `${ic('cart', G, 20)} Lista de compras`, `${money(buyTotal)} · ${buy.length} producto${buy.length > 1 ? 's' : ''}`, `
+        <p class="cap c2">${hasSel ? 'Solo lo que te falta' : 'Todo lo que necesitas'}, como se vende en el mercado (mínimo S/ ${BUY_MIN.toFixed(2)} por producto).</p>
         ${bProg('r:' + r.id, buy.map(it => it.id))}
-        <ul class="buy-list checkable">${buy.map(it => `<li ${bLi('r:' + r.id, it.id)}>${bBox('r:' + r.id, it)}<span class="body">${it.ing.n} <span class="cap c2 d-block">Compra ${it.buyLbl} · la receta usa ${fmtQty(it.q, it.ing.u)}${subOf(it.id)?.mine ? ` · o usa tu ${esc(subOf(it.id).mine)}` : ''}</span></span><span class="body b-semi">${money(it.pay)}</span></li>`).join('')}
+        <ul class="buy-list checkable">${buy.map(it => `<li ${bLi('r:' + r.id, it.id)}>${bBox('r:' + r.id, it)}<span class="body">${it.ing.n} <span class="cap c2 d-block">Compra ${it.buyLbl}${subOf(it.id)?.mine ? ` · o usa tu ${esc(subOf(it.id).mine)}` : ''}</span></span><span class="body b-semi">${money(it.pay)}</span></li>`).join('')}
           <li class="buy-total"><span class="body b-semi">Pagarías aprox.</span><span class="body b-bold">${money(buyTotal)}</span></li></ul>
-        <p class="cap c2">De eso, la receta usa ${money(useTotal)}; lo demás te queda para otra comida.</p>
+        <p class="cap c2">La receta usa ${money(useTotal)}; lo demás te queda para otra comida.</p>
         <div class="buy-actions"><button type="button" class="btn btn-sec" data-act="copylist" data-txt="${esc(buyTxt)}">${ic('copy', G, 20)}Copiar lista</button>
-          <a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(buyTxt)}" target="_blank" rel="noopener">${ic('share', '#fff', 20)}Enviar por WhatsApp</a></div></div></section>` : ''}
-      <section class="sec" aria-labelledby="s2"><div class="card"><h2 class="h2" id="s2">2. Preparación paso a paso</h2>
-        <p class="cap c2">Toca un paso cuando lo termines para saber por dónde vas, o usa el <button type="button" class="link" data-act="go" data-to="cocinar/${r.id}">modo cocina</button> para verlos uno por uno con letra grande y temporizador.</p>
-        <ol class="steps">${r.steps.map((t, i) => { const d = doneSteps.includes(i); return `<li><button type="button" class="step-item ${d ? 'done' : ''}" data-act="stepdone" data-id="${r.id}" data-i="${i}" aria-pressed="${d}"><span class="step-n" aria-hidden="true">${d ? ic('check', W, 18, false, 3) : i + 1}</span><span class="body step-txt">${esc(t)}</span><span class="sr-only">${d ? ' (hecho)' : ''}</span></button></li>`; }).join('')}</ol></div></section>
-      <section class="sec" aria-labelledby="s3"><div class="card"><h2 class="h2" id="s3">3. Costo referencial</h2>
-        <div class="row" style="gap:12px">${[[`Total (${ppl} ${ppl > 1 ? 'porciones' : 'porción'})`, money(c.total)], ['Por porción', money(c.per)]].map(([l, v]) => `<div class="cost-tile"><div class="cap b-semi cv">${l}</div><div class="cost">${v}</div></div>`).join('')}</div>
+          <a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(buyTxt)}" target="_blank" rel="noopener">${ic('share', '#fff', 20)}Enviar por WhatsApp</a></div>`)}</section>` : ''}
+      <section class="sec">${fold('cost', `${ic('coins', G, 20)} Costo`, `${money(c.per)} por plato`, `
+        <div class="row" style="gap:12px">${[[`Total (${ppl} ${ppl > 1 ? 'platos' : 'plato'})`, money(c.total)], ['Por plato', money(c.per)]].map(([l, v]) => `<div class="cost-tile"><div class="cap b-semi cv">${l}</div><div class="cost">${v}</div></div>`).join('')}</div>
         ${c.items.map(it => `<div class="cost-row"><div><div class="body b-semi">${it.ing.n}</div><div class="cap c2">${fmtQty(it.q, it.ing.u)} × ${money(it.ing.p)}/${it.ing.u}${isMine(it.id) ? ' · <b class="cv">tu precio</b>' : ''}</div></div><span class="body b-semi">${money(it.c)}</span></div>`).join('')}
-        <p class="cap c2">Es el costo de la cantidad que usa la receta, con precios referenciales por kilo de mercados de Arequipa (${CFG.PRECIOS_FECHA}). En el puesto pagarás algo más, porque se compra por unidad o por cuarto de kilo: lo ves en la «Lista de compras».</p>
-        ${btn('txt', `${ic('pencil', G, 18)}¿En tu mercado cuesta distinto? Cambia los precios`, 'data-act="go" data-to="precios"')}</div></section>
-      <section class="sec" aria-labelledby="s4"><div class="card"><h2 class="h2" id="s4">4. Perfil nutricional por porción</h2><p class="cap c2">Valores para <b>1 porción</b> (1 plato), sin importar para cuántas personas cocines. <button type="button" class="link" data-act="glosario">¿Qué significa cada uno?</button></p><p class="cap c2">Referencia: Tablas Peruanas de Composición de Alimentos (CENAN/INS). En el sistema final, cada receta se publica solo tras la validación de un Auditor Nutricional colegiado (simulada en este prototipo).</p>
-        <div class="wrap" style="gap:12px">${nutr.map(([l, v]) => `<div class="tile"><div class="cap b-semi c2">${l}</div><div class="v">${v}</div></div>`).join('')}
-          <div class="tile hl"><div class="row cap b-semi cv" style="gap:6px">${ic('award', GD, 18)}Hierro</div><div class="v">${r.nut.fe.toFixed(1)} mg</div></div></div>
-        <div class="seal">${ic('shield', GD)}<span>Valores nutricionales referenciales para la prueba de usabilidad. Requieren revisión de un nutricionista antes de publicar.</span></div></div></section>
+        <p class="cap c2">Precios de mercados de Arequipa (${CFG.PRECIOS_FECHA}). ${btn('txt', `${ic('pencil', G, 16)}¿En tu mercado cuesta distinto?`, 'data-act="go" data-to="precios"').replace('class="btn', 'class="btn btn-inline')}</p>`)}</section>
+      <section class="sec">${fold('nut', `${ic('award', G, 20)} Nutrición`, `${r.nut.kcal} kcal por plato`, `
+        <p class="body">Estos valores son para <b>1 plato</b> (1 porción = lo que come 1 persona). Este plato da el <b>${kcalPct} %</b> de la energía que un adulto necesita en un día.</p>
+        <div class="kcal-bar" role="img" aria-label="${kcalPct} por ciento de 2000 kilocalorías"><span style="width:${Math.min(100, kcalPct)}%"></span></div>
+        <div class="nut-grid">${nutr.map(([l, v]) => `<div class="tile"><div class="cap b-semi c2">${l}</div><div class="v">${v}</div><div class="cap c2">${NUT_HELP[l]}</div></div>`).join('')}
+          <div class="tile hl"><div class="row cap b-semi cv" style="gap:6px">${ic('award', GD, 16)}Hierro</div><div class="v">${r.nut.fe.toFixed(1)} mg</div><div class="cap c2">${NUT_HELP.Hierro}</div></div></div>
+        <p class="cap c2">g = gramos (1000 g = 1 kg). Fuente: Tablas Peruanas de Composición de Alimentos (CENAN/INS); valores referenciales que debe revisar un nutricionista. <button type="button" class="link" data-act="glosario">Más definiciones</button></p>`)}</section>
       ${rateCard(r)}`,
+    after() { $$('details.fold').forEach(d => d.addEventListener('toggle', () => { const o = SS.get('cs_open', {}) || {}; o[d.dataset.fold] = d.open; SS.set('cs_open', o); })); },
   };
 };
 
@@ -688,7 +730,7 @@ screens.cuenta = () => {
       <div class="sec"><div class="card" style="gap:16px"><div><h2 class="h2">Información y privacidad</h2><p class="cap c2">Derechos ARCO · Ley N.º 29733 de Protección de Datos Personales</p></div>
         <div class="opt-row"><div style="flex:1"><div class="body b-semi" id="opLbl">Oposición al uso de datos analíticos</div><div class="cap c2">${u.optOut ? 'Activado: no usamos tu actividad para estadísticas de uso.' : 'Actívalo y no usaremos tu actividad para estadísticas de uso.'}</div></div>
           <button type="button" class="toggle" role="switch" aria-checked="${!!u.optOut}" aria-labelledby="opLbl" data-act="optout"></button></div>
-        ${btn('sec', `${ic('download', G, 20)}Descargar mis datos (JSON)`, 'data-act="export"')}<p class="cap c2">Incluye tu correo, tus favoritos y tus preferencias de privacidad.</p></div></div>
+        ${btn('sec', `${ic('download', G, 20)}Descargar mis datos (imagen)`, 'data-act="exportimg"')}${btn('txt', `${ic('download', G, 18)}Descargar en formato técnico (JSON)`, 'data-act="export"')}<p class="cap c2">Incluye tu correo, tus favoritos, tus calificaciones y tus preferencias de privacidad.</p></div></div>
       ${helpLinks}
       <div class="sec"><div class="card danger">${btn('pel', 'Eliminar mi cuenta definitivamente', 'data-act="delete"')}<p class="cap">Derecho de cancelación (Ley N.º 29733). Se borrarán tu correo, tus favoritos, tu menú, tus calificaciones y tus preferencias.</p></div></div>
       <div class="sec">${btn('txt', `${ic('logout', G, 20)}Cerrar sesión`, 'data-act="logout"')}</div>`,
@@ -794,6 +836,28 @@ function heartStats(list, k) {
   return { n, avg: flat.length ? flat.reduce((a, b) => a + b, 0) / flat.length : 0, dims, rojo: pct(v => v <= 2), amarillo: pct(v => v === 3), verde: pct(v => v >= 4),
     perItem: items.map((_, i) => n ? list.reduce((a, r) => a + r.respuestas[i], 0) / n : 0) };
 }
+/* Consentimiento y datos del encuestador (igual que el Google Form) */
+const CONSENT = {
+  intro: 'Somos un equipo de estudiantes del curso Análisis y Diseño de Software de la Universidad Continental. Te invitamos a probar ComeSano, una aplicación de recetas, y a responder una encuesta corta (unos 10 minutos).',
+  puntos: ['Participar es voluntario. Puedes dejar la prueba en cualquier momento.', 'La encuesta es anónima. No pedimos tu nombre, DNI ni teléfono.', 'Tus respuestas y cualquier foto solo se usarán en la presentación del curso. No se publicarán en redes y se borrarán al terminar el ciclo.'],
+  foto: ['Sí, pero sin que se vea mi rostro (solo manos o pantalla)', 'Sí, aunque se vea mi rostro', 'No, prefiero que no me tomen fotos'],
+  encuestadores: ['Poul', 'Nicol', 'Kandy'], max: 15,
+};
+const radioGroup = (name, ops, legend) => `<fieldset class="consent-q" id="fs-${name}"><legend class="body b-semi">${legend}</legend>${ops.map((o, i) => `<label class="check-line"><input type="radio" name="${name}" value="${i}"><span class="body">${esc(o)}</span></label>`).join('')}<p class="err" role="alert"></p></fieldset>`;
+function consentCard() {
+  return `<div class="card consent-card" style="gap:12px"><h2 class="h2">Consentimiento</h2><p class="body">${esc(CONSENT.intro)}</p>
+    <ul class="consent-list">${CONSENT.puntos.map(t => `<li class="body">${esc(t)}</li>`).join('')}</ul>
+    ${radioGroup('acepta', ['Sí, acepto participar', 'No acepto'], '¿Aceptas participar en esta encuesta?')}
+    <div class="consent-no" hidden><p class="body b-semi">Gracias por tu tiempo. No se guardará ninguna respuesta.</p>${btn('sec', 'Volver al inicio', 'data-act="go" data-to="buscar"')}</div>
+    <div class="consent-foto">${radioGroup('foto', CONSENT.foto, '¿Nos autorizas a tomar una foto mientras usas la aplicación?')}</div></div>`;
+}
+function encuestadorCard() {
+  const prev = LS.get('cs_encuestador', null), nx = prev ? Math.min(CONSENT.max, prev.n + 1) : '';
+  return `<div class="card" style="gap:12px"><h2 class="h2">Solo para el encuestador</h2><p class="cap c2">Devuelve el celular a la persona que te aplicó la encuesta.</p>
+    <div class="field"><label for="enc">Encuestador</label><select id="enc" class="sort-sel"><option value="">Elige tu nombre</option>${CONSENT.encuestadores.map(n => `<option ${prev?.enc === n ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+    <div class="field"><label for="encn">N.º de participante de este encuestador</label><select id="encn" class="sort-sel"><option value="">Elige el número</option>${Array.from({ length: CONSENT.max }, (_, i) => `<option ${nx === i + 1 ? 'selected' : ''}>${i + 1}</option>`).join('')}</select>
+      <p class="cap c2">La foto se guarda con este código, por ejemplo Kandy_07.jpg.</p></div><p class="err" id="enc-err" role="alert"></p></div>`;
+}
 function heartScreen(k) {
   const sv = HEART_SURVEYS[k], p = SS.get('cs_participant', {});
   let q = 0, last = '';
@@ -812,12 +876,14 @@ function heartScreen(k) {
       <div class="sec" style="gap:8px;padding-top:4px"><span class="badge bd-valid">${esc(sv.who)}</span><h1 class="h1">${sv.title}</h1>
         <p class="body c2">${esc(sv.intro)} Son 15 afirmaciones agrupadas en 5 aspectos. Marca del <strong>1 (Muy en desacuerdo)</strong> al <strong>5 (Totalmente de acuerdo)</strong>; el 3 es neutral.</p></div>
       <form id="susForm" class="sec" novalidate style="gap:16px" data-kind="${k}">
+        ${k === 'usuario' ? consentCard() : ''}
         <div class="card" style="gap:16px">
           <div class="field"><label for="grp">Grupo evaluado</label><div class="field-box"><input id="grp" type="text" value="${esc(p.grupo ?? CFG.GRUPO ?? '')}" autocomplete="organization" maxlength="80" aria-describedby="grp-err"></div><p class="err" id="grp-err" role="alert"></p></div>
-          <div class="field"><label for="part">${k === 'nutricionista' ? 'Nombre o código del especialista' : 'Tu nombre o código de participante'} <span class="c2 b-med">(opcional)</span></label><div class="field-box"><input id="part" type="text" value="${esc(p.part ?? '')}" autocomplete="off" placeholder="${k === 'nutricionista' ? 'Ej.: N1' : 'Ej.: U1 o María'}"></div></div>
+          <div class="field" ${k === 'usuario' ? 'hidden' : ''}><label for="part">${k === 'nutricionista' ? 'Nombre o código del especialista' : 'Tu nombre o código de participante'} <span class="c2 b-med">(opcional)</span></label><div class="field-box"><input id="part" type="text" value="${esc(p.part ?? '')}" autocomplete="off" placeholder="${k === 'nutricionista' ? 'Ej.: N1' : 'Ej.: U1 o María'}"></div></div>
         </div>
         ${blocks}
         <div class="card"><div class="field"><label for="com">${k === 'nutricionista' ? '¿Qué cambiaría en las recetas o en la información nutricional?' : '¿Algo que mejorarías?'} <span class="c2 b-med">(opcional)</span></label><textarea id="com" rows="3" placeholder="Tus comentarios nos ayudan, sobre todo si marcaste 1, 2 o 3"></textarea></div></div>
+        ${k === 'usuario' ? encuestadorCard() : ''}
         <p class="err" id="sus-err" role="alert"></p>
         <div id="sus-progress" class="cap b-semi c2 center">0 de 15 respondidas</div>
         ${btn('pri', 'Enviar encuesta', 'type="submit"').replace('type="button" ', '')}
@@ -825,8 +891,10 @@ function heartScreen(k) {
     after() {
       const f = $('#susForm');
       $('#grp').addEventListener('input', () => { if ($('#grp').value.trim()) { $('#grp').removeAttribute('aria-invalid'); $('#grp-err').textContent = ''; } });
-      f.addEventListener('change', () => {
-        $('#sus-progress').textContent = `${$$('input:checked', f).length} de 15 respondidas`;
+      f.addEventListener('change', e => {
+        if (e.target.name === 'acepta') { const no = e.target.value === '1'; f.classList.toggle('no-consent', no); $('.consent-no').hidden = !no; }
+        if (e.target.name === 'acepta' || e.target.name === 'foto') e.target.closest('fieldset').querySelector('.err').textContent = '';
+        $('#sus-progress').textContent = `${$$('.sus-q input:checked', f).length} de 15 respondidas`;
         $$('.sus-q').forEach(x => { if (x.querySelector('input:checked')) { x.classList.remove('missing'); x.querySelector('.err').textContent = ''; } });
       });
       f.addEventListener('submit', e => { e.preventDefault(); submitHeart(k); });
@@ -835,16 +903,28 @@ function heartScreen(k) {
 }
 async function submitHeart(k) {
   const f = $('#susForm'), ans = [], N = HEART_SURVEYS[k].items.length;
-  let firstMissing = null;
+  let firstMissing = null, extra = '';
+  if (k === 'usuario') {
+    const ac = f.querySelector('input[name="acepta"]:checked'), fo = f.querySelector('input[name="foto"]:checked');
+    if (!ac || ac.value !== '0') { $('#fs-acepta .err').textContent = 'Para responder, marca si aceptas participar.'; $('#fs-acepta').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    if (!fo) { $('#fs-foto .err').textContent = 'Marca si autorizas una foto.'; $('#fs-foto').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    extra = ['sin rostro', 'con rostro', 'no'][+fo.value];
+  }
   for (let i = 1; i <= N; i++) {
     const v = f.querySelector(`input[name="p${i}"]:checked`), box = $('#q' + i);
     if (v) ans.push(+v.value); else { box.classList.add('missing'); box.querySelector('.err').textContent = 'Falta responder esta pregunta.'; firstMissing ||= box; }
   }
   if (firstMissing) { const m = N - ans.length; $('#sus-err').textContent = `Te falta${m === 1 ? '' : 'n'} ${m} pregunta${m === 1 ? '' : 's'} por responder.`; firstMissing.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
-  const grupo = $('#grp').value.trim(), part = $('#part').value.trim();
+  const grupo = $('#grp').value.trim();
+  let part = $('#part').value.trim();
   if (!grupo) { $('#grp-err').textContent = 'Escribe el nombre o código del grupo evaluado.'; $('#grp').setAttribute('aria-invalid', 'true'); $('#grp').focus(); return; }
   $('#grp').removeAttribute('aria-invalid'); $('#grp-err').textContent = '';
-  SS.set('cs_participant', { grupo, part });
+  if (k === 'usuario') {
+    const enc = $('#enc').value, n = +$('#encn').value;
+    if (!enc || !n) { $('#enc-err').textContent = 'Elige el encuestador y el número de participante.'; (enc ? $('#encn') : $('#enc')).focus(); return; }
+    LS.set('cs_encuestador', { enc, n }); part = `${enc} ${String(n).padStart(2, '0')} · foto: ${extra}`;
+  }
+  SS.set('cs_participant', { grupo, part: k === 'usuario' ? '' : part });
   const st = heartStats([{ respuestas: ans }], k);
   const resp = { tipo: k, fecha: new Date().toISOString(), grupo, participante: part, respuestas: ans, promedio: +st.avg.toFixed(2),
     dimensiones: Object.fromEntries(Object.entries(st.dims).map(([d, v]) => [d, +v.toFixed(2)])), comentario: $('#com').value.trim(), dispositivo: navigator.userAgent.slice(0, 140), id: Math.random().toString(36).slice(2, 10) };
@@ -1158,9 +1238,10 @@ const actions = {
   policy: () => dialog({ icon: 'shield', title: 'Política de Privacidad', cancel: 'Cerrar',
     body: `<div class="policy">ComeSano trata tus datos según la <strong>Ley N.º 29733</strong> de Protección de Datos Personales del Perú.<br><br><strong>Qué guardamos:</strong> tu correo, tu contraseña cifrada, tus recetas favoritas y tus preferencias de privacidad.<br><strong>Para qué:</strong> solo para que puedas guardar y ver tus recetas. No vendemos tus datos ni enviamos spam.<br><strong>Tus derechos (ARCO):</strong> puedes acceder a tus datos, descargarlos, oponerte al uso analítico y eliminar tu cuenta desde «Mi Cuenta».<br><br><em>En esta versión de prueba, todo se guarda solo en tu dispositivo.</em></div>` }),
   optout: () => { const all = users(), u = all[S.session]; u.optOut = !u.optOut; setUsers(all); render(); toast(u.optOut ? 'Listo: no usaremos tus datos para estadísticas.' : 'Preferencia actualizada.'); },
+  exportimg: () => exportImage(),
   export: () => {
     const u = me();
-    const data = { app: 'ComeSano v3.12.1', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, calificaciones: ratedList().map(x => ({ id: x.r.id, receta: x.r.t, estrellas: x.s, fecha: x.d })), menu_semana: menu().map(x => ({ id: x.id, receta: R_BY_ID[x.id]?.t, personas: x.ppl })), favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
+    const data = { app: 'ComeSano v3.13.0', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, calificaciones: ratedList().map(x => ({ id: x.r.id, receta: x.r.t, estrellas: x.s, fecha: x.d })), menu_semana: menu().map(x => ({ id: x.id, receta: R_BY_ID[x.id]?.t, personas: x.ppl })), favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
     download('comesano_mis_datos.json', JSON.stringify(data, null, 2), 'application/json');
     toast('Descargamos «comesano_mis_datos.json» con tus datos.');
   },
@@ -1191,7 +1272,7 @@ const actions = {
   resetapp: async () => {
     if (await dialog({ icon: 'info', title: '¿Reiniciar para el siguiente participante?', body: 'Se cierra la sesión y se limpian los ingredientes elegidos. Las cuentas creadas y las respuestas de la encuesta se conservan.', ok: 'Reiniciar' })) {
       LS.del('cs_session'); S.session = null; S.sel = []; S.quickFilter = null; S.sort = 'coin'; S.offlineSim = false; S.pendingFav = null; save();
-      ['cs_welcomed', 'cs_participant', 'cs_panel_ok', 'cs_cook', 'cs_steps', 'cs_menu_all'].forEach(k => SS.del(k)); LS.del('cs_prices'); LS.del('cs_last'); LS.del('cs_font'); LS.del('cs_theme'); LS.del('cs_coach2'); applyFont(); applyTheme(); SS.del('cs_pending_import'); LS.del('cs_recent'); LS.del('cs_bought'); SS.del('cs_wheel'); SS.del('cs_wheel_mode'); clearInterval(COOK.timer); COOK.end = 0; SS.del('cs_pending_menu'); SS.del('cs_pending_rate'); S.fCost = 0; S.fTime = 0; save(); applyMyPrices(); replace('bienvenida');
+      ['cs_welcomed', 'cs_participant', 'cs_panel_ok', 'cs_cook', 'cs_steps', 'cs_menu_all'].forEach(k => SS.del(k)); LS.del('cs_prices'); LS.del('cs_prices_src'); SS.del('cs_open'); LS.del('cs_last'); LS.del('cs_font'); LS.del('cs_theme'); LS.del('cs_coach2'); applyFont(); applyTheme(); SS.del('cs_pending_import'); LS.del('cs_recent'); LS.del('cs_bought'); SS.del('cs_wheel'); SS.del('cs_wheel_mode'); clearInterval(COOK.timer); COOK.end = 0; SS.del('cs_pending_menu'); SS.del('cs_pending_rate'); S.fCost = 0; S.fTime = 0; save(); applyMyPrices(); replace('bienvenida');
     }
   },
 };
@@ -1216,7 +1297,7 @@ applyMyPrices();
 screens.precios = () => {
   const used = Object.keys(USE).filter(id => INGREDIENTS[id]).sort((a, b) => USE[b] - USE[a] || INGREDIENTS[a].n.localeCompare(INGREDIENTS[b].n));
   const m = myPrices(), nMine = Object.keys(m).filter(k => m[k] > 0).length;
-  const capOf = id => `Referencia: ${money(BASE_P[id])}/${INGREDIENTS[id].u} · en ${USE[id]} receta${USE[id] > 1 ? 's' : ''}${m[id] > 0 ? ' · <b class="cv">usando tu precio</b>' : ''}`;
+  const capOf = id => `Referencia: ${money(BASE_P[id])}/${INGREDIENTS[id].u} · ${PRICE_SRC[id] ? esc(PRICE_SRC[id]) : 'mercados de Arequipa'}${m[id] > 0 ? ` · <b class="cv">usando tu precio${(LS.get('cs_prices_src', {}) || {})[id] ? ' (SISAP)' : ''}</b>` : ''}`;
   return {
     nav: 'cuenta',
     html: `${topbar('Mis precios', 'cuenta')}
@@ -1224,11 +1305,20 @@ screens.precios = () => {
         <div class="field-box search-box">${ic('search', S2, 22)}<input id="pq" type="search" autocomplete="off" placeholder="Busca un ingrediente, por ejemplo pollo" aria-label="Buscar ingrediente"></div>
         <p class="cap c2" id="pinfo">${nMine ? `Tienes ${nMine} precio${nMine > 1 ? 's' : ''} propio${nMine > 1 ? 's' : ''}.` : 'Aún usas los precios de referencia de mercados de Arequipa (' + esc(CFG.PRECIOS_FECHA) + ').'}</p>
         ${nMine ? btn('txt', `${ic('x', G, 18)}Volver a los precios de referencia`, 'data-act="resetprices"') : ''}</div>
+      <section class="sec"><div class="card sisap-card" style="gap:10px"><h2 class="h2">${ic('chart', G, 22)} Precios oficiales del MIDAGRI (SISAP)</h2>
+        <p class="body c2">El Ministerio de Desarrollo Agrario publica cada día los precios de los mercados en el Sistema de Abastecimiento y Precios (SISAP). Descarga el reporte en Excel o CSV y súbelo aquí: ComeSano reconoce los productos y actualiza tus precios.</p>
+        <div class="stack"><a class="btn btn-sec" href="${CFG.SISAP_URL}" target="_blank" rel="noopener">${ic('chart', G, 20)}Abrir SISAP-MIDAGRI</a>
+          <label class="btn btn-pri file-btn">${ic('upload', W, 20)}Subir reporte (CSV)<input type="file" id="sisapFile" accept=".csv,text/csv,.txt" hidden></label></div>
+        <fieldset class="consent-q"><legend class="cap b-semi">El reporte trae precios…</legend>
+          <label class="check-line"><input type="radio" name="ptype" value="min" checked><span class="body">De venta al público (minorista)</span></label>
+          <label class="check-line"><input type="radio" name="ptype" value="may"><span class="body">Mayoristas: sumar 35 % para acercarlos al precio del puesto</span></label></fieldset>
+        <p class="cap c2">En Excel elige «Guardar como → CSV». Solo se usan las columnas de producto y precio por kilo; los productos que no reconozca se ignoran.</p></div></section>
       <div class="sec"><ul class="price-list" id="plist">${used.map(id => { const ing = INGREDIENTS[id]; return `<li data-name="${esc(norm([ing.n, ...(ing.syn || [])].join(' ')))}">
         <div class="pl-name"><div class="body b-semi">${ing.n}</div><div class="cap c2" id="pc-${id}">${capOf(id)}</div></div>
         <label class="price-in"><span class="sr-only">Tu precio de ${esc(ing.n)} en soles por ${ing.u === 'L' ? 'litro' : 'kilo'}</span><span aria-hidden="true">S/</span><input type="text" inputmode="decimal" maxlength="7" data-pid="${id}" value="${m[id] > 0 ? m[id].toFixed(2) : ''}" placeholder="${BASE_P[id].toFixed(2)}"><span class="cap c2" aria-hidden="true">/${ing.u}</span></label></li>`; }).join('')}</ul>
         <p class="cap c2" id="pnone" hidden>No hay ingredientes con ese nombre en las recetas.</p></div>`,
     after() {
+      $('#sisapFile').addEventListener('change', e => importSisap(e.target.files[0]));
       $('#pq').addEventListener('input', e => { const k = norm(e.target.value).trim(); let n = 0; $$('#plist li').forEach(li => { const show = !k || li.dataset.name.includes(k); li.hidden = !show; if (show) n++; }); $('#pnone').hidden = n > 0; });
       $$('#plist input').forEach(inp => inp.addEventListener('change', () => {
         const id = inp.dataset.pid, raw = String(inp.value).trim().replace(',', '.'), all = myPrices(), name = INGREDIENTS[id].n, u = INGREDIENTS[id].u;
@@ -1243,6 +1333,58 @@ screens.precios = () => {
     },
   };
 };
+
+/* ---------- v3.13 · Importar precios desde un reporte SISAP-MIDAGRI (CSV) ---------- */
+function matchIngName(txt) {
+  const k = norm(txt).replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim(); if (k.length < 3) return null;
+  let best = null, bestLen = 0;
+  for (const [id, ing] of Object.entries(INGREDIENTS)) for (const name of [ing.n, ...(ing.syn || [])]) {
+    const n = norm(name).trim(); if (n.length < 3) continue;
+    const score = n.length + (name === ing.n ? 0.5 : 0) + (k === n ? 0.25 : 0); // a igual largo gana el nombre principal
+    if ((k === n || k.startsWith(n + ' ') || (' ' + k + ' ').includes(' ' + n + ' ')) && score > bestLen) { best = id; bestLen = score; }
+  }
+  return best;
+}
+function parseSisap(text) {
+  const lines = String(text).split(/\r?\n/).filter(l => l.trim()), sep = (lines[0].match(/;/g) || []).length > (lines[0].match(/,/g) || []).length ? ';' : ',';
+  const out = {};
+  for (const line of lines) {
+    const cells = line.split(sep).map(c => c.replace(/^"|"$/g, '').trim()); if (cells.length < 2) continue;
+    const texts = cells.filter(c => /[a-záéíóúñ]{3}/i.test(c)); if (!texts.length) continue;
+    const name = texts.slice(0, 2).join(' ');
+    const id = matchIngName(name) || matchIngName(texts[0]) || matchIngName(texts[0] + ' blanca'); if (!id || out[id]) continue;
+    const nums = cells.map(c => parseFloat(c.replace(/^S\/\s*/i, '').replace(',', '.'))).filter(v => v >= 0.1 && v < 500);
+    if (nums.length) out[id] = { name, price: nums.length > 2 ? nums[nums.length - 1] : nums[0] };
+  }
+  return out;
+}
+function importSisap(file) {
+  if (!file) return;
+  if (file.size > 2e6) { toast('El archivo es muy grande. Sube el reporte en CSV de menos de 2 MB.'); return; }
+  const rd = new FileReader();
+  rd.onload = () => {
+    const found = parseSisap(rd.result), ids = Object.keys(found);
+    if (!ids.length) { toast('No reconocimos productos en el archivo. Revisa que sea el reporte en CSV con nombres y precios.'); return; }
+    const may = document.querySelector('input[name="ptype"]:checked')?.value === 'may', all = myPrices(), src = LS.get('cs_prices_src', {}) || {};
+    for (const id of ids) { all[id] = Math.round(found[id].price * (may ? 1.35 : 1) * 100) / 100; src[id] = new Date().toISOString().slice(0, 10); }
+    LS.set('cs_prices', all); LS.set('cs_prices_src', src); applyMyPrices(); render();
+    toast(`Actualizamos ${ids.length} precio${ids.length > 1 ? 's' : ''} con el reporte: ${ids.slice(0, 4).map(id => INGREDIENTS[id].n).join(', ')}${ids.length > 4 ? '…' : ''}.`);
+  };
+  rd.onerror = () => toast('No se pudo leer el archivo.');
+  rd.readAsText(file, 'utf-8');
+}
+function exportImage() {
+  const u = me(), lines = [['ComeSano · Mis datos', 'h'], [`Exportado: ${new Date().toLocaleString('es-PE')}`, 'c'], ['', ''], ['Cuenta', 's'], [`Correo: ${S.session}`, ''], [`Cuenta creada: ${u.created ? new Date(u.created).toLocaleDateString('es-PE') : '-'}`, ''], [`Consentimiento Ley 29733: ${u.consent ? 'aceptado' : 'no'}`, ''], [`Uso de datos para análisis: ${u.optOut ? 'no autorizado' : 'autorizado'}`, ''], ['', ''],
+    [`Favoritos (${favs().length})`, 's'], ...favs().map(id => [`• ${R_BY_ID[id]?.t || id}`, '']), ['', ''],
+    [`Calificaciones (${ratedList().length})`, 's'], ...ratedList().map(x => [`• ${x.r.t}: ${'★'.repeat(x.s)}${'☆'.repeat(5 - x.s)}`, '']), ['', ''],
+    [`Menú de la semana (${menu().length})`, 's'], ...menu().map(x => [`• ${R_BY_ID[x.id]?.t} · ${x.ppl} persona${x.ppl > 1 ? 's' : ''}`, ''])];
+  const W2 = 1080, pad = 64, lh = { h: 64, s: 50, c: 40, '': 42 }, H = pad * 2 + lines.reduce((a, [, t]) => a + (lh[t] || 42), 0);
+  const cv = document.createElement('canvas'); cv.width = W2; cv.height = H; const g = cv.getContext('2d');
+  g.fillStyle = '#F8FAF7'; g.fillRect(0, 0, W2, H); g.fillStyle = '#1B7A43'; g.fillRect(0, 0, W2, 14);
+  let y = pad;
+  for (const [t, k] of lines) { y += lh[k] || 42; g.font = k === 'h' ? '800 46px sans-serif' : k === 's' ? '700 32px sans-serif' : k === 'c' ? '400 26px sans-serif' : '400 30px sans-serif'; g.fillStyle = k === 'h' || k === 's' ? '#145C32' : k === 'c' ? '#526056' : '#1A211C'; g.fillText(t.length > 60 ? t.slice(0, 59) + '…' : t, pad, y); }
+  cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'comesano_mis_datos.png'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Descargamos «comesano_mis_datos.png» con tus datos.'); }, 'image/png');
+}
 
 /* ---------- Búsqueda de platos por nombre (se muestran debajo de los ingredientes) ---------- */
 function dishMatches(v) {
@@ -1314,7 +1456,7 @@ screens.cocinar = (arg) => {
         <div class="row between"><span class="cap b-semi cv">${esc(r.t)} · ${ppl} persona${ppl > 1 ? 's' : ''}</span><span class="cap b-semi c2">Paso ${i + 1} de ${r.steps.length}</span></div>
         <div class="progress cook-progress" aria-hidden="true">${r.steps.map((_, k) => `<span class="${k <= i ? 'on' : ''}"></span>`).join('')}</div>
         <div id="cookTimer" class="cook-timer" role="timer" aria-live="off" hidden><span>${ic('clock', W, 22)}</span><span class="ct-time">0:00</span><span class="ct-lbl"></span><button type="button" class="iconbtn sm" aria-label="Detener temporizador" data-act="stoptimer">${ic('x', W, 18)}</button></div>
-        <p class="cook-step" aria-live="polite">${esc(t)}</p>
+        <p class="cook-step" aria-live="polite">${esc(t)}</p>${hintHtml(t).replace('step-hint', 'step-hint cook-hint')}
         ${min ? btn('sec', `${ic('clock', G, 20)}Iniciar temporizador de ${min >= 60 ? (min % 60 ? `${Math.floor(min / 60)} h ${min % 60} min` : `${min / 60} h`) : `${min} min`}`, `data-act="starttimer" data-min="${min}" data-lbl="Paso ${i + 1}"`) : ''}
         <div class="cook-nav">${btn('sec', `${ic('arrowL', G, 20)}Anterior`, `data-act="cookstep" data-d="-1" ${i === 0 ? 'disabled' : ''}`)}${i < r.steps.length - 1 ? btn('pri', `Siguiente paso${ic('chevR', W, 20)}`, 'data-act="cookstep" data-d="1"') : btn('pri', `${ic('check', W, 20)}¡Terminé!`, `data-act="cookdone" data-id="${r.id}"`)}</div>
         <details class="card cook-ings"><summary class="body b-semi">Ver ingredientes (${r.items.length})</summary><ul>${c.items.map(it => `<li><span>${it.ing.n}</span><span class="cap c2">${fmtQty(it.q * f, it.ing.u)}</span></li>`).join('')}</ul><p class="cap c2">Despensa básica: agua, sal, aceite y pimienta.</p></details>
@@ -1361,7 +1503,7 @@ screens.menu = () => {
 
 Object.assign(actions, {
   resetprices: async () => {
-    if (await dialog({ icon: 'info', title: '¿Volver a los precios de referencia?', body: 'Se borran los precios que escribiste y se usan otra vez los de mercados de Arequipa.', ok: 'Sí, volver', cancel: 'Cancelar' })) { LS.del('cs_prices'); applyMyPrices(); render(); toast('Listo: se usan los precios de referencia.'); }
+    if (await dialog({ icon: 'info', title: '¿Volver a los precios de referencia?', body: 'Se borran los precios que escribiste y se usan otra vez los de mercados de Arequipa.', ok: 'Sí, volver', cancel: 'Cancelar' })) { LS.del('cs_prices'); LS.del('cs_prices_src'); applyMyPrices(); render(); toast('Listo: se usan los precios de referencia.'); }
   },
   starttimer: el => { startTimer(Number(el.dataset.min), el.dataset.lbl, parse().arg); announce(`Temporizador de ${el.dataset.min} minutos iniciado.`); },
   stoptimer: () => { clearInterval(COOK.timer); COOK.end = 0; paintTimer(); announce('Temporizador detenido.'); },

@@ -17,6 +17,30 @@ var INTRO = "Gracias por probar ComeSano, una aplicación que sugiere recetas co
 var TAREA = "Imagina que en tu cocina tienes papa, huevo y otro ingrediente que tú elijas. Usa ComeSano para buscar recetas con esos ingredientes, abre la que más te guste, cámbiala para 4 personas y guárdala en Favoritos.";
 var COMENTARIO = "¿Qué fue lo que más te gustó, qué te confundió y qué mejorarías de ComeSano?";
 
+var CONSENTIMIENTO = [
+  "Somos un equipo de estudiantes del curso Análisis y Diseño de Software de la Universidad Continental. Te invitamos a probar ComeSano, una aplicación de recetas, y a responder una encuesta corta (unos 10 minutos).",
+  "Participar es voluntario. Puedes dejar la prueba en cualquier momento.",
+  "La encuesta es anónima. No pedimos tu nombre, DNI ni teléfono.",
+  "Tus respuestas y cualquier foto solo se usarán en la presentación del curso. No se publicarán en redes y se borrarán al terminar el ciclo."
+];
+var PREG_CONSENT = "¿Aceptas participar en esta encuesta?";
+var OPC_CONSENT = [
+  "Sí, acepto participar",
+  "No acepto"
+];
+var PREG_FOTO = "¿Nos autorizas a tomar una foto mientras usas la aplicación?";
+var OPC_FOTO = [
+  "Sí, pero sin que se vea mi rostro (solo manos o pantalla)",
+  "Sí, aunque se vea mi rostro",
+  "No, prefiero que no me tomen fotos"
+];
+var ENCUESTADORES = [
+  "Poul",
+  "Nicol",
+  "Kandy"
+];
+var MAX_PARTICIPANTES = 15;
+
 var PERFIL = [
   [
     "Rango de edad",
@@ -72,15 +96,28 @@ function crearEncuesta() {
   form.setProgressBar(true);
   form.setShowLinkToRespondAgain(false);
 
-  // 1. Datos generales
+  // 1. Consentimiento (si no acepta, el formulario termina aquí)
   form.addSectionHeaderItem()
+      .setTitle('Consentimiento')
+      .setHelpText(CONSENTIMIENTO[0] + '\n\n• ' + CONSENTIMIENTO.slice(1).join('\n• '));
+  var acepta = form.addMultipleChoiceItem();
+  acepta.setTitle(PREG_CONSENT)
+      .setChoices([
+        acepta.createChoice(OPC_CONSENT[0], FormApp.PageNavigationType.CONTINUE),
+        acepta.createChoice(OPC_CONSENT[1], FormApp.PageNavigationType.SUBMIT)
+      ])
+      .setRequired(true);
+
+  // 2. Foto y datos generales
+  form.addPageBreakItem()
       .setTitle('Datos generales')
       .setHelpText('Estas preguntas solo sirven para agrupar los resultados.');
+  form.addMultipleChoiceItem().setTitle(PREG_FOTO).setChoiceValues(OPC_FOTO).setRequired(true);
   PERFIL.forEach(function (p) {
     form.addMultipleChoiceItem().setTitle(p[0]).setChoiceValues(p[1]).setRequired(true);
   });
 
-  // 2. Preguntas HEART (escala 1 a 5)
+  // 3. Preguntas HEART (escala 1 a 5)
   form.addPageBreakItem()
       .setTitle('Tu experiencia con ComeSano')
       .setHelpText('Indica qué tan de acuerdo estás con cada afirmación.');
@@ -92,16 +129,27 @@ function crearEncuesta() {
         .setRequired(true);
   });
 
-  // 3. Comentario abierto (insights)
+  // 4. Comentario abierto (insights)
   form.addParagraphTextItem()
       .setTitle(COMENTARIO)
       .setHelpText('Escribe al menos una idea. Tus comentarios nos ayudan a mejorar la aplicación.')
       .setRequired(true);
 
-  // 4. Solo para el encuestador (al final)
+  // 5. Solo para el encuestador (al final)
   form.addPageBreakItem()
       .setTitle('Solo para el encuestador')
       .setHelpText('Gracias por tus respuestas. Devuelve el celular a la persona que te aplicó la encuesta para que complete esta última parte y envíe el formulario.\n\nTarea realizada en la app: ' + TAREA);
+  form.addListItem()
+      .setTitle('Encuestador')
+      .setChoiceValues(ENCUESTADORES)
+      .setRequired(true);
+  var numeros = [];
+  for (var n = 1; n <= MAX_PARTICIPANTES; n++) numeros.push(String(n));
+  form.addListItem()
+      .setTitle('N.º de participante de este encuestador')
+      .setHelpText('Cada encuestador cuenta desde 1. Usa el mismo código para nombrar la foto, por ejemplo Kandy_07.jpg.')
+      .setChoiceValues(numeros)
+      .setRequired(true);
   form.addMultipleChoiceItem()
       .setTitle('¿La persona completó la tarea?')
       .setChoiceValues(['Sí, sin ayuda', 'Sí, con ayuda', 'No la completó'])
