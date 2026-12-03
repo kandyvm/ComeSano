@@ -1,5 +1,5 @@
 'use strict';
-/* ComeSano v3.13.1 · Aplicación (SPA sin dependencias) */
+/* ComeSano v3.13.2 · Aplicación (SPA sin dependencias) */
 
 /* ---------- Utilidades ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -88,10 +88,15 @@ function costOf(r) {
   const total = r2(items.reduce((a, b) => a + b.c, 0));
   return { items, total, per: r2(total / r.por) };
 }
+// Variantes: elegir «papa canchán» o «aceituna negra» cuenta como tener papa o aceituna en las recetas.
+const VARIANT = { papa_canchan: 'papa', papa_huamantanga: 'papa', papa_peruanita: 'papa', aceituna_verde: 'aceituna', aceituna_negra: 'aceituna', aceituna_rellena: 'aceituna', aceituna_pasta: 'aceituna',
+  ajo_por: 'poro', limon_naranja: 'limon', aji_rocoto_pasta: 'rocoto', pasta_tomate: 'tomate', harina_quinua: 'quinua', chuño_blanco: 'chuño', atun_fresco: 'pescado', harina_arroz: 'harina_trigo', harina_yuca: 'yuca', mashua: 'oca' };
+const covers = (sel, id) => sel.includes(id) || sel.some(s => VARIANT[s] === id);
+const hasIng = id => covers(S.sel, id);
 function matchOf(r, sel = S.sel) {
   const req = r.items.map(i => i[0]);
-  const have = sel.filter(i => req.includes(i));
-  const miss = req.filter(i => !sel.includes(i));
+  const have = sel.filter(i => req.includes(i) || req.includes(VARIANT[i]));
+  const miss = req.filter(i => !covers(sel, i));
   const pct = sel.length ? Math.round((have.length / sel.length) * 100) : 0;
   return { have, miss, pct };
 }
@@ -262,6 +267,8 @@ const gate = (title, text) => `<div class="sec gate"><div class="circle" style="
   <h1 class="h1 center">${title}</h1><p class="body c2 center">${text}</p>
   <div class="stack">${btn('pri', 'Crear cuenta gratis', 'data-act="go" data-to="acceso?modo=registro"')}${btn('sec', 'Ya tengo cuenta', 'data-act="go" data-to="acceso?modo=login"')}</div></div>`;
 
+S.sel = (Array.isArray(S.sel) ? S.sel : []).filter(id => INGREDIENTS[id]).slice(0, 5); // por si quedó un ingrediente que ya no existe
+
 /* ---------- Pantallas ---------- */
 const screens = {};
 
@@ -275,7 +282,7 @@ screens.bienvenida = () => ({
         <li>${ic('heart', G, 20)}<span>Crea tu cuenta y guarda tus recetas favoritas.</span></li>
       </ul>
     </div></div>`,
-  cta: btn('pri', 'Comenzar', 'data-act="toguide"'),
+  cta: `<div class="stack">${btn('pri', 'Comenzar', 'data-act="toguide"')}${btn('txt', `Saltar e ir al buscador ${ic('chevR', G, 18)}`, 'data-act="start"')}</div>`,
 });
 
 
@@ -498,7 +505,7 @@ const STEP_HINTS = [
   [/fuego (muy )?bajo|a fuego lento/i, 'Fuego bajo', null],
   [/fuego medio/i, 'Fuego medio', null],
   [/fuego alto|fuego fuerte/i, 'Fuego alto', null],
-  [/hornea|horno a \d|horno precalentado/i, 'Horno a 180 °C', 'cuando esté dorado por encima'],
+  [/\bhornea\b|horno a \d|horno precalentado/i, 'Horno a 180 °C', 'cuando esté dorado por encima'],
   [/\bd[oó]ra(lo|la|los|las|r)?\b|\bdóra/i, 'Fuego medio-alto', 'cuando tenga color dorado por fuera'],
   [/\bfr[ií]e(lo|la|los|las)?\b|\bfre[ií]r\b/i, 'Fuego medio-alto', 'cuando esté dorado y crocante; escúrrelo en papel'],
   [/aderezo|\bsofr[ií]e|\bsofre[ií]r/i, 'Fuego medio', 'cuando la cebolla se vea transparente y huela rico'],
@@ -554,7 +561,7 @@ screens.receta = (arg) => {
   const mins = timeFor(r, ppl), [dif, difCls] = difficulty(r);
   const shareTxt = [`*${r.t}* — ComeSano`, `Para ${ppl} persona${ppl > 1 ? 's' : ''} · ${mins} min · Costo aprox.: ${money(c.total)}`, '', '*Ingredientes:*', ...c.items.map(it => `• ${it.ing.n}: ${fmtQty(it.q, it.ing.u)}${it.note ? ` (${it.note})` : ''}`), '• Despensa básica: agua, sal, aceite y pimienta', '', '*Preparación:*', ...r.steps.map((t, i) => `${i + 1}. ${t}`), '', `Ver la receta: ${location.origin}${location.pathname}#/receta/${r.id}`].join('\n');
   const prep = r.steps.some(t => /noche anterior/i.test(t)) ? ' + remojo de una noche' : r.steps.some(t => /macer/i.test(t)) ? ' + macerado previo' : '';
-  const buy = c.items.filter(it => !S.sel.includes(it.id)).map(buyItem), buyTotal = r2(buy.reduce((a, b) => a + b.pay, 0));
+  const buy = c.items.filter(it => !hasIng(it.id)).map(buyItem), buyTotal = r2(buy.reduce((a, b) => a + b.pay, 0));
   const buyTxt = [`*Lista de compras · ${r.t}* (${ppl} persona${ppl > 1 ? 's' : ''})`, ...buy.map(it => `• ${it.ing.n}: ${it.buyLbl} — ${money(it.pay)}`), `Total aprox.: ${money(buyTotal)}`, '', 'Hecho con ComeSano'].join('\n');
   const doneSteps = (SS.get('cs_steps', {}) || {})[r.id] || [];
   const kcalPct = Math.round(r.nut.kcal / 2000 * 100);
@@ -577,7 +584,7 @@ screens.receta = (arg) => {
       </div>
       <section class="sec" aria-labelledby="s1"><div class="card">
         <div class="row between"><h2 class="h2" id="s1">Ingredientes para ${ppl} persona${ppl > 1 ? 's' : ''}</h2>${hasSel ? `<span class="cap b-semi cv">Tienes ${m.have.length} de ${r.items.length}</span>` : ''}</div>
-        ${c.items.map(it => { const has = S.sel.includes(it.id), sub = has ? null : subOf(it.id); return `<div class="ing">${hasSel ? ic(has ? 'check' : 'alert', has ? G : TT) : ic('leaf', S2)}<div style="flex:1"><div class="body b-semi">${it.ing.n}</div><div class="cap c2">${fmtQty(it.q, it.ing.u)}${it.note ? ` · ${it.note}` : houseMeasure(it.id, it.q) ? ` · <b class="house">${houseMeasure(it.id, it.q)}</b>` : ''}</div>${sub ? `<div class="cap sub-line ${sub.mine ? 'mine' : ''}">${ic(sub.mine ? 'check' : 'info', sub.mine ? G : S2, 15)}${sub.mine ? `Puedes usar tu ${esc(sub.mine)} en su lugar` : `Se puede reemplazar por ${esc(sub.txt)}`}</div>` : ''}</div>${hasSel ? (has ? badge('tiene', 'Lo tienes') : badge('falta', 'Te falta')) : ''}</div>`; }).join('')}
+        ${c.items.map(it => { const has = hasIng(it.id), sub = has ? null : subOf(it.id); return `<div class="ing">${hasSel ? ic(has ? 'check' : 'alert', has ? G : TT) : ic('leaf', S2)}<div style="flex:1"><div class="body b-semi">${it.ing.n}</div><div class="cap c2">${fmtQty(it.q, it.ing.u)}${it.note ? ` · ${it.note}` : houseMeasure(it.id, it.q) ? ` · <b class="house">${houseMeasure(it.id, it.q)}</b>` : ''}</div>${sub ? `<div class="cap sub-line ${sub.mine ? 'mine' : ''}">${ic(sub.mine ? 'check' : 'info', sub.mine ? G : S2, 15)}${sub.mine ? `Puedes usar tu ${esc(sub.mine)} en su lugar` : `Se puede reemplazar por ${esc(sub.txt)}`}</div>` : ''}</div>${hasSel ? (has ? badge('tiene', 'Lo tienes') : badge('falta', 'Te falta')) : ''}</div>`; }).join('')}
         <p class="cap c2">${ic('pkg', S2, 16)} Ya cuentas con agua, sal, aceite y pimienta.</p></div></section>
       <section class="sec" aria-labelledby="s2"><div class="card"><div class="row between" style="align-items:center"><h2 class="h2" id="s2">Preparación paso a paso</h2></div>
         <div class="prep-tools">${btn('pri', `${ic('flame', W, 20)}Modo cocina`, `data-act="go" data-to="cocinar/${r.id}"`)}<a class="btn btn-sec" href="https://www.youtube.com/results?search_query=${encodeURIComponent('receta ' + r.t + ' peruana')}" target="_blank" rel="noopener">${ic('play', G, 20)}Ver en YouTube</a></div>
@@ -1239,7 +1246,7 @@ const actions = {
   exportimg: () => exportImage(),
   export: () => {
     const u = me();
-    const data = { app: 'ComeSano v3.13.1', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, calificaciones: ratedList().map(x => ({ id: x.r.id, receta: x.r.t, estrellas: x.s, fecha: x.d })), menu_semana: menu().map(x => ({ id: x.id, receta: R_BY_ID[x.id]?.t, personas: x.ppl })), favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
+    const data = { app: 'ComeSano v3.13.2', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, calificaciones: ratedList().map(x => ({ id: x.r.id, receta: x.r.t, estrellas: x.s, fecha: x.d })), menu_semana: menu().map(x => ({ id: x.id, receta: R_BY_ID[x.id]?.t, personas: x.ppl })), favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
     download('comesano_mis_datos.json', JSON.stringify(data, null, 2), 'application/json');
     toast('Descargamos «comesano_mis_datos.json» con tus datos.');
   },
@@ -1638,7 +1645,7 @@ screens['menu-compartido'] = (arg, q) => {
 };
 function menuListOf(items, excludeMine) {
   const acc = {};
-  for (const { id, ppl } of items) { const r = R_BY_ID[id]; if (!r) continue; for (const [ing, q] of r.items) { if (excludeMine && S.sel.includes(ing)) continue; acc[ing] = (acc[ing] || 0) + q * ppl / r.por; } }
+  for (const { id, ppl } of items) { const r = R_BY_ID[id]; if (!r) continue; for (const [ing, q] of r.items) { if (excludeMine && hasIng(ing)) continue; acc[ing] = (acc[ing] || 0) + q * ppl / r.por; } }
   return Object.entries(acc).map(([id, q]) => buyItem({ id, q, ing: INGREDIENTS[id], c: r2(q * INGREDIENTS[id].p) })).sort((a, b) => b.pay - a.pay);
 }
 

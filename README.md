@@ -1,4 +1,4 @@
-# ComeSano v3.13.1 · Prototipo navegable de alta fidelidad
+# ComeSano v3.13.2 · Prototipo navegable de alta fidelidad
 
 **Demo en línea:** https://comesano-arequipa.netlify.app/
 
@@ -12,6 +12,13 @@
 - Precios de mercados de Arequipa con su fuente (mercado San Camilo, 22 de noviembre de 2026, en la v3.13.0) y carga de reportes SISAP-MIDAGRI en CSV.
 - Recetas corregidas: ingredientes que faltaban en la lista (ajo, cebolla, pan, galletas, maní) y recetas tradicionales ajustadas (adobo con ají panca, ají de gallina con pan, ocopa con maní y galleta).
 - Se quitaron ingredientes repetidos.
+
+### Versión 3.13.2 (revisión completa antes de la entrega)
+- **144 recetas** (43 nuevas desde la 3.13.0): ahora **todos los ingredientes del buscador tienen al menos una receta** (antes 91 no tenían ninguna). Ejemplos: acelga con huevo, jugo de naranja y zanahoria, kiwicha y cañihua con leche, coliflor gratinada, queque de plátano, hamburguesa casera, salchipapa, seco de cordero, sardina con sarza, crema de poro, frejol negro y panamito, tofu saltado, mote con queso, granola casera, ensalada de frutas de estación.
+- **Variantes de ingredientes**: elegir papa canchán, aceituna negra, ajo poro, lima o pasta de tomate cuenta como tener papa, aceituna, poro, limón o tomate.
+- **Botón «Saltar guía» más grande** y opción **«Saltar e ir al buscador»** en la bienvenida.
+- Señales de los pasos: «polvo de hornear» ya no se confunde con usar el horno.
+- Se quitaron del buscador el bicarbonato y el caldo en cubo (ninguna receta los usa).
 
 ### Versión 3.13.1 (revisión del equipo antes del examen final)
 - **Buscador protagonista**: el cartel de arriba ahora es una sola línea y el campo de búsqueda es más grande y está a la vista, también en laptop.

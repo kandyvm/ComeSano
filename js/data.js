@@ -1,4 +1,4 @@
-/* ComeSano v3.13.1 · Catálogo de demostración para la prueba de usabilidad.
+/* ComeSano v3.13.2 · Catálogo de demostración para la prueba de usabilidad.
    Precios de demostración por kg (o litro) y valores
    nutricionales por porción: son datos de DEMOSTRACIÓN, no una cotización ni validación profesional. Antes de publicar la
    versión final, reemplácelos por los datos oficiales (SISAP-MIDAGRI y
@@ -1694,3 +1694,161 @@ const MEDIDAS = {
   sillao: [0.015, 'cucharada', 'cucharadas'], vinagre: [0.015, 'cucharada', 'cucharadas'], pasta_tomate: [0.015, 'cucharada', 'cucharadas'], aji_panca: [0.015, 'cucharada', 'cucharadas'],
   comino: [0.002, 'cucharadita', 'cucharaditas'], oregano: [0.001, 'cucharadita', 'cucharaditas'], fideos: [0.5, 'paquete', 'paquetes'], col: [0.15, 'taza picada', 'tazas picadas'],
 };
+
+/* v3.13.2 · 28 recetas más para que los ingredientes del buscador tengan al menos una receta */
+(function () {
+  const R = (id, t, min, por, desc, items, nut, steps, art, tags) => ({ id, t, min, por, desc, items, nut: { kcal: nut[0], prot: nut[1], gras: nut[2], carb: nut[3], fe: nut[4] }, steps, art, tags });
+  const nuevas = [
+    R('acelga-huevo', 'Acelga Salteada con Huevo', 15, 2, 'Acelga con cebolla y ajo, revuelta con huevo.', [['acelga', 0.4], ['huevo', 0.18], ['cebolla', 0.1], ['ajo', 0.01]], [260, 16, 15, 14, 4.6],
+      ['Lava la acelga y córtala en tiras.', 'Sofríe la cebolla y el ajo picados por 3 minutos.', 'Agrega la acelga y cocina 4 minutos, moviendo, hasta que se ablande.', 'Bate los huevos con sal, viértelos y remueve a fuego bajo 2 minutos, hasta que cuajen.'],
+      { bg: '#E3F0D8', bed: 'omelet', items: { herb: 8, onion: 3 } }, ['cena', 'desayuno', 'hierro', 'vegetariano', 'tiempo', 'economico']),
+    R('jugo-naranja-zanahoria', 'Jugo de Naranja y Zanahoria', 10, 2, 'Jugo natural para el desayuno.', [['naranja', 0.6], ['zanahoria', 0.2]], [140, 2, 0.5, 33, 0.6],
+      ['Exprime las naranjas.', 'Pela la zanahoria, córtala en trozos y licúala con el jugo de naranja y ½ taza de agua.', 'Sirve de inmediato, colado o sin colar.'],
+      { bg: '#FFE8C8', bed: 'broth', bowl: true, items: { carrot: 4 } }, ['desayuno', 'bebida', 'vegano', 'tiempo']),
+    R('kiwicha-leche', 'Kiwicha con Leche y Manzana', 20, 2, 'Desayuno andino nutritivo y calientito.', [['kiwicha', 0.08], ['leche', 0.5], ['manzana', 0.15], ['canela', 0.003], ['azucar_rubia', 0.03]], [330, 13, 8, 52, 3.4],
+      ['Hierve la kiwicha en 1 taza de agua con la canela por 10 minutos.', 'Agrega la leche y la manzana picada; cocina a fuego bajo 5 minutos, removiendo.', 'Endulza con azúcar rubia y sirve tibio.'],
+      { bg: '#F7EDD8', bed: 'porridge', bowl: true, items: { apple: 4 } }, ['desayuno', 'vegetariano', 'hierro']),
+    R('canihua-platano', 'Cañihua con Leche y Plátano', 15, 2, 'Desayuno con cañihua, plátano y miel.', [['cañihua', 0.08], ['leche', 0.5], ['platano', 0.15], ['miel', 0.02]], [340, 13, 8, 55, 5.2],
+      ['Tuesta la cañihua en una olla seca 2 minutos.', 'Agrega la leche y cocina a fuego bajo 8 minutos, removiendo.', 'Sirve con el plátano en rodajas y un hilo de miel.'],
+      { bg: '#F6E9D2', bed: 'porridge', bowl: true, items: { banana: 4 } }, ['desayuno', 'vegetariano', 'hierro', 'tiempo']),
+    R('coliflor-gratinada', 'Coliflor Gratinada con Queso', 35, 4, 'Coliflor al horno con salsa blanca y queso.', [['coliflor', 0.8], ['leche', 0.4], ['harina_trigo', 0.03], ['margarina', 0.03], ['queso_mozzarella', 0.15]], [260, 14, 15, 18, 1.1],
+      ['Sancocha la coliflor en ramitos por 6 minutos y escúrrela.', 'Derrite la margarina, agrega la harina y luego la leche poco a poco; cocina a fuego bajo 4 minutos, removiendo, hasta que espese.', 'Pon la coliflor en una fuente, cúbrela con la salsa y el queso mozzarella.', 'Hornea a 200 °C por 15 minutos, hasta dorar.'],
+      { bg: '#FFF7E3', bed: 'porridge', items: { cheese: 6, herb: 2 } }, ['cena', 'vegetariano']),
+    R('queque-platano', 'Queque de Plátano', 60, 8, 'Queque casero con plátanos maduros.', [['harina_trigo', 0.25], ['platano', 0.3], ['huevo', 0.12], ['azucar_rubia', 0.15], ['margarina', 0.1], ['polvo_hornear', 0.01], ['vainilla', 0.005]], [290, 5, 11, 44, 1.2],
+      ['Aplasta los plátanos con un tenedor.', 'Bate la margarina con el azúcar rubia; agrega los huevos, la vainilla y el plátano.', 'Incorpora la harina con el polvo de hornear y mezcla sin batir mucho.', 'Vierte en un molde engrasado y hornea a 180 °C por 40 minutos, hasta que al pinchar con un palito salga limpio.'],
+      { bg: '#FBEBD0', bed: 'porridge', items: { banana: 5 } }, ['desayuno', 'vegetariano']),
+    R('panqueques-fresa', 'Panqueques con Miel y Fresas', 25, 4, 'Panqueques esponjosos para el desayuno.', [['harina_trigo', 0.2], ['leche', 0.3], ['huevo', 0.12], ['polvo_hornear', 0.008], ['miel', 0.06], ['fresa', 0.25]], [330, 10, 7, 57, 1.8],
+      ['Mezcla la harina con el polvo de hornear y una pizca de sal.', 'Agrega la leche y los huevos batidos y mezcla hasta que no queden grumos.', 'Cocina cucharones de masa en una sartén con unas gotas de aceite, 2 minutos por lado.', 'Sirve con las fresas en trozos y la miel.'],
+      { bg: '#FDE6E3', bed: 'omelet', items: { tomato: 5 } }, ['desayuno', 'vegetariano']),
+    R('chocolate-caliente', 'Chocolate Caliente con Canela', 15, 4, 'El chocolate de taza de las mañanas frías.', [['chocolate', 0.09], ['leche', 0.8], ['canela', 0.003], ['azucar_rubia', 0.04]], [250, 9, 11, 30, 1.4],
+      ['Hierve la leche con la canela.', 'Agrega el chocolate en trozos y cocina a fuego bajo 5 minutos, removiendo, hasta que se disuelva.', 'Endulza con azúcar rubia y sirve caliente.'],
+      { bg: '#EFD9C8', bed: 'lentils', bowl: true, items: {} }, ['desayuno', 'bebida', 'vegetariano', 'tiempo']),
+    R('hamburguesa-casera', 'Hamburguesa Casera de Carne', 30, 4, 'Hamburguesa de carne molida con lechuga y tomate.', [['res', 0.5], ['pan', 0.24], ['huevo', 0.06], ['pan_molido', 0.04], ['lechuga', 0.1], ['tomate', 0.15], ['ketchup', 0.04], ['mostaza', 0.02]], [520, 32, 22, 46, 4.0],
+      ['Mezcla la carne molida con el huevo, el pan molido, sal y pimienta.', 'Forma 4 hamburguesas aplanadas.', 'Dóralas en una sartén con poco aceite, 4 minutos por lado, hasta que estén bien cocidas.', 'Sirve en el pan con lechuga, tomate en rodajas, kétchup y mostaza.'],
+      { bg: '#F7E1CF', bed: 'stew', items: { tomato: 4, herb: 3, onion: 2 } }, ['almuerzo', 'cena', 'hierro']),
+    R('yogur-frutas', 'Yogur con Frutas y Semillas', 10, 2, 'Desayuno fresco con fruta picada, avena y chía.', [['yogurt', 0.4], ['fresa', 0.15], ['uva', 0.1], ['pera', 0.15], ['avena', 0.04], ['chia', 0.02], ['miel', 0.02]], [310, 11, 7, 52, 2.0],
+      ['Lava y pica la fresa, la uva y la pera.', 'Sirve el yogurt en dos tazones.', 'Agrega la fruta, la avena y la chía, y termina con la miel.'],
+      { bg: '#FBEAF0', bed: 'porridge', bowl: true, items: { apple: 3, tomato: 3 } }, ['desayuno', 'vegetariano', 'tiempo']),
+    R('tallarines-alfredo', 'Tallarines a lo Alfredo con Jamón', 25, 4, 'Fideos en salsa de crema con jamón y queso.', [['fideos', 0.4], ['crema_leche', 0.25], ['jamon', 0.15], ['queso_parmesano', 0.05], ['mantequilla', 0.02], ['ajo', 0.01]], [620, 24, 26, 72, 2.2],
+      ['Cocina los fideos en agua con sal de 8 a 10 minutos y escúrrelos.', 'Derrite la mantequilla y dora el ajo 1 minuto; agrega el jamón en tiras.', 'Añade la crema de leche y cocina a fuego bajo 3 minutos, sin dejar hervir.', 'Mezcla con los fideos y el queso parmesano rallado.'],
+      { bg: '#FFF4DE', bed: 'noodles', items: { cheese: 5, herb: 2 } }, ['almuerzo', 'cena', 'tiempo']),
+    R('pan-jamon-queso', 'Pan con Jamón y Queso', 10, 2, 'Sándwich caliente para el desayuno o la lonchera.', [['pan', 0.16], ['jamon', 0.08], ['queso_edam', 0.06], ['mantequilla', 0.01]], [390, 20, 18, 37, 2.0],
+      ['Abre los panes y úntalos con mantequilla.', 'Rellénalos con el jamón y el queso edam.', 'Caliéntalos en una sartén tapada a fuego bajo 3 minutos por lado, hasta que el queso se derrita.'],
+      { bg: '#F8E9D0', bed: 'rice', items: { cheese: 4 } }, ['desayuno', 'tiempo']),
+    R('salchipapa', 'Salchipapa Casera', 30, 4, 'Papas doradas con hot dog, kétchup y mostaza.', [['papa', 0.8], ['hotdog', 0.3], ['ketchup', 0.05], ['mostaza', 0.03], ['lechuga', 0.08]], [560, 16, 30, 56, 2.2],
+      ['Corta las papas en bastones y dóralas en poco aceite o al horno de 15 a 20 minutos.', 'Corta el hot dog en rodajas y dóralo en una sartén 4 minutos.', 'Mezcla las papas con el hot dog y sirve con kétchup, mostaza y lechuga picada.'],
+      { bg: '#FFE9C9', bed: 'friedRice', items: { potatoSlice: 6, tomato: 2 } }, ['cena', 'tiempo']),
+    R('pan-chorizo-huevo', 'Pan con Chorizo y Huevo', 15, 2, 'Desayuno contundente de fin de semana.', [['pan', 0.16], ['chorizo', 0.1], ['huevo', 0.12], ['tomate', 0.1]], [470, 22, 26, 36, 2.8],
+      ['Dora el chorizo en rodajas en una sartén 4 minutos.', 'Agrega los huevos batidos y remueve a fuego bajo 2 minutos.', 'Sirve en el pan con rodajas de tomate.'],
+      { bg: '#FBE2D3', bed: 'omelet', items: { tomato: 4 } }, ['desayuno', 'tiempo']),
+    R('seco-cordero', 'Seco de Cordero con Frejoles', 100, 4, 'Cordero guisado en culantro, plato de fiesta del norte.', [['carne_cordero', 0.8], ['culantro', 0.2], ['cebolla', 0.2], ['aji', 0.05], ['ajo', 0.02], ['frejol', 0.25], ['arroz', 0.3]], [680, 42, 26, 66, 5.4],
+      ['Cocina los frejoles, remojados desde la noche anterior, de 60 a 90 minutos hasta que estén suaves.', 'Dora el cordero en trozos por 6 minutos y resérvalo.', 'Licúa el culantro con ½ taza de agua y prepara un aderezo con cebolla, ajo y ají amarillo.', 'Agrega el culantro licuado, el cordero y 2 tazas de agua; cocina a fuego bajo de 60 a 70 minutos, hasta que el cordero esté suave.', 'Sirve con los frejoles y arroz.'],
+      { bg: '#E6EFD8', bed: 'greenRice', side: 'rice', items: { herb: 5, onion: 2 } }, ['almuerzo', 'hierro']),
+    R('sardina-sarza', 'Sardina con Sarza y Yuca', 30, 3, 'Sardina en lata con sarza criolla y yuca sancochada.', [['sardina', 0.3], ['cebolla', 0.15], ['limon', 0.05], ['yuca', 0.4], ['culantro', 0.01]], [420, 22, 14, 52, 3.2],
+      ['Sancocha la yuca en trozos de 20 a 25 minutos, hasta que esté suave.', 'Corta la cebolla en pluma y mézclala con el jugo de limón, el culantro picado y sal.', 'Sirve la sardina con la sarza encima y la yuca al lado.'],
+      { bg: '#E9EEF2', bed: 'salad', items: { onion: 5, herb: 3, potatoSlice: 3 } }, ['almuerzo', 'economico', 'hierro', 'tiempo']),
+    R('ensalada-esparragos', 'Ensalada de Espárragos con Huevo', 20, 2, 'Espárragos peruanos con huevo duro y limón.', [['esparragos', 0.3], ['huevo', 0.12], ['limon', 0.03], ['aceite_oliva', 0.02], ['tomate', 0.1]], [240, 13, 16, 11, 2.6],
+      ['Sancocha los espárragos 5 minutos y pásalos a agua fría.', 'Sancocha los huevos 10 minutos, pélalos y córtalos en cuartos.', 'Sirve los espárragos con el huevo y el tomate; aliña con limón, aceite de oliva y sal.'],
+      { bg: '#E5F0DA', bed: 'salad', items: { herb: 6, egg: 2, tomato: 3 } }, ['cena', 'vegetariano', 'tiempo']),
+    R('berenjena-rellena', 'Berenjena Rellena con Carne', 45, 4, 'Berenjenas al horno rellenas de carne molida y queso.', [['berenjena', 0.6], ['res', 0.3], ['tomate', 0.2], ['cebolla', 0.1], ['queso_mozzarella', 0.1]], [330, 24, 18, 16, 3.0],
+      ['Corta las berenjenas a lo largo y saca la pulpa con una cuchara, dejando un borde.', 'Sofríe la cebolla, agrega la carne molida, la pulpa picada y el tomate; cocina 10 minutos.', 'Rellena las berenjenas y cúbrelas con el queso mozzarella.', 'Hornea a 180 °C por 25 minutos, hasta que estén suaves y doradas.'],
+      { bg: '#EFE3F0', bed: 'stew', items: { tomato: 4, cheese: 4 } }, ['almuerzo', 'cena', 'hierro']),
+    R('crema-poro', 'Crema de Poro y Papa', 35, 4, 'Crema suave y económica para la cena.', [['poro', 0.3], ['papa', 0.5], ['leche', 0.25], ['cebolla', 0.1], ['ajo', 0.01]], [220, 7, 5, 36, 1.2],
+      ['Sofríe el poro en rodajas, la cebolla y el ajo por 5 minutos.', 'Agrega la papa en cubos y 4 tazas de agua; cocina de 20 a 25 minutos, hasta que la papa esté suave.', 'Licúa, regresa a la olla con la leche y calienta 3 minutos sin dejar hervir.'],
+      { bg: '#F4F2DF', bed: 'broth', bowl: true, items: { herb: 4, potato: 2 } }, ['cena', 'vegetariano', 'economico']),
+    R('ensalada-rabanito', 'Ensalada de Rabanito y Pepino', 10, 2, 'Ensalada crocante y fresca.', [['rabanito', 0.15], ['pepino', 0.2], ['cebolla', 0.05], ['limon', 0.03], ['culantro', 0.01]], [60, 2, 0.4, 13, 0.8],
+      ['Corta el rabanito y el pepino en rodajas finas y la cebolla en pluma.', 'Mezcla con el jugo de limón, el culantro picado y sal.', 'Sirve de inmediato como acompañamiento.'],
+      { bg: '#FBE6EA', bed: 'salad', items: { onion: 4, herb: 4, tomato: 3 } }, ['cena', 'vegano', 'economico', 'tiempo']),
+    R('papas-paprika', 'Papas Peruanitas al Horno con Páprika', 40, 4, 'Papitas doradas con páprika y ajo.', [['papa_peruanita', 0.8], ['paprika', 0.005], ['ajo', 0.01], ['aceite_oliva', 0.03], ['perejil', 0.01]], [260, 5, 7, 44, 1.6],
+      ['Lava las papas peruanitas y córtalas por la mitad.', 'Mézclalas con el aceite de oliva, el ajo picado, la páprika y sal.', 'Hornea a 200 °C por 30 minutos, volteando a la mitad, hasta que estén doradas.', 'Termina con perejil picado.'],
+      { bg: '#FBE7CB', bed: 'friedRice', items: { potato: 6, herb: 3 } }, ['cena', 'vegano']),
+    R('ensalada-yacon', 'Ensalada de Yacón y Manzana', 10, 2, 'Ensalada dulce y crocante con raíces andinas.', [['yacon', 0.2], ['manzana', 0.15], ['limon', 0.02], ['lechuga', 0.1]], [110, 1.5, 0.4, 26, 0.7],
+      ['Pela el yacón y córtalo en bastones; báñalo con el limón para que no se oscurezca.', 'Corta la manzana y la lechuga.', 'Mezcla todo con una pizca de sal y sirve frío.'],
+      { bg: '#F1F3DD', bed: 'salad', items: { apple: 5, herb: 4 } }, ['cena', 'vegano', 'tiempo', 'economico']),
+    R('pure-arracacha', 'Puré de Arracacha con Pollo', 35, 3, 'Puré suave de arracacha con pollo a la plancha.', [['arracacha', 0.6], ['leche', 0.15], ['mantequilla', 0.02], ['pollo', 0.4]], [430, 30, 12, 50, 1.9],
+      ['Sancocha la arracacha pelada de 20 a 25 minutos.', 'Prénsala con la leche caliente, la mantequilla y sal.', 'Sazona el pollo y cocínalo en una sartén caliente, 5 minutos por lado, hasta que esté bien cocido.', 'Sirve el puré con el pollo.'],
+      { bg: '#FFF5DC', bed: 'porridge', items: { chicken: 2, herb: 2 } }, ['almuerzo', 'cena']),
+    R('frejol-negro-arroz', 'Frejol Negro con Arroz', 120, 4, 'Menestra de frejol negro con comino, servida con arroz.', [['frejol_negro', 0.3], ['cebolla', 0.15], ['ajo', 0.02], ['comino', 0.003], ['arroz', 0.4]], [460, 18, 5, 84, 4.8],
+      ['Cocina el frejol negro, remojado desde la noche anterior, de 60 a 90 minutos hasta que esté suave.', 'Prepara un aderezo con cebolla, ajo y comino.', 'Agrega el frejol con parte de su caldo y cocina de 10 a 15 minutos.', 'Cocina el arroz aparte (unos 20 minutos a fuego bajo, tapado) y sirve juntos.'],
+      { bg: '#E8E1DA', bed: 'lentils', side: 'rice', items: { onion: 3, herb: 2 } }, ['almuerzo', 'vegano', 'hierro', 'economico']),
+    R('panamito-sarza', 'Frejol Panamito con Sarza', 110, 4, 'Frejol blanco guisado con sarza criolla y arroz.', [['frejol_panamito', 0.3], ['cebolla', 0.2], ['ajo', 0.02], ['limon', 0.03], ['arroz', 0.4]], [450, 18, 4, 84, 4.4],
+      ['Cocina el frejol panamito, remojado desde la noche anterior, de 60 a 90 minutos hasta que esté suave.', 'Prepara un aderezo con la mitad de la cebolla y el ajo; agrega el frejol y cocina 10 minutos.', 'Haz una sarza con el resto de la cebolla en pluma, limón y sal.', 'Sirve con arroz y la sarza encima.'],
+      { bg: '#F3EEE2', bed: 'lentils', side: 'rice', items: { onion: 5 } }, ['almuerzo', 'vegano', 'hierro', 'economico']),
+    R('sopa-arveja-seca', 'Sopa de Arveja Partida', 60, 4, 'Sopa espesa de arvejas secas con papa y zanahoria.', [['arveja_seca', 0.25], ['papa', 0.3], ['zanahoria', 0.1], ['cebolla', 0.1], ['ajo', 0.01]], [300, 15, 4, 52, 3.6],
+      ['Prepara un aderezo con cebolla y ajo.', 'Agrega la arveja partida lavada y 6 tazas de agua; cocina 35 minutos.', 'Añade la papa y la zanahoria en cubos y cocina de 15 a 20 minutos, hasta que todo esté suave.'],
+      { bg: '#EDF2D4', bed: 'broth', bowl: true, items: { pea: 10, carrot: 4, potato: 2 } }, ['almuerzo', 'cena', 'vegano', 'economico', 'hierro']),
+    R('tofu-saltado', 'Tofu Saltado con Verduras', 25, 3, 'Saltado al estilo chifa, sin carne.', [['tofu', 0.3], ['cebolla', 0.15], ['tomate', 0.15], ['pimiento', 0.1], ['sillao', 0.03], ['arroz', 0.3]], [420, 20, 12, 58, 3.6],
+      ['Cocina el arroz (unos 20 minutos a fuego bajo, tapado).', 'Corta el tofu en cubos y dóralo en una sartén con poco aceite, 5 minutos.', 'Agrega la cebolla, el pimiento y el tomate en tiras y saltea a fuego alto 3 minutos.', 'Añade el sillao, mezcla y sirve con el arroz.'],
+      { bg: '#F4EEDC', bed: 'stew', side: 'rice', items: { onion: 3, tomato: 3, herb: 2 } }, ['almuerzo', 'vegano', 'tiempo']),
+    R('mote-queso', 'Mote con Queso', 15, 3, 'Piqueo andino de mote, queso fresco y ají.', [['mote', 0.4], ['queso', 0.15], ['aji', 0.02], ['huacatay', 0.01]], [380, 16, 10, 56, 2.4],
+      ['Calienta el mote ya cocido en agua con sal por 5 minutos y escúrrelo.', 'Licúa el ají con el huacatay, un poco de queso y agua para hacer una crema.', 'Sirve el mote con el resto del queso en cubos y la crema de ají.'],
+      { bg: '#FBF1D6', bed: 'quinoa', items: { corn: 12, cheese: 5 } }, ['cena', 'vegetariano', 'tiempo']),
+    R('gelatina-frutas', 'Gelatina con Frutas', 20, 6, 'Postre fácil con durazno y uva (se refrigera 3 horas).', [['gelatina', 0.15], ['durazno', 0.2], ['uva', 0.15]], [130, 3, 0.2, 30, 0.4],
+      ['Disuelve la gelatina en 2 tazas de agua hirviendo y agrega 2 tazas de agua fría.', 'Pica el durazno y la uva y repártelos en vasos.', 'Vierte la gelatina encima y refrigera 3 horas, hasta que cuaje.'],
+      { bg: '#FDE2E2', bed: 'porridge', bowl: true, items: { apple: 4, tomato: 3 } }, ['economico', 'vegetariano']),
+    R('jugo-maracuya', 'Refresco de Maracuyá', 10, 4, 'Bebida fresca y natural.', [['maracuya', 0.3], ['azucar_rubia', 0.08]], [90, 1, 0.3, 22, 0.6],
+      ['Saca la pulpa del maracuyá y licúala unos segundos con 4 tazas de agua.', 'Cuela para retirar las pepas.', 'Endulza con azúcar rubia y sirve frío.'],
+      { bg: '#FFF0C8', bed: 'broth', bowl: true, items: {} }, ['bebida', 'vegano', 'tiempo', 'economico']),
+    R('batido-lucuma', 'Batido de Lúcuma', 10, 2, 'Batido cremoso de lúcuma con leche.', [['lucuma', 0.2], ['leche', 0.5], ['azucar_rubia', 0.03]], [280, 10, 7, 46, 1.0],
+      ['Pela la lúcuma y retira la pepa.', 'Licúala con la leche fría y el azúcar rubia.', 'Sirve de inmediato.'],
+      { bg: '#F6E2C8', bed: 'porridge', bowl: true, items: {} }, ['desayuno', 'bebida', 'vegetariano', 'tiempo']),
+  ];
+  for (const r of nuevas) if (!RECIPES.some(x => x.id === r.id)) RECIPES.push(r);
+})();
+
+/* v3.13.2 · Últimas recetas: frutas, frutos secos y otros ingredientes del buscador */
+(function () {
+  const R = (id, t, min, por, desc, items, nut, steps, art, tags) => ({ id, t, min, por, desc, items, nut: { kcal: nut[0], prot: nut[1], gras: nut[2], carb: nut[3], fe: nut[4] }, steps, art, tags });
+  const nuevas = [
+    R('frutas-estacion', 'Ensalada de Frutas de Estación', 15, 4, 'Mandarina, granadilla, sandía, melón, kiwi y arándanos.', [['mandarina', 0.3], ['granadilla', 0.2], ['sandia', 0.4], ['melon', 0.3], ['kiwi', 0.15], ['arandano', 0.08]], [150, 2.5, 0.8, 36, 1.0],
+      ['Pela la mandarina y sepárala en gajos; saca la pulpa de la granadilla.', 'Corta la sandía, el melón y el kiwi en cubos.', 'Mezcla todas las frutas con los arándanos y sirve fría.'],
+      { bg: '#FDE7E4', bed: 'salad', items: { apple: 4, banana: 2, tomato: 4 } }, ['desayuno', 'vegano', 'tiempo']),
+    R('granola-casera', 'Granola Casera con Frutos Secos', 30, 8, 'Avena tostada con nuez, almendra, pecana, linaza, ajonjolí y miel.', [['avena', 0.3], ['nuez', 0.05], ['almendra', 0.05], ['pecana', 0.04], ['linaza', 0.03], ['ajonjoli', 0.03], ['miel', 0.1]], [240, 6, 11, 30, 1.9],
+      ['Pica la nuez, la almendra y la pecana.', 'Mezcla la avena con los frutos secos, la linaza, el ajonjolí y la miel.', 'Extiende en una bandeja y hornea a 160 °C por 20 minutos, moviendo a la mitad, hasta que esté dorada.', 'Deja enfriar y guarda en un frasco cerrado.'],
+      { bg: '#F5E6CF', bed: 'quinoa', items: { corn: 6, haba: 4 } }, ['desayuno', 'vegetariano']),
+    R('avena-maca', 'Avena con Maca y Mantequilla de Maní', 10, 2, 'Desayuno energético con maca, cocoa y plátano.', [['avena', 0.08], ['leche', 0.5], ['maca', 0.01], ['cocoa', 0.01], ['mani_mantequilla', 0.03], ['platano', 0.15]], [390, 15, 13, 54, 3.0],
+      ['Cocina la avena con la leche a fuego bajo 5 minutos, moviendo.', 'Agrega la maca y la cocoa y mezcla bien.', 'Sirve con la mantequilla de maní y el plátano en rodajas.'],
+      { bg: '#EFE0CC', bed: 'porridge', bowl: true, items: { banana: 4 } }, ['desayuno', 'vegetariano', 'tiempo']),
+    R('huevos-tocino', 'Huevos Fritos con Tocino y Pan', 10, 2, 'Desayuno clásico de fin de semana.', [['huevo', 0.12], ['tocino', 0.06], ['pan', 0.08], ['tomate', 0.1]], [420, 19, 26, 26, 2.2],
+      ['Dora el tocino en una sartén sin aceite, 3 minutos, hasta que esté crocante.', 'En la misma sartén fríe los huevos de 2 a 3 minutos.', 'Sirve con el pan y rodajas de tomate.'],
+      { bg: '#FBE5D3', bed: 'omelet', items: { egg: 2, tomato: 3 } }, ['desayuno', 'tiempo']),
+    R('pavo-plancha', 'Pavo a la Plancha con Ensalada', 20, 2, 'Filete de pavo con ensalada fresca de lechuga y tomate.', [['pavo', 0.3], ['lechuga', 0.15], ['tomate', 0.15], ['limon', 0.03], ['ajo', 0.01]], [300, 38, 10, 10, 2.0],
+      ['Sazona el pavo con ajo, sal y pimienta.', 'Cocínalo en una sartén caliente con unas gotas de aceite, 5 minutos por lado, hasta que esté bien cocido.', 'Corta la lechuga y el tomate y alíñalos con limón y sal.', 'Sirve el pavo con la ensalada.'],
+      { bg: '#EAF2E1', bed: 'salad', items: { chicken: 2, tomato: 4, herb: 4 } }, ['cena', 'tiempo']),
+    R('arroz-leche-coco', 'Arroz con Leche de Coco', 40, 6, 'Postre cremoso con leche de coco y coco rallado.', [['arroz', 0.15], ['leche_coco', 0.4], ['leche', 0.4], ['azucar', 0.12], ['coco', 0.03], ['canela', 0.003]], [300, 5, 13, 42, 1.0],
+      ['Cocina el arroz en 2 tazas de agua con la canela de 20 a 25 minutos, hasta que esté suave.', 'Agrega la leche, la leche de coco y el azúcar.', 'Cocina a fuego bajo de 10 a 15 minutos, removiendo, hasta que espese.', 'Sirve con coco rallado encima.'],
+      { bg: '#FBF5EA', bed: 'porridge', bowl: true, items: {} }, ['vegetariano']),
+    R('ensalada-palmito', 'Ensalada de Palmito y Palta', 10, 2, 'Ensalada fresca con palmito, palta y tomate.', [['palmito', 0.2], ['palta', 0.2], ['tomate', 0.15], ['limon', 0.03], ['lechuga', 0.1]], [260, 5, 19, 18, 1.6],
+      ['Corta el palmito en rodajas y la palta en cubos.', 'Corta el tomate y la lechuga.', 'Mezcla todo y alíñalo con limón y sal.'],
+      { bg: '#E6F1DA', bed: 'salad', items: { herb: 5, tomato: 4 } }, ['cena', 'vegano', 'tiempo']),
+    R('guiso-soya', 'Guiso de Soya con Papa', 35, 4, 'Guiso económico de soya con verduras, servido con arroz.', [['soya', 0.15], ['papa', 0.4], ['zanahoria', 0.1], ['alverjas', 0.1], ['cebolla', 0.1], ['tomate', 0.15], ['arroz', 0.3]], [430, 22, 5, 74, 5.0],
+      ['Remoja la soya en agua caliente por 10 minutos y escúrrela.', 'Prepara un aderezo con cebolla y tomate picados.', 'Agrega la soya, la papa y la zanahoria en cubos, las alverjas y 1 taza de agua; cocina 20 minutos.', 'Cocina el arroz aparte (unos 20 minutos a fuego bajo, tapado) y sirve juntos.'],
+      { bg: '#F3E6D5', bed: 'stew', side: 'rice', items: { potato: 3, pea: 8, carrotSlice: 4 } }, ['almuerzo', 'vegano', 'hierro', 'economico']),
+    R('cancha-queso', 'Cancha Serrana con Queso', 10, 3, 'Piqueo crocante de maíz tostado con queso fresco.', [['cancha', 0.2], ['queso', 0.15]], [330, 12, 13, 40, 1.4],
+      ['Calienta una olla con unas gotas de aceite y agrega la cancha.', 'Tápala y tuéstala a fuego medio de 5 a 7 minutos, moviendo la olla, hasta que deje de reventar; échale sal.', 'Sirve con el queso fresco en cubos.'],
+      { bg: '#FBF0D2', bed: 'quinoa', items: { corn: 14, cheese: 5 } }, ['cena', 'vegetariano', 'economico', 'tiempo']),
+    R('alcachofa-limon', 'Alcachofas con Salsa de Limón', 40, 2, 'Alcachofas sancochadas para comer hoja por hoja.', [['alcachofa', 0.6], ['limon', 0.05], ['aceite_oliva', 0.03], ['ajo', 0.01]], [190, 7, 14, 16, 2.0],
+      ['Lava las alcachofas y corta la punta de las hojas.', 'Sancocha las alcachofas en agua con sal de 30 a 35 minutos, hasta que una hoja salga fácil.', 'Mezcla el jugo de limón, el aceite de oliva, el ajo picado y sal.', 'Sirve las alcachofas con la salsa para mojar cada hoja.'],
+      { bg: '#E3EED8', bed: 'salad', items: { herb: 8 } }, ['cena', 'vegano']),
+    R('cafe-leche-pan', 'Café con Leche y Pan con Mantequilla', 10, 2, 'El desayuno de todos los días.', [['cafe', 0.02], ['leche', 0.4], ['pan', 0.16], ['mantequilla', 0.02]], [360, 13, 13, 46, 2.0],
+      ['Prepara el café pasado con 1 taza de agua caliente.', 'Calienta la leche sin dejar hervir y mézclala con el café.', 'Sirve con el pan untado con mantequilla.'],
+      { bg: '#EFE2D2', bed: 'lentils', bowl: true, items: {} }, ['desayuno', 'vegetariano', 'tiempo']),
+  ];
+  for (const r of nuevas) if (!RECIPES.some(x => x.id === r.id)) RECIPES.push(r);
+  const tofu = RECIPES.find(r => r.id === 'tofu-saltado');
+  if (tofu && !tofu.items.some(x => x[0] === 'aceite_sesamo')) { tofu.items.push(['aceite_sesamo', 0.01]); tofu.steps[3] = 'Añade el sillao y unas gotas de aceite de ajonjolí, mezcla y sirve con el arroz.'; }
+  const sanc = RECIPES.find(r => r.id === 'sancochado');
+  if (sanc && !sanc.items.some(x => x[0] === 'nabo')) { sanc.items.push(['nabo', 0.15]); sanc.steps[2] = 'Añade la papa, el camote, el nabo en trozos y la col en cuartos; cocina de 15 a 20 minutos más, hasta que todo esté suave.'; }
+})();
+
+/* v3.13.2 · Chirimoya en la ensalada de frutas, té para el desayuno y fuera del buscador lo que ninguna receta usa */
+(function () {
+  const fr = RECIPES.find(r => r.id === 'frutas-estacion');
+  if (fr && !fr.items.some(x => x[0] === 'chirimoya')) { fr.items.push(['chirimoya', 0.25]); fr.desc = 'Mandarina, granadilla, chirimoya, sandía, melón, kiwi y arándanos.'; fr.steps[0] = 'Pela la mandarina y sepárala en gajos; saca la pulpa de la granadilla y de la chirimoya, sin pepas.'; }
+  if (!RECIPES.some(r => r.id === 'te-canela-pan')) RECIPES.push({ id: 'te-canela-pan', t: 'Té con Canela y Pan con Queso', min: 10, por: 2, desc: 'Desayuno sencillo y calientito.',
+    items: [['te', 0.004], ['canela', 0.003], ['pan', 0.16], ['queso', 0.06], ['azucar_rubia', 0.02]], nut: { kcal: 300, prot: 12, gras: 8, carb: 44, fe: 2.0 },
+    steps: ['Hierve 2 tazas de agua con la canela por 3 minutos.', 'Agrega el té, deja reposar 3 minutos y endulza con azúcar rubia.', 'Sirve con el pan relleno de queso fresco.'],
+    art: { bg: '#F2E4D2', bed: 'lentils', bowl: true, items: { cheese: 3 } }, tags: ['desayuno', 'vegetariano', 'tiempo', 'economico'] });
+  delete INGREDIENTS.bicarbonato; delete INGREDIENTS.caldo_cubito;
+})();
+(function () { const q = RECIPES.find(r => r.id === 'queso-helado'); if (q) q.steps = q.steps.map(t => t.replace('la yema batida', 'la yema de huevo batida')); })();
