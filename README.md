@@ -1,4 +1,4 @@
-# ComeSano v3.13.0 · Prototipo navegable de alta fidelidad
+# ComeSano v3.13.1 · Prototipo navegable de alta fidelidad
 
 **Demo en línea:** https://comesano-arequipa.netlify.app/
 
@@ -8,10 +8,19 @@
 ## Novedades de la v3.9
 
 - 91 recetas (20 nuevas: aguadito, arroz tapado, cau cau, chairo, queso helado, picarones, humitas, chicha morada, bistec a lo pobre, entre otras).
-- Fotos reales verificadas una por una en 81 platos (en la v3.13.0 se quitó la de la ensalada de beterraga, que no correspondía) (Wikimedia Commons, con autor y licencia en «Créditos de fotos y precios»).
+- Fotos reales en 73 platos (en la v3.13.1 se quitaron las fotos cuyo archivo mostraba otro plato o una variante extranjera) (Wikimedia Commons, con autor y licencia en «Créditos de fotos y precios»).
 - Precios de mercados de Arequipa con su fuente (mercado San Camilo, 22 de noviembre de 2026, en la v3.13.0) y carga de reportes SISAP-MIDAGRI en CSV.
 - Recetas corregidas: ingredientes que faltaban en la lista (ajo, cebolla, pan, galletas, maní) y recetas tradicionales ajustadas (adobo con ají panca, ají de gallina con pan, ocopa con maní y galleta).
 - Se quitaron ingredientes repetidos.
+
+### Versión 3.13.1 (revisión del equipo antes del examen final)
+- **Buscador protagonista**: el cartel de arriba ahora es una sola línea y el campo de búsqueda es más grande y está a la vista, también en laptop.
+- **Textos desbordados**: el aviso «¡Listo para buscar!» heredaba letra espaciada y sin salto de línea de otra regla con el mismo nombre; corregido. Más espacio al final para que la barra verde no tape contenido.
+- **Compras y costo en una sola sección**: antes había «Lista de compras» y «Costo» por separado y parecían repetidos.
+- **Medidas caseras** junto a los gramos (tazas, unidades, dientes, atados, cucharadas) para quien no tiene balanza.
+- **10 recetas nuevas** (101 en total): chicharrón de cerdo, de pollo y de pescado, sancochado, seco de pollo, huevos revueltos con tomate, tallarín saltado, arroz a la cubana, pepián de choclo y caldo de gallina.
+- **Fotos revisadas**: se quitaron 8 fotos cuyo archivo de Wikimedia mostraba otro plato o una versión extranjera (cazuela chilena, ensalada rusa sin beterraga, tortilla de espinaca con pan, etc.).
+- **Mi cuenta** con menos texto legal: privacidad y descarga de datos en una sección plegable.
 
 ### Versión 3.13.0 (retroalimentación del docente y de la encuesta HEART)
 - **Precios con fuente**: papa, cebolla, zanahoria, camote, alverjas, pimiento, pollo, limón y frutas actualizados con el mercado San Camilo de Arequipa (22 nov 2026); cada precio indica su fuente en *Mis precios*.

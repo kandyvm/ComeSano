@@ -1,4 +1,4 @@
-/* ComeSano v3.13.0 · Catálogo de demostración para la prueba de usabilidad.
+/* ComeSano v3.13.1 · Catálogo de demostración para la prueba de usabilidad.
    Precios de demostración por kg (o litro) y valores
    nutricionales por porción: son datos de DEMOSTRACIÓN, no una cotización ni validación profesional. Antes de publicar la
    versión final, reemplácelos por los datos oficiales (SISAP-MIDAGRI y
@@ -1620,3 +1620,77 @@ const PRICE_SRC = {};
   const sanCamilo = { cebolla: 4, zanahoria: 5, alverjas: 8, pimiento: 10, camote: 4, papa: 4, papa_canchan: 4, pollo: 11, limon: 5, platano: 5, manzana: 6, zapallo: 5.5, beterraga: 4, mandarina: 7, papaya: 5.5, sandia: 2, melon: 2 };
   for (const [k, v] of Object.entries(sanCamilo)) if (INGREDIENTS[k]) { INGREDIENTS[k].p = v; PRICE_SRC[k] = 'Mercado San Camilo, 22 nov 2026'; }
 })();
+
+/* v3.13.1 · 10 recetas nuevas pedidas por el equipo (incluye chicharrones) */
+(function () {
+  const nuevas = [
+    { id: 'chicharron-cerdo', t: 'Chicharrón de Cerdo con Camote', min: 70, por: 4, desc: 'Trozos de cerdo dorados en su propia grasa, con camote y sarza criolla.',
+      items: [['cerdo', 0.8], ['camote', 0.6], ['cebolla', 0.2], ['limon', 0.06], ['culantro', 0.02], ['ajo', 0.02], ['comino', 0.003]],
+      nut: { kcal: 650, prot: 34, gras: 38, carb: 42, fe: 2.2 },
+      steps: ['Corta el cerdo en trozos medianos y sazónalo con ajo molido, comino y sal.', 'Ponlo en una olla con 1 taza de agua, tapa y cocina a fuego medio por 40 minutos, hasta que se seque el agua.', 'Sigue cocinando sin tapa, en la grasa que suelta el cerdo, de 10 a 15 minutos, volteando los trozos, hasta que estén dorados y crocantes.', 'Mientras tanto, sancocha el camote en rodajas de 20 a 25 minutos.', 'Para la sarza, corta la cebolla en pluma, lávala y mézclala con el jugo de limón, el culantro picado y sal.', 'Sirve el chicharrón con el camote y la sarza encima.'],
+      art: { bg: '#F6E1CC', bed: 'stew', items: { potatoSlice: 4, onion: 4, herb: 3 } }, tags: ['almuerzo'] },
+    { id: 'chicharron-pollo', t: 'Chicharrón de Pollo', min: 40, por: 4, desc: 'Trocitos de pollo crocantes, con papas sancochadas y limón.',
+      items: [['pollo', 0.8], ['harina_trigo', 0.1], ['sillao', 0.03], ['ajo', 0.02], ['limon', 0.06], ['papa', 0.6]],
+      nut: { kcal: 560, prot: 38, gras: 24, carb: 46, fe: 1.8 },
+      steps: ['Corta el pollo en trozos pequeños y macéralo con ajo, sillao, el jugo de 1 limón y sal por 15 minutos.', 'Sancocha las papas de 20 a 25 minutos.', 'Pasa los trozos de pollo por harina y sacude el exceso.', 'Fríelos en aceite caliente de 6 a 8 minutos, hasta que estén dorados y bien cocidos por dentro; escúrrelos en papel.', 'Sirve con las papas y gajos de limón.'],
+      art: { bg: '#FBE7C8', bed: 'friedRice', items: { chicken: 5, potato: 3, herb: 2 } }, tags: ['almuerzo'] },
+    { id: 'chicharron-pescado', t: 'Chicharrón de Pescado con Yuca', min: 35, por: 4, desc: 'Pescado frito y crocante con yuca sancochada y sarza.',
+      items: [['pescado', 0.6], ['harina_trigo', 0.1], ['limon', 0.08], ['ajo', 0.02], ['yuca', 0.5], ['cebolla', 0.15]],
+      nut: { kcal: 520, prot: 32, gras: 18, carb: 56, fe: 1.6 },
+      steps: ['Sancocha la yuca en trozos de 20 a 25 minutos, hasta que esté suave.', 'Corta el pescado en cubos, sazónalo con ajo, sal y el jugo de 1 limón.', 'Pásalo por harina y fríelo en aceite caliente de 3 a 4 minutos, hasta dorar; escúrrelo en papel.', 'Prepara una sarza con la cebolla en pluma, el resto del limón y sal.', 'Sirve el pescado con la yuca y la sarza.'],
+      art: { bg: '#FFF0D2', bed: 'friedRice', items: { potatoSlice: 4, onion: 4, herb: 2 } }, tags: ['almuerzo', 'tiempo'] },
+    { id: 'sancochado', t: 'Sancochado', min: 90, por: 4, desc: 'Caldo de carne con papa, camote, yuca, choclo y verduras.',
+      items: [['res', 0.6], ['papa', 0.5], ['camote', 0.3], ['yuca', 0.3], ['choclo', 0.4], ['zanahoria', 0.2], ['col', 0.3], ['apio', 0.05]],
+      nut: { kcal: 520, prot: 30, gras: 14, carb: 66, fe: 3.4 },
+      steps: ['Hierve la carne en 3 litros de agua con sal por 50 minutos; retira la espuma.', 'Agrega la yuca, el choclo en trozos, la zanahoria y el apio; cocina 15 minutos.', 'Añade la papa, el camote y la col en cuartos; cocina de 15 a 20 minutos más, hasta que todo esté suave.', 'Sirve el caldo aparte y las verduras con la carne en un plato.'],
+      art: { bg: '#FFF1CF', bed: 'broth', bowl: true, items: { potato: 4, carrot: 5, corn: 6, celery: 3 } }, tags: ['almuerzo', 'hierro'] },
+    { id: 'seco-pollo', t: 'Seco de Pollo con Arroz', min: 55, por: 4, desc: 'Pollo guisado en salsa de culantro, con alverjas y arroz.',
+      items: [['pollo', 0.8], ['culantro', 0.2], ['cebolla', 0.2], ['aji', 0.05], ['ajo', 0.02], ['alverjas', 0.15], ['zanahoria', 0.1], ['arroz', 0.4]],
+      nut: { kcal: 590, prot: 36, gras: 16, carb: 72, fe: 3.0 },
+      steps: ['Dora las presas de pollo en una olla con un poco de aceite por 5 minutos y resérvalas.', 'Licúa el culantro con ½ taza de agua.', 'En la misma olla prepara un aderezo con cebolla, ajo y ají amarillo; agrega el culantro licuado.', 'Regresa el pollo con las alverjas, la zanahoria y 1 taza de agua; tapa y cocina a fuego medio por 25 minutos.', 'Cocina el arroz aparte (unos 20 minutos a fuego bajo, tapado) y sirve juntos.'],
+      art: { bg: '#E4F0DA', bed: 'stew', side: 'rice', items: { chicken: 3, pea: 10, carrotSlice: 4 } }, tags: ['almuerzo'] },
+    { id: 'huevos-tomate', t: 'Huevos Revueltos con Tomate', min: 10, por: 2, desc: 'Desayuno rápido con tomate, cebolla y pan.',
+      items: [['huevo', 0.24], ['tomate', 0.2], ['cebolla', 0.1], ['pan', 0.12]],
+      nut: { kcal: 330, prot: 17, gras: 15, carb: 32, fe: 2.4 },
+      steps: ['Pica la cebolla y el tomate en cubos pequeños.', 'Sofríe la cebolla 2 minutos y agrega el tomate por 2 minutos más.', 'Bate los huevos con sal y pimienta, viértelos en la sartén y remueve a fuego bajo de 2 a 3 minutos, hasta que cuajen.', 'Sirve con pan.'],
+      art: { bg: '#FFF6D8', bed: 'omelet', items: { tomato: 6, onion: 3, herb: 2 } }, tags: ['desayuno', 'tiempo', 'economico', 'vegetariano'] },
+    { id: 'tallarin-saltado', t: 'Tallarín Saltado de Pollo', min: 30, por: 4, desc: 'Fideos salteados al estilo chifa con pollo y verduras.',
+      items: [['fideos', 0.4], ['pollo', 0.4], ['cebolla', 0.2], ['tomate', 0.2], ['pimiento', 0.1], ['sillao', 0.04], ['kion', 0.01], ['cebolla_china', 0.05]],
+      nut: { kcal: 610, prot: 32, gras: 14, carb: 86, fe: 2.6 },
+      steps: ['Cocina los fideos en agua con sal de 8 a 10 minutos y escúrrelos.', 'Saltea el pollo en tiras a fuego alto de 5 a 6 minutos, hasta que esté bien cocido.', 'Agrega el kion, la cebolla y el pimiento en tiras y saltea 2 minutos; añade el tomate en gajos.', 'Incorpora los fideos y el sillao, mezcla 1 minuto a fuego alto y termina con cebolla china picada.'],
+      art: { bg: '#FBE3D2', bed: 'noodles', items: { chicken: 3, onion: 3, tomato: 3, herb: 3 } }, tags: ['almuerzo', 'tiempo'] },
+    { id: 'arroz-cubana', t: 'Arroz a la Cubana', min: 30, por: 4, desc: 'Arroz blanco con huevo frito y plátano dorado.',
+      items: [['arroz', 0.4], ['huevo', 0.24], ['platano', 0.4], ['ajo', 0.01]],
+      nut: { kcal: 520, prot: 14, gras: 16, carb: 82, fe: 1.9 },
+      steps: ['Cocina el arroz con ajo, 2 tazas de agua y sal: 20 minutos a fuego bajo, con la olla tapada.', 'Corta el plátano en rodajas a lo largo y dóralo en poco aceite, 2 minutos por lado.', 'Fríe los huevos de 2 a 3 minutos.', 'Sirve el arroz con el huevo encima y el plátano al costado.'],
+      art: { bg: '#FFF4D6', bed: 'rice', items: { egg: 2, banana: 3 } }, tags: ['almuerzo', 'economico', 'vegetariano', 'tiempo'] },
+    { id: 'pepian-choclo', t: 'Pepián de Choclo con Pollo', min: 50, por: 4, desc: 'Guiso cremoso de choclo rallado con pollo y arroz.',
+      items: [['choclo', 0.6], ['pollo', 0.5], ['cebolla', 0.15], ['ajo', 0.02], ['aji', 0.05], ['culantro', 0.05], ['arroz', 0.3]],
+      nut: { kcal: 560, prot: 28, gras: 14, carb: 80, fe: 2.1 },
+      steps: ['Sancocha el pollo en 3 tazas de agua con sal por 20 minutos; guarda el caldo.', 'Ralla o licúa los granos de choclo con un poco del caldo.', 'Prepara un aderezo con cebolla, ajo y ají amarillo.', 'Agrega el choclo y 1 taza de caldo; cocina a fuego bajo de 10 a 15 minutos, removiendo, hasta que espese.', 'Añade el pollo deshilachado y el culantro picado. Sirve con arroz.'],
+      art: { bg: '#FFF2C9', bed: 'yellowSauce', side: 'rice', items: { chicken: 2, corn: 10, herb: 3 } }, tags: ['almuerzo'] },
+    { id: 'caldo-gallina', t: 'Caldo de Gallina', min: 60, por: 4, desc: 'Caldo reconfortante con fideos, papa, huevo y kion.',
+      items: [['pollo', 0.8], ['fideos', 0.2], ['papa', 0.4], ['huevo', 0.24], ['kion', 0.01], ['cebolla_china', 0.05]],
+      nut: { kcal: 440, prot: 32, gras: 14, carb: 44, fe: 2.0 },
+      steps: ['Hierve el pollo en 3 litros de agua con kion y sal por 35 minutos; retira la espuma.', 'Agrega la papa en trozos y cocina 15 minutos.', 'Añade los fideos y cocina de 8 a 10 minutos más.', 'Sancocha los huevos 10 minutos aparte, pélalos y sírvelos en el caldo con cebolla china picada.'],
+      art: { bg: '#FFF4D2', bed: 'broth', bowl: true, items: { chicken: 2, egg: 2, potato: 3, herb: 3 } }, tags: ['cena', 'almuerzo'] },
+  ];
+  for (const r of nuevas) if (!RECIPES.some(x => x.id === r.id)) RECIPES.push(r);
+})();
+
+/* v3.13.1 · Medidas caseras: para quien no tiene balanza (pedido en la encuesta).
+   [cantidad de la unidad del ingrediente que equivale a 1 medida, singular, plural] */
+const MEDIDAS = {
+  arroz: [0.2, 'taza', 'tazas'], lentejas: [0.2, 'taza', 'tazas'], frejol: [0.2, 'taza', 'tazas'], pallares: [0.18, 'taza', 'tazas'], garbanzo: [0.2, 'taza', 'tazas'],
+  quinua: [0.18, 'taza', 'tazas'], avena: [0.09, 'taza', 'tazas'], azucar: [0.2, 'taza', 'tazas'], harina_trigo: [0.13, 'taza', 'tazas'], harina_maiz: [0.13, 'taza', 'tazas'],
+  mote: [0.16, 'taza', 'tazas'], alverjas: [0.15, 'taza', 'tazas'], habas: [0.15, 'taza', 'tazas'], mani: [0.14, 'taza', 'tazas'], leche: [0.24, 'taza', 'tazas'],
+  choclo: [0.25, 'choclo', 'choclos'], papa: [0.15, 'papa mediana', 'papas medianas'], papa_canchan: [0.15, 'papa mediana', 'papas medianas'],
+  camote: [0.25, 'camote mediano', 'camotes medianos'], yuca: [0.4, 'yuca mediana', 'yucas medianas'], cebolla: [0.2, 'cebolla mediana', 'cebollas medianas'],
+  tomate: [0.15, 'tomate mediano', 'tomates medianos'], zanahoria: [0.1, 'zanahoria mediana', 'zanahorias medianas'], zapallo: [0.15, 'taza en cubos', 'tazas en cubos'],
+  ajo: [0.005, 'diente', 'dientes'], limon: [0.03, 'limón', 'limones'], aji: [0.05, 'ají', 'ajíes'], rocoto: [0.1, 'rocoto', 'rocotos'], pimiento: [0.15, 'pimiento', 'pimientos'],
+  culantro: [0.1, 'atado', 'atados'], perejil: [0.05, 'atado', 'atados'], huacatay: [0.05, 'atado', 'atados'], espinaca: [0.25, 'atado', 'atados'], cebolla_china: [0.05, 'tallo', 'tallos'],
+  pollo: [0.25, 'presa', 'presas'], queso: [0.03, 'tajada', 'tajadas'], platano: [0.15, 'plátano', 'plátanos'], manzana: [0.15, 'manzana', 'manzanas'], pan: [0.04, 'pan', 'panes'],
+  lechuga: [0.3, 'lechuga', 'lechugas'], beterraga: [0.2, 'beterraga', 'beterragas'], apio: [0.05, 'rama', 'ramas'], kion: [0.01, 'trozo pequeño', 'trozos pequeños'],
+  sillao: [0.015, 'cucharada', 'cucharadas'], vinagre: [0.015, 'cucharada', 'cucharadas'], pasta_tomate: [0.015, 'cucharada', 'cucharadas'], aji_panca: [0.015, 'cucharada', 'cucharadas'],
+  comino: [0.002, 'cucharadita', 'cucharaditas'], oregano: [0.001, 'cucharadita', 'cucharaditas'], fideos: [0.5, 'paquete', 'paquetes'], col: [0.15, 'taza picada', 'tazas picadas'],
+};

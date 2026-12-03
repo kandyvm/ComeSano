@@ -1,5 +1,5 @@
 'use strict';
-/* ComeSano v3.13.0 · Aplicación (SPA sin dependencias) */
+/* ComeSano v3.13.1 · Aplicación (SPA sin dependencias) */
 
 /* ---------- Utilidades ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -167,7 +167,6 @@ function bottomNav(active) {
    Si no carga (sin internet o archivo no disponible) se muestra la ilustración. */
 const PHOTOS = {
   'arroz-con-pollo': ['Arroz con pollo peruano.jpg', 'MiguelAlanCS', 'CC BY-SA 4.0'],
-  'sopa-de-pollo': ['Cazuela de Pollo.jpg', 'Restaurant Potokos', 'CC BY-SA 4.0'],
   'aji-de-gallina': ['Ají de gallina.jpg', 'Feralbt', 'CC BY-SA 3.0'],
   'locro-de-zapallo': ['Locro de Zapallo (Bolivia).jpg', 'Sheyla Cordova Nuñez', 'CC BY 4.0'],
   'solterito-arequipeno': ['Solterito.jpg', 'MiguelAlanCS', 'CC BY-SA 4.0'],
@@ -189,7 +188,6 @@ const PHOTOS = {
   'ensalada-tarwi': ['La comida típica Tarwi.JPG', 'Jaime Xenius', 'CC BY-SA 4.0'],
   'crema-zapallo': ['Crema de zapallo.JPG', 'Daniela Ronda', 'CC BY-SA 4.0'],
   'tortilla-espinaca': ['Spinach omelette (3278835124).jpg', 'David Pursehouse', 'CC BY 2.0'],
-  'tortilla-verduras': ['Spanish Spinach Omelette - Tivoli Cafe 2025-09-17.jpg', 'Andy Li', 'CC0'],
   'papa-rellena-casera': ['Peru PapasRellenas2.jpg', 'Håkan Svensson (Xauxa)', 'CC BY-SA 3.0'],
   'sopa-quinua': ['Sopa de Quinua.jpg', 'Trujillo Wendy', 'CC BY-SA 4.0'],
   'salteado-higado': ['Higado encebollado.jpg', 'Jorge Díaz', 'CC BY-SA 2.0'],
@@ -226,27 +224,21 @@ const PHOTOS = {
   'mazamorra-avena': ['Banana oatmeal 2.jpg', 'Shisma', 'CC BY 4.0'],
   'frejoles-arroz': ['A Plate of Rice Served with Beans Stew.jpg', 'Uthman salma', 'CC0'],
   'ensalada-garbanzos': ['Colorful healthy Chickpea Salad - 49859083608.jpg', 'FitTasteTic', 'CC BY-SA 2.0'],
-  'chancho-horno': ['Cerdo al horno (preparación).jpg', 'Horacio Cambeiro', 'CC BY-SA 3.0'],
   'pure-papa-pollo': ['Grilled chicken with mashed potatoes fresh salad.jpg', 'Shark2025', 'CC BY-SA 4.0'],
   'pollo-plancha-ensalada': ['Gilled chicken breast salad.jpg', 'Sarkar Sayantan', 'CC BY-SA 4.0'],
   'avena-quinua-manzana': ['Apple cinnamon oatmeal.jpg', 'Shisma', 'CC BY 4.0'],
   'ensalada-quinua-palta': ['Quinoa Salad (5045982815).jpg', 'Geoff Peters', 'CC BY 2.0'],
   // v3.10.0 · 16 fotos más, revisadas una por una (el plato coincide con la receta)
-  'tortilla-de-verduras': ['Vegetable Omelette with slice of bread and chutney.JPG', 'TriptaG', 'CC BY-SA 4.0'],
   'tortitas-atun': ['Fish Cakes (49849478523).jpg', 'Ross Dunn', 'CC BY-SA 2.0'],
   'avena-quinua-platano': ['Banana oatmeal.jpg', 'Shisma', 'CC BY 4.0'],
-  'panqueques-avena': ['Pancakes, Ehrenbach.jpg', 'Gerda Arendt', 'CC BY-SA 4.0'],
   'saltado-verduras': ['Stir Fry Vegetables in Pan.jpg', 'Alabama Extension', 'CC0'],
   'salteado-verduras-arroz': ['Vegetable Fried Rice.jpg', 'Gaurav Dhwaj Khadka', 'CC BY-SA 4.0'],
-  'ensalada-rusa': ['Ensalada rusa con papas y arvejas (Argentina).png', 'Horacio Cambeiro', 'CC BY-SA 3.0'],
   'ensalada-lentejas': ['Mediterranean Lentil Salad 1 (28905407141).jpg', 'Sharon Chen from Austin, United States', 'CC BY 2.0'],
-  'fideos-verduras': ['Caldero, fideos secos con verduras.jpg', 'Juan Emilio Prades Bel', 'CC BY 4.0'],
   'pure-zapallo': ['Odia-Style Mashed Pumpkin and Potato.jpg', 'Raseswari', 'CC BY-SA 4.0'],
   'yuca-huancaina': ['Yuca frita a la huancaina.jpg', 'franzconde', 'CC BY 2.0'],
   'champinones-saltados': ['Sautéed baby bella (portobello) mushrooms.jpg', 'Cheryl from River City (Richmond), VA, USA', 'CC BY-SA 2.0'],
   'quinua-desayuno': ['Quinoa Breakfast (7865498832).jpg', 'Jennifer from Vancouver, Canada', 'CC BY 2.0'],
   'garbanzos-guisados': ['Nohut yahnisi.jpg', 'E4024', 'CC BY-SA 4.0'],
-  'brocoli-huevo': ['Team Nutrition, USDA Child and Adult Care Food Program, CACFP, Recipes, Cooking, Meal Patterns, Breakfast, Eggs, Vegetables, Meat Alternates, 6 Servings, 25-50 Servings (52644862925).jpg', 'USDA', 'Dominio público'],
   'pollo-guisado': ['Guiso de alitas de pollo en salsa con hierbas aromáticas de la comarca del Montsiá.jpg', 'Juan Emilio Prades Bel', 'CC BY 4.0'],
 };
 const photoUrl = (id, w = 800) => PHOTOS[id] ? `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(PHOTOS[id][0])}?width=${w}` : '';
@@ -332,7 +324,7 @@ screens.buscar = () => {
       <section class="discover-hero">
         <div class="discover-copy">
           <span class="eyebrow"><span class="eyebrow-dot"></span> SABORES DE CASA · AREQUIPA</span>
-          <h1 class="display-title">Lo bueno empieza<br><em>con lo que tienes.</em></h1>
+          <h1 class="display-title">Lo bueno empieza <em>con lo que tienes.</em></h1>
           <p class="discover-lead">Cuéntanos qué hay en tu cocina. Nosotros te ayudamos a convertirlo en algo delicioso.</p>
           <div class="discover-points"><span>${ic('leaf', G, 17)} Aprovecha tus ingredientes</span><span>${ic('coins', G, 17)} Cuida tu presupuesto</span></div>
         </div>
@@ -535,6 +527,14 @@ function stepHint(t) {
   return fire || ready ? { fire, ready } : null;
 }
 const hintHtml = t => { const h = stepHint(t); return h ? `<span class="step-hint cap">${h.fire ? `<span>${ic('flame', TT, 14)}${h.fire}</span>` : ''}${h.ready ? `<span>${ic('check', G, 14)}Listo ${h.ready}</span>` : ''}</span>` : ''; };
+// Medida casera aproximada (tazas, unidades, dientes…) para quien no tiene balanza.
+function houseMeasure(id, q) {
+  const m = MEDIDAS[id]; if (!m) return '';
+  const n = q / m[0]; if (n < 0.2) return /culantro|perejil|huacatay|cebolla_china/.test(id) ? '≈ unas ramitas' : '';
+  const r = n < 3 ? Math.round(n * 4) / 4 : Math.round(n * 2) / 2; if (!r) return '';
+  const w = Math.floor(r), fr = { 0.25: '¼', 0.5: '½', 0.75: '¾' }[r - w] || '';
+  return `≈ ${w ? w : ''}${fr} ${r > 1 ? m[2] : m[1]}`;
+}
 const NUT_HELP = { Calorías: 'energía para el día', Proteínas: 'forman los músculos', Grasas: 'energía de reserva', Carbohidratos: 'energía rápida', Hierro: 'previene la anemia' };
 
 screens.receta = (arg) => {
@@ -554,7 +554,7 @@ screens.receta = (arg) => {
   const mins = timeFor(r, ppl), [dif, difCls] = difficulty(r);
   const shareTxt = [`*${r.t}* — ComeSano`, `Para ${ppl} persona${ppl > 1 ? 's' : ''} · ${mins} min · Costo aprox.: ${money(c.total)}`, '', '*Ingredientes:*', ...c.items.map(it => `• ${it.ing.n}: ${fmtQty(it.q, it.ing.u)}${it.note ? ` (${it.note})` : ''}`), '• Despensa básica: agua, sal, aceite y pimienta', '', '*Preparación:*', ...r.steps.map((t, i) => `${i + 1}. ${t}`), '', `Ver la receta: ${location.origin}${location.pathname}#/receta/${r.id}`].join('\n');
   const prep = r.steps.some(t => /noche anterior/i.test(t)) ? ' + remojo de una noche' : r.steps.some(t => /macer/i.test(t)) ? ' + macerado previo' : '';
-  const buy = c.items.filter(it => !S.sel.includes(it.id)).map(buyItem), buyTotal = r2(buy.reduce((a, b) => a + b.pay, 0)), useTotal = r2(buy.reduce((a, b) => a + b.c, 0));
+  const buy = c.items.filter(it => !S.sel.includes(it.id)).map(buyItem), buyTotal = r2(buy.reduce((a, b) => a + b.pay, 0));
   const buyTxt = [`*Lista de compras · ${r.t}* (${ppl} persona${ppl > 1 ? 's' : ''})`, ...buy.map(it => `• ${it.ing.n}: ${it.buyLbl} — ${money(it.pay)}`), `Total aprox.: ${money(buyTotal)}`, '', 'Hecho con ComeSano'].join('\n');
   const doneSteps = (SS.get('cs_steps', {}) || {})[r.id] || [];
   const kcalPct = Math.round(r.nut.kcal / 2000 * 100);
@@ -577,25 +577,23 @@ screens.receta = (arg) => {
       </div>
       <section class="sec" aria-labelledby="s1"><div class="card">
         <div class="row between"><h2 class="h2" id="s1">Ingredientes para ${ppl} persona${ppl > 1 ? 's' : ''}</h2>${hasSel ? `<span class="cap b-semi cv">Tienes ${m.have.length} de ${r.items.length}</span>` : ''}</div>
-        ${c.items.map(it => { const has = S.sel.includes(it.id), sub = has ? null : subOf(it.id); return `<div class="ing">${hasSel ? ic(has ? 'check' : 'alert', has ? G : TT) : ic('leaf', S2)}<div style="flex:1"><div class="body b-semi">${it.ing.n}</div><div class="cap c2">${fmtQty(it.q, it.ing.u)}${it.note ? ` · ${it.note}` : ''}</div>${sub ? `<div class="cap sub-line ${sub.mine ? 'mine' : ''}">${ic(sub.mine ? 'check' : 'info', sub.mine ? G : S2, 15)}${sub.mine ? `Puedes usar tu ${esc(sub.mine)} en su lugar` : `Se puede reemplazar por ${esc(sub.txt)}`}</div>` : ''}</div>${hasSel ? (has ? badge('tiene', 'Lo tienes') : badge('falta', 'Te falta')) : ''}</div>`; }).join('')}
+        ${c.items.map(it => { const has = S.sel.includes(it.id), sub = has ? null : subOf(it.id); return `<div class="ing">${hasSel ? ic(has ? 'check' : 'alert', has ? G : TT) : ic('leaf', S2)}<div style="flex:1"><div class="body b-semi">${it.ing.n}</div><div class="cap c2">${fmtQty(it.q, it.ing.u)}${it.note ? ` · ${it.note}` : houseMeasure(it.id, it.q) ? ` · <b class="house">${houseMeasure(it.id, it.q)}</b>` : ''}</div>${sub ? `<div class="cap sub-line ${sub.mine ? 'mine' : ''}">${ic(sub.mine ? 'check' : 'info', sub.mine ? G : S2, 15)}${sub.mine ? `Puedes usar tu ${esc(sub.mine)} en su lugar` : `Se puede reemplazar por ${esc(sub.txt)}`}</div>` : ''}</div>${hasSel ? (has ? badge('tiene', 'Lo tienes') : badge('falta', 'Te falta')) : ''}</div>`; }).join('')}
         <p class="cap c2">${ic('pkg', S2, 16)} Ya cuentas con agua, sal, aceite y pimienta.</p></div></section>
       <section class="sec" aria-labelledby="s2"><div class="card"><div class="row between" style="align-items:center"><h2 class="h2" id="s2">Preparación paso a paso</h2></div>
         <div class="prep-tools">${btn('pri', `${ic('flame', W, 20)}Modo cocina`, `data-act="go" data-to="cocinar/${r.id}"`)}<a class="btn btn-sec" href="https://www.youtube.com/results?search_query=${encodeURIComponent('receta ' + r.t + ' peruana')}" target="_blank" rel="noopener">${ic('play', G, 20)}Ver en YouTube</a></div>
         <p class="cap c2">El <b>modo cocina</b> muestra un paso a la vez con letra grande y temporizador. Aquí también puedes tocar cada paso al terminarlo.</p>
         <ol class="steps">${r.steps.map((t, i) => { const d = doneSteps.includes(i); return `<li><button type="button" class="step-item ${d ? 'done' : ''}" data-act="stepdone" data-id="${r.id}" data-i="${i}" aria-pressed="${d}"><span class="step-n" aria-hidden="true">${d ? ic('check', W, 18, false, 3) : i + 1}</span><span class="step-txt"><span class="body">${esc(t)}</span>${hintHtml(t)}</span><span class="sr-only">${d ? ' (hecho)' : ''}</span></button></li>`; }).join('')}</ol>
         ${btn('txt', inMenu(r.id) ? `${ic('check', G, 18)}Está en mi menú de la semana` : `${ic('clip', G, 18)}Agregar a mi menú de la semana`, `data-act="menuadd" data-id="${r.id}" aria-pressed="${inMenu(r.id)}"`)}</div></section>
-      ${buy.length ? `<section class="sec">${fold('buy', `${ic('cart', G, 20)} Lista de compras`, `${money(buyTotal)} · ${buy.length} producto${buy.length > 1 ? 's' : ''}`, `
-        <p class="cap c2">${hasSel ? 'Solo lo que te falta' : 'Todo lo que necesitas'}, como se vende en el mercado (mínimo S/ ${BUY_MIN.toFixed(2)} por producto).</p>
+      <section class="sec">${fold('buy', `${ic('cart', G, 20)} Compras y costo`, `${money(c.per)} por plato`, `
+        <div class="row" style="gap:12px">${(ppl > 1 ? [[`Costo de la receta (${ppl} platos)`, money(c.total)], ['Por plato', money(c.per)]] : [['Costo de 1 plato', money(c.per)]]).map(([l, v]) => `<div class="cost-tile"><div class="cap b-semi cv">${l}</div><div class="cost">${v}</div></div>`).join('')}</div>
+        ${buy.length ? `<h3 class="body b-semi">${hasSel ? 'Lo que te falta comprar' : 'Lo que tienes que comprar'}</h3>
+        <p class="cap c2">En el mercado se vende por unidad, atado o cuarto de kilo, por eso pagas un poco más de lo que usa la receta y te sobra para otra comida.</p>
         ${bProg('r:' + r.id, buy.map(it => it.id))}
         <ul class="buy-list checkable">${buy.map(it => `<li ${bLi('r:' + r.id, it.id)}>${bBox('r:' + r.id, it)}<span class="body">${it.ing.n} <span class="cap c2 d-block">Compra ${it.buyLbl}${subOf(it.id)?.mine ? ` · o usa tu ${esc(subOf(it.id).mine)}` : ''}</span></span><span class="body b-semi">${money(it.pay)}</span></li>`).join('')}
-          <li class="buy-total"><span class="body b-semi">Pagarías aprox.</span><span class="body b-bold">${money(buyTotal)}</span></li></ul>
-        <p class="cap c2">La receta usa ${money(useTotal)}; lo demás te queda para otra comida.</p>
+          <li class="buy-total"><span class="body b-semi">Pagarías en el mercado</span><span class="body b-bold">${money(buyTotal)}</span></li></ul>
         <div class="buy-actions"><button type="button" class="btn btn-sec" data-act="copylist" data-txt="${esc(buyTxt)}">${ic('copy', G, 20)}Copiar lista</button>
-          <a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(buyTxt)}" target="_blank" rel="noopener">${ic('share', '#fff', 20)}Enviar por WhatsApp</a></div>`)}</section>` : ''}
-      <section class="sec">${fold('cost', `${ic('coins', G, 20)} Costo`, `${money(c.per)} por plato`, `
-        <div class="row" style="gap:12px">${[[`Total (${ppl} ${ppl > 1 ? 'platos' : 'plato'})`, money(c.total)], ['Por plato', money(c.per)]].map(([l, v]) => `<div class="cost-tile"><div class="cap b-semi cv">${l}</div><div class="cost">${v}</div></div>`).join('')}</div>
-        ${c.items.map(it => `<div class="cost-row"><div><div class="body b-semi">${it.ing.n}</div><div class="cap c2">${fmtQty(it.q, it.ing.u)} × ${money(it.ing.p)}/${it.ing.u}${isMine(it.id) ? ' · <b class="cv">tu precio</b>' : ''}</div></div><span class="body b-semi">${money(it.c)}</span></div>`).join('')}
-        <p class="cap c2">Precios de mercados de Arequipa (${CFG.PRECIOS_FECHA}). ${btn('txt', `${ic('pencil', G, 16)}¿En tu mercado cuesta distinto?`, 'data-act="go" data-to="precios"').replace('class="btn', 'class="btn btn-inline')}</p>`)}</section>
+          <a class="btn btn-wa" href="https://wa.me/?text=${encodeURIComponent(buyTxt)}" target="_blank" rel="noopener">${ic('share', '#fff', 20)}Enviar por WhatsApp</a></div>` : `<p class="body">${ic('check', G, 18)} Tienes todos los ingredientes: no necesitas comprar nada.</p>`}
+        <p class="cap c2">Precios de mercados de Arequipa (${CFG.PRECIOS_FECHA}). <button type="button" class="link" data-act="go" data-to="precios">¿En tu mercado cuesta distinto?</button></p>`)}</section>
       <section class="sec">${fold('nut', `${ic('award', G, 20)} Nutrición`, `${r.nut.kcal} kcal por plato`, `
         <p class="body">Estos valores son para <b>1 plato</b> (1 porción = lo que come 1 persona). Este plato da el <b>${kcalPct} %</b> de la energía que un adulto necesita en un día.</p>
         <div class="kcal-bar" role="img" aria-label="${kcalPct} por ciento de 2000 kilocalorías"><span style="width:${Math.min(100, kcalPct)}%"></span></div>
@@ -727,12 +725,12 @@ screens.cuenta = () => {
       <div class="sec"><div class="card"><div class="row" style="gap:14px"><div class="avatar">${esc(S.session.slice(0, 2).toUpperCase())}</div>
         <div style="min-width:0"><div class="body b-semi ellipsis">${esc(S.session)}</div><div class="cap c2">Cuenta creada el ${u.created ? fmtDate(u.created) : '—'} · ${favs().length} favorito${favs().length === 1 ? '' : 's'}</div></div></div></div></div>
       <div class="sec"><div class="card" style="gap:12px"><h2 class="h2">Datos de acceso</h2>${btn('sec', `${ic('lock', G, 20)}Cambiar correo o contraseña${ic('chevR', S2, 18)}`, 'data-act="go" data-to="seguridad"')}</div></div>
-      <div class="sec"><div class="card" style="gap:16px"><div><h2 class="h2">Información y privacidad</h2><p class="cap c2">Derechos ARCO · Ley N.º 29733 de Protección de Datos Personales</p></div>
+      <div class="sec"><details class="card fold"><summary><span class="h2">${ic('shield', G, 20)} Privacidad y mis datos</span><span class="fold-extra cap c2">Ley 29733</span>${ic('chevR', S2, 18)}</summary><div class="fold-body">
         <div class="opt-row"><div style="flex:1"><div class="body b-semi" id="opLbl">Oposición al uso de datos analíticos</div><div class="cap c2">${u.optOut ? 'Activado: no usamos tu actividad para estadísticas de uso.' : 'Actívalo y no usaremos tu actividad para estadísticas de uso.'}</div></div>
           <button type="button" class="toggle" role="switch" aria-checked="${!!u.optOut}" aria-labelledby="opLbl" data-act="optout"></button></div>
-        ${btn('sec', `${ic('download', G, 20)}Descargar mis datos (imagen)`, 'data-act="exportimg"')}${btn('txt', `${ic('download', G, 18)}Descargar en formato técnico (JSON)`, 'data-act="export"')}<p class="cap c2">Incluye tu correo, tus favoritos, tus calificaciones y tus preferencias de privacidad.</p></div></div>
+        ${btn('sec', `${ic('download', G, 20)}Descargar mis datos (imagen)`, 'data-act="exportimg"')}${btn('txt', `${ic('download', G, 18)}Descargar en formato técnico (JSON)`, 'data-act="export"')}</div></details></div>
       ${helpLinks}
-      <div class="sec"><div class="card danger">${btn('pel', 'Eliminar mi cuenta definitivamente', 'data-act="delete"')}<p class="cap">Derecho de cancelación (Ley N.º 29733). Se borrarán tu correo, tus favoritos, tu menú, tus calificaciones y tus preferencias.</p></div></div>
+      <div class="sec"><div class="card danger">${btn('pel', 'Eliminar mi cuenta definitivamente', 'data-act="delete"')}<p class="cap">Se borran tu correo, tus favoritos, tu menú y tus calificaciones.</p></div></div>
       <div class="sec">${btn('txt', `${ic('logout', G, 20)}Cerrar sesión`, 'data-act="logout"')}</div>`,
   };
 };
@@ -1241,7 +1239,7 @@ const actions = {
   exportimg: () => exportImage(),
   export: () => {
     const u = me();
-    const data = { app: 'ComeSano v3.13.0', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, calificaciones: ratedList().map(x => ({ id: x.r.id, receta: x.r.t, estrellas: x.s, fecha: x.d })), menu_semana: menu().map(x => ({ id: x.id, receta: R_BY_ID[x.id]?.t, personas: x.ppl })), favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
+    const data = { app: 'ComeSano v3.13.1', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, calificaciones: ratedList().map(x => ({ id: x.r.id, receta: x.r.t, estrellas: x.s, fecha: x.d })), menu_semana: menu().map(x => ({ id: x.id, receta: R_BY_ID[x.id]?.t, personas: x.ppl })), favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
     download('comesano_mis_datos.json', JSON.stringify(data, null, 2), 'application/json');
     toast('Descargamos «comesano_mis_datos.json» con tus datos.');
   },
@@ -1291,7 +1289,6 @@ document.addEventListener('click', e => { const dd = $('#dd'); if (dd && !e.targ
 const BASE_P = Object.fromEntries(Object.entries(INGREDIENTS).map(([k, v]) => [k, v.p]));
 const myPrices = () => { const m = LS.get('cs_prices', {}); return m && typeof m === 'object' ? m : {}; };
 function applyMyPrices() { const m = myPrices(); for (const k of Object.keys(BASE_P)) INGREDIENTS[k].p = m[k] > 0 ? m[k] : BASE_P[k]; }
-const isMine = id => myPrices()[id] > 0;
 applyMyPrices();
 
 screens.precios = () => {

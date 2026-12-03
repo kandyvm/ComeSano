@@ -971,3 +971,22 @@ details.fold>summary:focus-visible{outline:3px solid rgba(27,122,67,.35);outline
 .sisap-card .stack{display:flex;flex-direction:column;gap:10px}
 @media (prefers-reduced-motion:reduce){details.fold>summary>svg{transition:none}}
 a.btn{text-decoration:none}
+
+/* ===== v3.13.1 · Buscador protagonista, textos que se desbordaban y medidas caseras ===== */
+/* El aviso «¡Listo para buscar!» heredaba letra espaciada y sin salto de línea de otra regla con el mismo nombre */
+.search-hint{white-space:normal;letter-spacing:normal;font-weight:500;overflow-wrap:anywhere}
+.search-hint span{min-width:0}
+/* Cartel superior bajo en todas las pantallas: el buscador queda arriba y a la vista */
+.discover-hero{min-height:0;grid-template-columns:1fr;gap:0;padding:16px clamp(20px,5vw,66px) 8px}
+.discover-art,.discover-points,.discover-lead{display:none}
+.display-title{font-size:clamp(24px,3vw,34px);line-height:1.15;letter-spacing:-1px;margin:8px 0 4px}
+.display-title em{letter-spacing:-.8px}
+.ingredient-panel{border:2px solid #CFE3D5;box-shadow:0 14px 34px rgba(27,122,67,.10)}
+.search-box{min-height:62px;border-width:2px}
+.search-box input{font-size:18px}
+/* Que la barra verde y el menú de abajo no tapen el final de la pantalla */
+#view{padding-bottom:220px}
+@media (max-width:700px){#view{padding-bottom:200px}}
+/* Medidas caseras */
+.house{color:#1B5E36;font-weight:700}
+.overflow-safe,.body,.cap{overflow-wrap:anywhere}
