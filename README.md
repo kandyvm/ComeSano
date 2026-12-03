@@ -1,4 +1,4 @@
-# ComeSano v3.13.2 · Prototipo navegable de alta fidelidad
+# ComeSano v3.13.3 · Prototipo navegable de alta fidelidad
 
 **Demo en línea:** https://comesano-arequipa.netlify.app/
 
@@ -12,6 +12,12 @@
 - Precios de mercados de Arequipa con su fuente (mercado San Camilo, 22 de noviembre de 2026, en la v3.13.0) y carga de reportes SISAP-MIDAGRI en CSV.
 - Recetas corregidas: ingredientes que faltaban en la lista (ajo, cebolla, pan, galletas, maní) y recetas tradicionales ajustadas (adobo con ají panca, ají de gallina con pan, ocopa con maní y galleta).
 - Se quitaron ingredientes repetidos.
+
+### Versión 3.13.3 (precios oficiales SISAP-MIDAGRI, sugerencia del docente)
+- **46 productos con el precio oficial del SISAP-MIDAGRI**: promedio de los mercados minoristas de Arequipa del 2 de diciembre de 2026 (reporte «Min. Prec. Prom.», elaboración MINAGRI-DGESEP-DEIA). Incluye pollo, res, cerdo, huevo, leche evaporada, arroz, fideos, azúcar, menestras, papas, tubérculos, verduras y frutas.
+- Cada precio muestra en *Mis precios* su fuente, la fecha y la variedad del reporte (por ejemplo, «Papa yungay» o «Ají escabeche»).
+- Los productos que el SISAP no publica (especias, lácteos, embutidos, pescado, etc.) conservan el precio del mercado San Camilo o el de referencia.
+- La fecha de los precios en resultados y fichas ahora dice «SISAP-MIDAGRI, 2 dic 2026».
 
 ### Versión 3.13.2 (revisión completa antes de la entrega)
 - **144 recetas** (43 nuevas desde la 3.13.0): ahora **todos los ingredientes del buscador tienen al menos una receta** (antes 91 no tenían ninguna). Ejemplos: acelga con huevo, jugo de naranja y zanahoria, kiwicha y cañihua con leche, coliflor gratinada, queque de plátano, hamburguesa casera, salchipapa, seco de cordero, sardina con sarza, crema de poro, frejol negro y panamito, tofu saltado, mote con queso, granola casera, ensalada de frutas de estación.

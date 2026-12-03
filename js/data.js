@@ -1,8 +1,8 @@
-/* ComeSano v3.13.2 · Catálogo de demostración para la prueba de usabilidad.
-   Precios de demostración por kg (o litro) y valores
-   nutricionales por porción: son datos de DEMOSTRACIÓN, no una cotización ni validación profesional. Antes de publicar la
-   versión final, reemplácelos por los datos oficiales (SISAP-MIDAGRI y
-   Tablas Peruanas de Composición de Alimentos CENAN/INS). */
+/* ComeSano v3.13.3 · Catálogo de recetas para familias de Arequipa.
+   Precios en S/ por kg (o litro): 46 productos con el precio promedio minorista oficial de SISAP-MIDAGRI
+   para Arequipa (02/12/2026); el resto, mercado San Camilo (22/11/2026) o referencia de mercado.
+   Los valores nutricionales por porción son orientativos, no una validación profesional
+   (referencia: Tablas Peruanas de Composición de Alimentos CENAN/INS). */
 
 const PANTRY = ['agua', 'sal', 'aceite', 'aceite vegetal', 'pimienta'];
 
@@ -1619,6 +1619,30 @@ const PRICE_SRC = {};
 (function () {
   const sanCamilo = { cebolla: 4, zanahoria: 5, alverjas: 8, pimiento: 10, camote: 4, papa: 4, papa_canchan: 4, pollo: 11, limon: 5, platano: 5, manzana: 6, zapallo: 5.5, beterraga: 4, mandarina: 7, papaya: 5.5, sandia: 2, melon: 2 };
   for (const [k, v] of Object.entries(sanCamilo)) if (INGREDIENTS[k]) { INGREDIENTS[k].p = v; PRICE_SRC[k] = 'Mercado San Camilo, 22 nov 2026'; }
+})();
+
+/* v3.13.3 · Precios oficiales SISAP-MIDAGRI (sugerencia del docente).
+   Fuente: SISAP-MIDAGRI, «Mercados minoristas de Arequipa: Min. Prec. Prom.», reporte del 02/12/2026
+   (elaboración MINAGRI-DGESEP-DEIA, Área de Comercio). Precio promedio minorista en S/ por kg o litro.
+   Cuando el SISAP trae varias variedades, se usa la más común en las recetas y se indica cuál. Los
+   productos que el SISAP no publica conservan el precio del mercado San Camilo o el de referencia. */
+const SISAP_FECHA = '2 dic 2026';
+const SISAP_AQP = {
+  pollo: [10.35, 'Carne de pollo eviscerado'], res: [22.00, 'Carne fresca de vacuno'], cerdo: [15.50, 'Carne de porcino'],
+  carne_cordero: [26.00, 'Carne de oveja'], huevo: [9.00, 'Huevos rosados'], leche: [10.89, 'Leche evaporada, lata 395 g a S/ 4.30'],
+  arroz: [5.20, 'Arroz superior'], fideos: [7.25, 'Fideos tallarín'], azucar: [5.40, 'Azúcar blanca a granel'], azucar_rubia: [5.40, 'Azúcar rubia a granel'],
+  lentejas: [8.25, 'Lenteja'], garbanzo: [9.25, 'Garbanzo'], frejol_canario: [11.90, 'Frijol canario'], pallares: [10.00, 'Pallar'],
+  papa: [3.90, 'Papa yungay'], papa_canchan: [5.63, 'Papa canchán'], papa_peruanita: [5.50, 'Papa peruanita'], camote: [3.65, 'Camote morado'],
+  yuca: [4.00, 'Yuca blanca'], olluco: [4.80, 'Olluco largo'], cebolla: [2.90, 'Cebolla cabeza roja'], tomate: [4.00, 'Tomate'],
+  zanahoria: [6.00, 'Zanahoria'], zapallo: [4.00, 'Zapallo crespo'], choclo: [7.50, 'Choclo tipo Cusco'], alverjas: [7.00, 'Arveja verde blanca serrana'],
+  habas: [4.00, 'Haba verde serrana'], vainita: [7.00, 'Vainita americana'], aji: [10.25, 'Ají escabeche'], rocoto: [10.50, 'Ají rocoto'],
+  ajo: [12.00, 'Ajo morado'], limon: [4.00, 'Limón sutil'], palta: [15.00, 'Palta fuerte'], platano: [5.00, 'Plátano de seda (selva)'],
+  manzana: [5.90, 'Manzana delicia'], naranja: [4.25, 'Naranja valencia'], mandarina: [6.10, 'Mandarina satsuma'], papaya: [5.50, 'Papaya'],
+  piña: [4.50, 'Piña hawaiana'], mango: [13.00, 'Mango Edward'], uva: [6.50, 'Uva red globe'], sandia: [1.90, 'Sandía'],
+  melon: [4.88, 'Melón coquito'], durazno: [10.75, 'Melocotón durazno huayco'], granadilla: [9.75, 'Granadilla (selva)'], chirimoya: [11.10, 'Chirimoya cumbe'],
+};
+(function () {
+  for (const [k, [v, prod]] of Object.entries(SISAP_AQP)) if (INGREDIENTS[k]) { INGREDIENTS[k].p = v; PRICE_SRC[k] = `SISAP-MIDAGRI · minorista Arequipa · ${SISAP_FECHA} (${prod})`; }
 })();
 
 /* v3.13.1 · 10 recetas nuevas pedidas por el equipo (incluye chicharrones) */

@@ -1,8 +1,9 @@
-COMESANO v3.13.2 - PROTOTIPO NAVEGABLE DE ALTA FIDELIDAD
+COMESANO v3.13.3 - PROTOTIPO NAVEGABLE DE ALTA FIDELIDAD
 
 Contenido: 144 recetas peruanas, arequipeñas y caseras, fotos reales de 73 platos
-(Wikimedia Commons; el resto muestra una ilustración marcada), precios de mercados
-de Arequipa con su fuente (noviembre de 2026) e importación de reportes SISAP-MIDAGRI,
+(Wikimedia Commons; el resto muestra una ilustración marcada), precios oficiales
+SISAP-MIDAGRI (promedio minorista de Arequipa, 2 dic 2026) en 46 productos e importación
+de reportes SISAP-MIDAGRI más recientes,
 guía rápida de 3 pasos, manual de uso en
 Mi cuenta, favoritos sin conexión y encuestas HEART y SUS.
 

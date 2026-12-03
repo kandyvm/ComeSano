@@ -1,5 +1,5 @@
 'use strict';
-/* ComeSano v3.13.2 · Aplicación (SPA sin dependencias) */
+/* ComeSano v3.13.3 · Aplicación (SPA sin dependencias) */
 
 /* ---------- Utilidades ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -317,7 +317,7 @@ screens.manual = () => ({ nav:'cuenta', html:`<div class="sec page-title"><span 
   </div>` });
 
 screens.creditos = () => ({ nav:'cuenta', html:`${topbar('Créditos de fotos y precios', 'manual')}
-  <div class="sec"><div class="card" style="gap:10px"><p class="body c2">Las fotos reales provienen de <strong>Wikimedia Commons</strong> y se usan bajo licencias libres, citando a su autor. Las recetas sin foto verificada muestran una ilustración propia de ComeSano, marcada como «Ilustración». Toca un plato para ver el archivo original y su licencia.</p><p class="body c2"><strong>Precios:</strong> mercado San Camilo de Arequipa (diario El Búho, 22 de noviembre de 2026) para papa, cebolla, zanahoria, camote, alverjas, pimiento, pollo, limón y frutas; y referencias de mercados de Arequipa (${CFG.PRECIOS_FECHA}): Mi Mercado y Nueva Esperanza de la plataforma Andrés Avelino Cáceres y Feria Altiplano, según reportes de Diario Correo (14 y 28 de noviembre), Diario El Pueblo (21 y 29 de noviembre) y Revelación (15 de noviembre). Leche evaporada, leche condensada y otros envasados: precios de Plaza Vea. Pueden variar según el mercado y el puesto.</p></div></div>
+  <div class="sec"><div class="card" style="gap:10px"><p class="body c2">Las fotos reales provienen de <strong>Wikimedia Commons</strong> y se usan bajo licencias libres, citando a su autor. Las recetas sin foto verificada muestran una ilustración propia de ComeSano, marcada como «Ilustración». Toca un plato para ver el archivo original y su licencia.</p><p class="body c2"><strong>Precios:</strong> ${Object.keys(SISAP_AQP).filter(k => INGREDIENTS[k]).length} productos con el precio promedio oficial del <a href="${CFG.SISAP_URL}" target="_blank" rel="noopener">SISAP-MIDAGRI</a> en los mercados minoristas de Arequipa (${esc(SISAP_FECHA)}; elaboración MINAGRI-DGESEP-DEIA). Los productos que el SISAP no publica usan el mercado San Camilo de Arequipa (diario El Búho, 22 de noviembre de 2026) o referencias de noviembre de 2026: Mi Mercado y Nueva Esperanza de la plataforma Andrés Avelino Cáceres y Feria Altiplano, según Diario Correo (14 y 28 de noviembre), Diario El Pueblo (21 y 29 de noviembre) y Revelación (15 de noviembre); leche condensada y otros envasados, Plaza Vea. Pueden variar según el mercado y el puesto. En «Mis precios» cada ingrediente indica su fuente, y puedes poner el precio de tu mercado o subir un reporte SISAP más reciente.</p></div></div>
   <div class="sec credits">${Object.entries(PHOTOS).map(([id, [f, a, l]]) => { const r = RECIPES.find(x => x.id === id); return r ? `<a class="card credit" href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g, '_'))}" target="_blank" rel="noopener"><div class="fthumb" style="background:${r.art.bg};position:relative">${foodArt(r, { noSteam: true })}${photo(r, 200)}</div><div><strong>${esc(r.t)}</strong><p class="cap c2">Foto: ${esc(a)} · ${esc(l || 'Licencia libre, ver archivo')}</p><p class="cap c2">${esc(f)}</p></div></a>` : ''; }).join('')}</div>` });
 
 screens.buscar = () => {
@@ -1246,7 +1246,7 @@ const actions = {
   exportimg: () => exportImage(),
   export: () => {
     const u = me();
-    const data = { app: 'ComeSano v3.13.2', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, calificaciones: ratedList().map(x => ({ id: x.r.id, receta: x.r.t, estrellas: x.s, fecha: x.d })), menu_semana: menu().map(x => ({ id: x.id, receta: R_BY_ID[x.id]?.t, personas: x.ppl })), favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
+    const data = { app: 'ComeSano v3.13.3', exportado: new Date().toISOString(), correo: S.session, cuenta_creada: u.created, consentimiento_ley_29733: u.consent, oposicion_datos_analiticos: !!u.optOut, calificaciones: ratedList().map(x => ({ id: x.r.id, receta: x.r.t, estrellas: x.s, fecha: x.d })), menu_semana: menu().map(x => ({ id: x.id, receta: R_BY_ID[x.id]?.t, personas: x.ppl })), favoritos: favs().map(id => ({ id, receta: R_BY_ID[id]?.t })) };
     download('comesano_mis_datos.json', JSON.stringify(data, null, 2), 'application/json');
     toast('Descargamos «comesano_mis_datos.json» con tus datos.');
   },
@@ -1310,7 +1310,7 @@ screens.precios = () => {
         <p class="cap c2" id="pinfo">${nMine ? `Tienes ${nMine} precio${nMine > 1 ? 's' : ''} propio${nMine > 1 ? 's' : ''}.` : 'Aún usas los precios de referencia de mercados de Arequipa (' + esc(CFG.PRECIOS_FECHA) + ').'}</p>
         ${nMine ? btn('txt', `${ic('x', G, 18)}Volver a los precios de referencia`, 'data-act="resetprices"') : ''}</div>
       <section class="sec"><div class="card sisap-card" style="gap:10px"><h2 class="h2">${ic('chart', G, 22)} Precios oficiales del MIDAGRI (SISAP)</h2>
-        <p class="body c2">El Ministerio de Desarrollo Agrario publica cada día los precios de los mercados en el Sistema de Abastecimiento y Precios (SISAP). Descarga el reporte en Excel o CSV y súbelo aquí: ComeSano reconoce los productos y actualiza tus precios.</p>
+        <p class="body c2">Los precios de referencia de <strong>${Object.keys(SISAP_AQP).filter(k => INGREDIENTS[k]).length} productos</strong> ya vienen del SISAP del Ministerio de Desarrollo Agrario: <strong>precio promedio en mercados minoristas de Arequipa, ${esc(SISAP_FECHA)}</strong>. Para actualizarlos con un reporte más reciente, descárgalo en Excel o CSV y súbelo aquí.</p>
         <div class="stack"><a class="btn btn-sec" href="${CFG.SISAP_URL}" target="_blank" rel="noopener">${ic('chart', G, 20)}Abrir SISAP-MIDAGRI</a>
           <label class="btn btn-pri file-btn">${ic('upload', W, 20)}Subir reporte (CSV)<input type="file" id="sisapFile" accept=".csv,text/csv,.txt" hidden></label></div>
         <fieldset class="consent-q"><legend class="cap b-semi">El reporte trae precios…</legend>
